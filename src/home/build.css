@@ -1,0 +1,1615 @@
+/* =====================================================================
+   BUILDING LLM — workshop shelf
+   One live cloth-bound build (GPT-2) with a drafting plan, a ruled lesson
+   index, and three upcoming replicas standing on a shared bench board.
+   Loaded after home.css; reuses its .home-section, .book-cover, .book-card,
+   .status-stamp, .shelf-board and .shelf-cta primitives.
+   ===================================================================== */
+
+/* ---------- Section head ---------- */
+
+.build-section {
+  position: relative;
+}
+
+.build-head {
+  align-items: center;
+  margin-bottom: 26px;
+}
+
+.build-head-mark {
+  display: none;
+  flex-shrink: 0;
+  width: 104px;
+  height: auto;
+  margin-left: auto;
+  filter: drop-shadow(0 2px 0 rgba(35, 32, 28, 0.12));
+  transform: rotate(2deg);
+}
+
+/* ---------- Featured build: stage ---------- */
+
+.build-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 38px;
+  align-items: start;
+}
+
+.build-feature-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  margin: 0 auto;
+  padding: 18px 12px 0;
+}
+
+/* Drafting sheet taped behind the cover */
+.build-plan {
+  position: absolute;
+  top: 14px;
+  right: 4px;
+  bottom: 20px;
+  left: 4px;
+  z-index: 0;
+  border: 1.5px solid rgba(35, 32, 28, 0.28);
+  border-radius: 2px;
+  background-color: #efe5cf;
+  background-image:
+    linear-gradient(rgba(47, 93, 140, 0.13) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(47, 93, 140, 0.13) 1px, transparent 1px),
+    radial-gradient(rgba(110, 103, 94, 0.16) 1px, transparent 1.2px);
+  background-size:
+    18px 18px,
+    18px 18px,
+    24px 24px;
+  box-shadow: 0 10px 18px -12px rgba(64, 48, 28, 0.4);
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.build-plan::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 13px;
+  width: 1px;
+  background: rgba(200, 70, 47, 0.34);
+}
+
+.build-plan-tape {
+  position: absolute;
+  width: 46px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.86);
+  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.16);
+  clip-path: polygon(2% 0, 100% 5%, 98% 95%, 0 100%);
+}
+
+.build-plan-tape-a {
+  top: -7px;
+  left: 16px;
+  transform: rotate(-38deg);
+}
+
+.build-plan-tape-b {
+  right: 12px;
+  bottom: -7px;
+  transform: rotate(-36deg);
+}
+
+.build-feature-book {
+  position: relative;
+  z-index: 1;
+  width: min(264px, 100%);
+  margin: 0 auto;
+  border-radius: 9px;
+  touch-action: manipulation;
+}
+
+.build-feature-book .book-card {
+  left: 9px;
+  right: 7px;
+  bottom: -11px;
+  height: 56px;
+}
+
+.build-board-feature {
+  position: relative;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.build-tool-pencil {
+  position: absolute;
+  left: 4px;
+  bottom: 8px;
+  z-index: 2;
+  width: 106px;
+  height: auto;
+  filter: drop-shadow(0 2px 1px rgba(35, 32, 28, 0.2));
+  pointer-events: none;
+}
+
+/* Ribbon: wrapper handles ambient sway, inner ribbon handles hover */
+.build-ribbon-wrap {
+  position: absolute;
+  top: calc(100% - 9px);
+  right: 18px;
+  z-index: 3;
+  width: 20px;
+  height: 56px;
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.build-ribbon-wrap .book-ribbon,
+.build-ribbon-wrap .build-ribbon {
+  position: absolute;
+  inset: 0;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f0c53c;
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.16),
+    transparent 42%,
+    rgba(255, 255, 255, 0.22) 72%,
+    rgba(0, 0, 0, 0.14)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  transform-origin: top center;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.3, 1.1);
+}
+
+.build-feature-book:hover .build-ribbon {
+  transform: rotate(1.5deg) translateY(2px);
+}
+
+/* ---------- Cloth covers ---------- */
+
+.build-cover {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 16px 11px 13px 22px;
+  border-radius: 3px 9px 9px 3px;
+  background-color: var(--cloth);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.055) 1px, transparent 1px),
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.04) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.14), transparent 48%);
+  background-size:
+    22px 22px,
+    22px 22px,
+    auto,
+    auto,
+    auto;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    2px 3px 0 var(--cloth-dark),
+    4px 6px 0 rgba(35, 32, 28, 0.14),
+    0 16px 26px -14px rgba(64, 48, 28, 0.5);
+  color: #fbf7ee;
+}
+
+.build-cover .book-spine {
+  width: 11px;
+  z-index: 2;
+}
+
+.build-cover::before {
+  left: 14px;
+  top: 6px;
+  bottom: 6px;
+  z-index: 2;
+}
+
+/* Brass corner protectors */
+.build-corner {
+  position: absolute;
+  z-index: 3;
+  width: 13px;
+  height: 13px;
+  background: linear-gradient(135deg, #f1dc9f, #c69a48 58%, #9a722c);
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+
+.build-corner-tl {
+  top: 4px;
+  left: 4px;
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.build-corner-tr {
+  top: 4px;
+  right: 4px;
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+.build-corner-bl {
+  bottom: 4px;
+  left: 4px;
+  clip-path: polygon(0 0, 0 100%, 100% 100%);
+}
+
+.build-corner-br {
+  right: 4px;
+  bottom: 4px;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.build-cover-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 6px;
+  margin: 0;
+  padding: 0 2px 5px 1px;
+  border-bottom: 1px dashed rgba(251, 247, 238, 0.26);
+  line-height: 1;
+  color: rgba(251, 247, 238, 0.84);
+}
+
+.build-cover-series {
+  font-family: var(--font-hand);
+  font-size: 0.82rem;
+  letter-spacing: 0.035em;
+  white-space: nowrap;
+}
+
+.build-cover-no {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.06rem;
+  line-height: 0.9;
+  color: #fbf7ee;
+  white-space: nowrap;
+}
+
+.build-plate {
+  position: relative;
+  margin-top: 9px;
+  padding: 4px 4px 2px;
+  border-radius: 2px;
+  background-color: #fbf7ee;
+  box-shadow:
+    inset 0 0 0 1px rgba(35, 32, 28, 0.28),
+    0 2px 0 rgba(0, 0, 0, 0.22);
+  transform: rotate(-0.5deg);
+}
+
+.build-cover-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 9px 0 0;
+  font-size: 1rem;
+  line-height: 0.95;
+  text-align: center;
+  color: #fbf7ee;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
+  text-wrap: balance;
+}
+
+.build-cover-lead {
+  display: block;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  color: rgba(251, 247, 238, 0.86);
+}
+
+.build-cover-model {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.72rem, 1.6vw + 1.15rem, 2.4rem);
+  line-height: 0.92;
+  letter-spacing: 0.005em;
+  white-space: nowrap;
+}
+
+.build-cover-tail {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 0.98rem;
+  line-height: 1;
+  color: rgba(251, 247, 238, 0.82);
+}
+
+.build-cover-rule {
+  margin-top: 7px;
+  background: rgba(251, 247, 238, 0.4);
+}
+
+/* Hero cloth-bound edition */
+
+.build-cover-hero {
+  padding: 22px 16px 18px 30px;
+}
+
+.build-cover-hero .book-spine {
+  width: 14px;
+}
+
+.build-cover-hero::before {
+  left: 18px;
+  top: 10px;
+  bottom: 10px;
+}
+
+.build-cover-hero .build-corner {
+  width: 16px;
+  height: 16px;
+}
+
+.build-cover-hero .build-cover-band {
+  padding-bottom: 6px;
+  border-bottom-color: rgba(251, 247, 238, 0.3);
+}
+
+.build-cover-hero .build-cover-series {
+  font-size: 1.02rem;
+  letter-spacing: 0.04em;
+}
+
+.build-cover-hero .build-cover-no {
+  font-size: 1.28rem;
+}
+
+.build-cover-hero .build-plate {
+  margin-top: 11px;
+  padding: 5px 5px 3px;
+}
+
+.build-cover-hero .build-plate::before,
+.build-cover-hero .build-plate::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  width: 34px;
+  height: 11px;
+  background: rgba(246, 214, 74, 0.82);
+  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.18);
+  clip-path: polygon(2% 8%, 100% 0, 97% 100%, 0 92%);
+  pointer-events: none;
+}
+
+.build-cover-hero .build-plate::before {
+  top: -4px;
+  left: -12px;
+  transform: rotate(-38deg);
+}
+
+.build-cover-hero .build-plate::after {
+  right: -12px;
+  bottom: -5px;
+  transform: rotate(-34deg);
+}
+
+.build-cover-hero .build-cover-title {
+  margin-top: 10px;
+}
+
+.build-cover-hero .build-cover-lead {
+  font-size: 1.42rem;
+}
+
+.build-cover-hero .build-cover-model {
+  margin-top: 2px;
+  font-size: clamp(2.4rem, 5vw + 1rem, 3.05rem);
+  line-height: 0.9;
+}
+
+.build-cover-hero .build-cover-tail {
+  margin-top: 3px;
+  font-size: 1.18rem;
+}
+
+.build-cover-hero .build-cover-rule {
+  width: 46px;
+  margin-top: 8px;
+}
+
+.build-cover-foot {
+  display: block;
+  margin-top: 8px;
+  font-family: var(--font-hand);
+  font-size: 0.86rem;
+  line-height: 1;
+  letter-spacing: 0.1em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba(251, 247, 238, 0.68);
+}
+
+/* ---------- Featured build: copy + syllabus ---------- */
+
+.build-feature-info {
+  position: relative;
+  min-width: 0;
+  max-width: 640px;
+}
+
+.build-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 30px;
+}
+
+.build-kicker .status-stamp.build-stamp-live {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  height: auto;
+  padding: 4px 12px 5px;
+  border: 1.9px solid #c8462f;
+  border-radius: 4px;
+  background-color: rgba(251, 247, 238, 0.55);
+  color: #c8462f;
+  font-family: var(--font-hand);
+  font-size: 1.04rem;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  transform: rotate(-2.5deg);
+}
+
+.build-kicker .build-stamp-live::after {
+  inset: 2.5px;
+  border: 1px solid rgba(200, 70, 47, 0.45);
+  border-radius: 2px;
+}
+
+.build-feature-title {
+  margin: 10px 0 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+  line-height: 0.98;
+  color: #23201c;
+  text-wrap: balance;
+}
+
+.build-nowrap {
+  white-space: nowrap;
+}
+
+.build-feature-blurb {
+  margin: 13px 0 0;
+  max-width: 46ch;
+  font-size: 1.08rem;
+  line-height: 1.55;
+  color: #4f483f;
+}
+
+.build-feature-meta {
+  margin: 14px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  line-height: 1.25;
+  color: #6e675e;
+}
+
+.build-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+
+.shelf-cta.build-cta {
+  margin-top: 0;
+  padding: 10px 22px 11px;
+  font-size: 1.3rem;
+}
+
+/* Ruled blueprint index (no box) */
+
+.build-syllabus {
+  margin-top: 30px;
+  padding-top: 14px;
+  border-top: 1.7px dashed rgba(35, 32, 28, 0.34);
+}
+
+.build-syllabus-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 14px;
+  margin: 0 0 6px;
+  font-family: var(--font-hand);
+  font-size: 1.04rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.build-syllabus-label span:first-child {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.32rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.build-syllabus-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 0;
+  padding: 0 0 0 11px;
+  border-left: 1.4px solid rgba(200, 70, 47, 0.42);
+  list-style: none;
+}
+
+.build-syllabus-list li {
+  min-width: 0;
+}
+
+.build-lesson {
+  display: grid;
+  grid-template-columns: auto auto minmax(10px, 1fr) auto;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 -6px;
+  padding: 8px 6px 7px;
+  border-bottom: 1.4px dashed rgba(110, 103, 94, 0.3);
+  border-radius: 5px;
+  color: #23201c;
+  text-decoration: none;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms ease-out,
+    transform 160ms ease-out;
+}
+
+.build-syllabus-list li:last-child .build-lesson {
+  border-bottom-color: transparent;
+}
+
+.build-lesson:hover,
+.build-lesson:focus-visible {
+  background-color: rgba(246, 214, 74, 0.46);
+  transform: translateX(2px);
+}
+
+.build-lesson-num {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.34rem;
+  line-height: 0.9;
+  color: #6e675e;
+  font-variant-numeric: tabular-nums;
+}
+
+.build-lesson-tab {
+  min-width: 0;
+  font-family: var(--font-hand);
+  font-size: 1.13rem;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.build-lesson-leader {
+  align-self: center;
+  height: 0;
+  min-width: 8px;
+  border-bottom: 1.6px dotted rgba(110, 103, 94, 0.45);
+  transform: translateY(3px);
+}
+
+.build-lesson-arrow {
+  align-self: center;
+  width: 17px;
+  height: auto;
+  color: #6e675e;
+  opacity: 0.55;
+  transition:
+    transform 160ms ease-out,
+    opacity 160ms ease-out,
+    color 160ms ease-out;
+}
+
+.build-lesson:hover .build-lesson-arrow,
+.build-lesson:focus-visible .build-lesson-arrow {
+  color: #23201c;
+  opacity: 1;
+  transform: translateX(2px);
+}
+
+/* ---------- Next on the bench ---------- */
+
+.build-bench {
+  max-width: 840px;
+  margin: 54px auto 0;
+  padding-top: 26px;
+  border-top: 1.6px dashed rgba(35, 32, 28, 0.26);
+}
+
+.build-bench-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px 16px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.build-next-title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: clamp(1.65rem, 2.2vw + 1rem, 2.1rem);
+  line-height: 1;
+  color: #23201c;
+}
+
+.build-next-note {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.14rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.build-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.build-item {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  align-items: center;
+  gap: 0 18px;
+  min-width: 0;
+  margin-bottom: 22px;
+  padding-bottom: 22px;
+  border-bottom: 1.5px dashed rgba(110, 103, 94, 0.28);
+}
+
+.build-item:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.build-stand {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.build-upcoming-book {
+  border-radius: 8px;
+}
+
+.build-upcoming-book .book-card {
+  left: 7px;
+  right: 6px;
+  bottom: -8px;
+  height: 40px;
+}
+
+.build-upcoming-book .build-cover {
+  padding: 13px 9px 11px 19px;
+}
+
+.build-upcoming-book .build-corner {
+  width: 10px;
+  height: 10px;
+  top: 3px;
+  right: 3px;
+  bottom: 3px;
+  left: 3px;
+}
+
+.build-upcoming-book .build-corner-tl {
+  top: 3px;
+  left: 3px;
+  right: auto;
+  bottom: auto;
+}
+
+.build-upcoming-book .build-corner-tr {
+  top: 3px;
+  right: 3px;
+  left: auto;
+  bottom: auto;
+}
+
+.build-upcoming-book .build-corner-bl {
+  bottom: 3px;
+  left: 3px;
+  top: auto;
+  right: auto;
+}
+
+.build-upcoming-book .build-corner-br {
+  right: 3px;
+  bottom: 3px;
+  top: auto;
+  left: auto;
+}
+
+.build-upcoming-book .book-spine {
+  width: 9px;
+}
+
+.build-upcoming-book .build-cover::before {
+  left: 12px;
+}
+
+.build-upcoming-book .build-plate {
+  margin-top: 8px;
+  padding: 3px 3px 2px;
+}
+
+.build-upcoming-book .build-cover-title {
+  margin-top: 8px;
+}
+
+.build-upcoming-book .build-cover-rule {
+  margin-top: 6px;
+}
+
+.build-blurb {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.12rem;
+  line-height: 1.28;
+  color: #3f392f;
+}
+
+.build-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.build-caption .status-stamp {
+  align-self: flex-start;
+  font-size: 0.96rem;
+}
+
+/* ---------- Focus + touch ---------- */
+
+.build-section a:focus-visible {
+  outline: 3px solid #2f5d8c;
+  outline-offset: 4px;
+}
+
+.build-feature-book:focus-visible {
+  outline-offset: 6px;
+}
+
+.build-lesson:focus-visible {
+  outline-offset: 1px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 359px) {
+  .build-item {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 0 14px;
+  }
+
+  .build-upcoming-book .build-cover {
+    padding: 11px 7px 10px 15px;
+  }
+
+  .build-upcoming-book .book-spine {
+    width: 8px;
+  }
+
+  .build-upcoming-book .build-cover::before {
+    left: 10px;
+  }
+
+  .build-cover-series {
+    font-size: 0.7rem;
+    letter-spacing: 0.015em;
+  }
+
+  .build-cover-no {
+    font-size: 0.96rem;
+  }
+
+  .build-upcoming-book .build-cover-lead {
+    font-size: 0.9rem;
+  }
+
+  .build-upcoming-book .build-cover-model {
+    font-size: 1.54rem;
+  }
+
+  .build-blurb {
+    font-size: 1.05rem;
+  }
+}
+
+@media (min-width: 560px) {
+  .build-syllabus-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 24px;
+  }
+
+  .build-syllabus-list li:nth-last-child(2) .build-lesson {
+    border-bottom-color: transparent;
+  }
+}
+
+@media (min-width: 640px) {
+  .build-upcoming-book .build-cover {
+    padding: 16px 11px 13px 22px;
+  }
+
+  .build-upcoming-book .build-corner {
+    width: 12px;
+    height: 12px;
+  }
+
+  .build-upcoming-book .book-spine {
+    width: 11px;
+  }
+
+  .build-upcoming-book .build-cover::before {
+    left: 14px;
+  }
+
+  .build-upcoming-book .build-plate {
+    padding: 4px 4px 2px;
+  }
+
+  .build-upcoming-book .build-cover-title {
+    margin-top: 9px;
+  }
+
+  .build-upcoming-book .build-cover-lead {
+    font-size: 1.04rem;
+  }
+
+  .build-upcoming-book .build-cover-model {
+    font-size: clamp(1.72rem, 1.6vw + 1.15rem, 2.4rem);
+  }
+
+  .build-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .build-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin-bottom: 0;
+    padding: 0 14px;
+    border-bottom: 0;
+  }
+
+  .build-stand {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .build-upcoming-book {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  }
+
+  .build-upcoming-book .build-cover {
+    flex: 1;
+  }
+
+  .build-board-cell {
+    margin: 6px -14px 0;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
+  }
+
+  .build-item:first-child .build-board-cell {
+    margin-left: 0;
+    border-left: 1.6px solid rgba(35, 32, 28, 0.55);
+    border-radius: 2px 0 0 2px;
+  }
+
+  .build-item:last-child .build-board-cell {
+    margin-right: 0;
+    border-right: 1.6px solid rgba(35, 32, 28, 0.55);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .build-caption {
+    flex: 0 0 auto;
+    min-height: 8rem;
+    margin-top: 14px;
+  }
+}
+
+@media (min-width: 720px) {
+  .build-head-mark {
+    display: block;
+  }
+}
+
+@media (min-width: 780px) {
+  .build-feature {
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+    gap: 30px 44px;
+    align-items: center;
+  }
+
+  .build-feature-stage {
+    margin: 0;
+  }
+
+  .build-feature-book {
+    width: min(274px, 100%);
+  }
+
+  .build-ribbon-wrap {
+    right: 22px;
+  }
+}
+
+@media (min-width: 1060px) {
+  .build-feature {
+    gap: 36px 60px;
+  }
+
+  .build-bench {
+    margin-top: 62px;
+  }
+}
+
+/* =====================================================================
+   BUILDING LLM COVER VIGNETTES
+   Base poses are the static, reduced-motion stills. Motion lives inside
+   prefers-reduced-motion: no-preference below.
+   ===================================================================== */
+
+/* gpt2: base pose */
+.vig .v-g2-halo {
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
+}
+
+.vig .v-g2-tile {
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(-1.5deg);
+}
+
+.vig .v-g2-spark {
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: rotate(18deg) scale(1);
+}
+
+.vig .v-g2-band {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.vig .v-g2-bar {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.vig .v-g2-arrow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* llama3: base pose */
+.vig .v-ll-loop {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  transform: scale(1, 1);
+}
+
+.vig .v-ll-band {
+  transform-box: fill-box;
+  transform-origin: left center;
+  transform: scaleX(1);
+}
+
+.vig .v-ll-arrow {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+/* bert: base pose */
+.vig .v-be-arrow1,
+.vig .v-be-arrow2 {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.vig .v-be-fill {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 1;
+  transform: scale(1);
+}
+
+.vig .v-be-q {
+  opacity: 0;
+}
+
+/* mixture: base pose */
+.vig .v-mx-route {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.vig .v-mx-glow {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
+}
+
+.vig .v-mx-token {
+  transform: translate(0, 0);
+}
+
+.vig .v-mx-wheel {
+  transform-origin: 78px 56px;
+  transform: rotate(0deg);
+}
+
+/* Pausing freezes every build loop; hover lifts and focus outlines still work. */
+.motion-paused .build-section * {
+  animation-play-state: paused !important;
+}
+
+/* =====================================================================
+   MOTION — entrances and loops only when motion is welcome
+   ===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* section entrances */
+  .build-feature-stage {
+    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 60ms both;
+  }
+
+  .build-feature-info {
+    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 150ms both;
+  }
+
+  .build-bench {
+    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 220ms both;
+  }
+
+  .build-ribbon-wrap {
+    animation:
+      build-ribbon-drop 900ms cubic-bezier(0.2, 0.85, 0.3, 1.05) 300ms both,
+      build-ribbon-sway 5.8s ease-in-out 1.7s infinite;
+  }
+
+  @keyframes build-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes build-ribbon-drop {
+    0% {
+      transform: translateY(-46px) rotate(0deg);
+    }
+    70% {
+      transform: translateY(4px) rotate(1.4deg);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @keyframes build-ribbon-sway {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(2.2deg);
+    }
+  }
+
+  /* -------------------------------------------------------------------
+     Course 01 · GPT-2 vignette (5.6s loop)
+     ------------------------------------------------------------------- */
+  .vig .v-g2-tile {
+    animation: g2-tile-in 5.6s cubic-bezier(0.3, 0.9, 0.4, 1) infinite both;
+  }
+
+  .vig .v-g2-halo {
+    animation: g2-halo-pulse 5.6s ease-in-out infinite both;
+  }
+
+  .vig .v-g2-band {
+    animation: g2-band-sweep 5.6s ease-in-out infinite both;
+  }
+
+  .vig .v-g2-bar {
+    animation: g2-bar-pulse 5.6s ease-in-out infinite both;
+  }
+
+  .vig .v-g2-arrow {
+    animation: g2-arrow-draw 5.6s ease-in-out infinite both;
+  }
+
+  .vig .v-g2-spark {
+    animation: g2-spark-pop 5.6s ease-in-out infinite both;
+  }
+
+  @keyframes g2-tile-in {
+    0%,
+    6% {
+      opacity: 0;
+      transform: translateY(-9px) rotate(7deg) scale(0.9);
+    }
+    13% {
+      opacity: 1;
+      transform: translateY(1px) rotate(-1.5deg) scale(1.04);
+    }
+    18%,
+    84% {
+      opacity: 1;
+      transform: translateY(0) rotate(-1.5deg) scale(1);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: translateY(-5px) rotate(-5deg) scale(0.95);
+    }
+  }
+
+  @keyframes g2-halo-pulse {
+    0%,
+    11% {
+      opacity: 0;
+      transform: scale(0.72);
+    }
+    19% {
+      opacity: 0.7;
+      transform: scale(1.08);
+    }
+    26%,
+    82% {
+      opacity: 0.45;
+      transform: scale(1);
+    }
+    90%,
+    100% {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+  }
+
+  @keyframes g2-band-sweep {
+    0%,
+    16% {
+      transform: scaleX(0.12);
+    }
+    36%,
+    82% {
+      transform: scaleX(1);
+    }
+    90%,
+    100% {
+      transform: scaleX(0.12);
+    }
+  }
+
+  @keyframes g2-bar-pulse {
+    0%,
+    12% {
+      transform: scaleX(0.18);
+    }
+    30% {
+      transform: scaleX(0.82);
+    }
+    44%,
+    82% {
+      transform: scaleX(1);
+    }
+    90%,
+    100% {
+      transform: scaleX(0.18);
+    }
+  }
+
+  @keyframes g2-arrow-draw {
+    0%,
+    14% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    17% {
+      opacity: 1;
+    }
+    28%,
+    84% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    93%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes g2-spark-pop {
+    0%,
+    26% {
+      opacity: 0;
+      transform: scale(0.3) rotate(0deg);
+    }
+    32% {
+      opacity: 1;
+      transform: scale(1.2) rotate(20deg);
+    }
+    38%,
+    84% {
+      opacity: 1;
+      transform: scale(1) rotate(28deg);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: scale(0.55) rotate(50deg);
+    }
+  }
+
+  /* -------------------------------------------------------------------
+     Course 02 · Llama 3 vignette (6.2s loop)
+     ------------------------------------------------------------------- */
+  .vig .v-ll-loop {
+    animation: ll-coil-breath 6.2s ease-in-out infinite;
+  }
+
+  .vig .v-ll-loop2 {
+    animation-delay: 0.12s;
+  }
+
+  .vig .v-ll-loop3 {
+    animation-delay: 0.24s;
+  }
+
+  .vig .v-ll-loop4 {
+    animation-delay: 0.36s;
+  }
+
+  .vig .v-ll-loop5 {
+    animation-delay: 0.48s;
+  }
+
+  .vig .v-ll-band {
+    animation: ll-band-sweep 6.2s ease-in-out infinite both;
+  }
+
+  .vig .v-ll-arrow {
+    animation: ll-arrow-draw 6.2s ease-in-out infinite both;
+  }
+
+  @keyframes ll-coil-breath {
+    0%,
+    100% {
+      transform: scale(1, 1);
+    }
+    50% {
+      transform: scale(1.035, 0.9);
+    }
+  }
+
+  @keyframes ll-band-sweep {
+    0%,
+    10% {
+      transform: scaleX(0.12);
+    }
+    26%,
+    70% {
+      transform: scaleX(1);
+    }
+    80%,
+    100% {
+      transform: scaleX(0.12);
+    }
+  }
+
+  @keyframes ll-arrow-draw {
+    0%,
+    12% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    15% {
+      opacity: 1;
+    }
+    32%,
+    95% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  /* -------------------------------------------------------------------
+     Course 03 · BERT vignette (5.8s loop)
+     ------------------------------------------------------------------- */
+  .vig .v-be-arrow1,
+  .vig .v-be-arrow2 {
+    animation: be-arrow-draw 5.8s ease-in-out infinite both;
+  }
+
+  .vig .v-be-fill1 {
+    animation: be-fill1 5.8s cubic-bezier(0.3, 1.3, 0.5, 1) infinite both;
+  }
+
+  .vig .v-be-fill2 {
+    animation: be-fill2 5.8s cubic-bezier(0.3, 1.3, 0.5, 1) infinite both;
+  }
+
+  .vig .v-be-q1 {
+    animation: be-q1 5.8s ease-in-out infinite both;
+  }
+
+  .vig .v-be-q2 {
+    animation: be-q2 5.8s ease-in-out infinite both;
+  }
+
+  @keyframes be-arrow-draw {
+    0%,
+    14% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    18% {
+      opacity: 1;
+    }
+    46%,
+    88% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    96%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes be-fill1 {
+    0%,
+    16% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    21% {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+    27%,
+    84% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes be-fill2 {
+    0%,
+    39% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    43% {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+    50%,
+    84% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes be-q1 {
+    0%,
+    15% {
+      opacity: 1;
+    }
+    22%,
+    94% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes be-q2 {
+    0%,
+    48% {
+      opacity: 1;
+    }
+    56%,
+    94% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+
+  /* -------------------------------------------------------------------
+     Course 04 · Mixtral vignette (5.8s loop)
+     ------------------------------------------------------------------- */
+  .vig .v-mx-wheel {
+    animation: mx-wheel-turn 5.8s ease-in-out infinite both;
+  }
+
+  .vig .v-mx-route1,
+  .vig .v-mx-route2 {
+    animation: mx-route-draw 5.8s ease-in-out infinite both;
+  }
+
+  .vig .v-mx-d2,
+  .vig .v-mx-d4 {
+    animation: mx-drawer-pull 5.8s cubic-bezier(0.3, 0.8, 0.3, 1) infinite both;
+  }
+
+  .vig .v-mx-glow {
+    animation: mx-glow-pulse 5.8s ease-in-out infinite both;
+  }
+
+  .vig .v-mx-token {
+    animation: mx-token-bob 5.8s ease-in-out infinite both;
+  }
+
+  @keyframes mx-wheel-turn {
+    0%,
+    8% {
+      transform: rotate(0deg);
+    }
+    20%,
+    52% {
+      transform: rotate(90deg);
+    }
+    68%,
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+
+  @keyframes mx-route-draw {
+    0%,
+    18% {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+    22% {
+      opacity: 1;
+    }
+    42%,
+    88% {
+      stroke-dashoffset: 0;
+      opacity: 1;
+    }
+    96%,
+    100% {
+      stroke-dashoffset: 0;
+      opacity: 0;
+    }
+  }
+
+  @keyframes mx-drawer-pull {
+    0%,
+    40% {
+      transform: translateX(0);
+    }
+    48%,
+    86% {
+      transform: translateX(-5px);
+    }
+    94%,
+    100% {
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes mx-glow-pulse {
+    0%,
+    42% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    50%,
+    84% {
+      opacity: 0.55;
+      transform: scale(1);
+    }
+    92%,
+    100% {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+
+  @keyframes mx-token-bob {
+    0%,
+    100% {
+      transform: translate(0, 0);
+    }
+    6% {
+      transform: translate(0, -2px);
+    }
+    12% {
+      transform: translate(0, 0);
+    }
+    22% {
+      transform: translate(1.5px, 0);
+    }
+    42%,
+    84% {
+      transform: translate(1.5px, 0);
+    }
+    94% {
+      transform: translate(0, 0);
+    }
+  }
+}

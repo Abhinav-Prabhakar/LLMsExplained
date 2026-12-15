@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import { BookMark } from "./BookMark";
+import { BuildShelf } from "./BuildShelf";
 import { Checkout } from "./Checkout";
 import { HeroBook } from "./HeroBook";
 import { InsideBook } from "./InsideBook";
@@ -38,6 +39,9 @@ export function Home() {
           <button type="button" className="home-nav-link" onClick={() => scrollTo("method")}>
             How it works
           </button>
+          <button type="button" className="home-nav-link" onClick={() => scrollTo("build")}>
+            Building LLM
+          </button>
           <a href="#attention/0" className="home-nav-cta">
             Start reading
             <svg aria-hidden="true" focusable="false" viewBox="0 0 18 12">
@@ -59,6 +63,7 @@ export function Home() {
           <HeroBook paused={paused} onSection={scrollTo} />
         </section>
         <Shelf />
+        <BuildShelf />
         <InsideBook />
         <Method />
         <Checkout reduced={reduced} />

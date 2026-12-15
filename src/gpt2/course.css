@@ -1,0 +1,282 @@
+/* =====================================================================
+   Building LLM course shell — same notebook, a second layer of tabs.
+   Preserves the content width contract: 280 / 350 / 480 / 608px.
+   ===================================================================== */
+
+.gpt2-wrap {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  max-width: 720px;
+}
+
+@media (min-width: 900px) {
+  .gpt2-wrap {
+    max-width: 832px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .gpt2-wrap {
+    margin-right: 172px;
+  }
+
+  .gpt2-wrap .notebook {
+    margin-right: 0;
+  }
+}
+
+/* ---------- Lesson dividers along the top edge ---------- */
+
+.lesson-tabs {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .lesson-tabs {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    padding: 0 18px 0 26px;
+    margin-bottom: -1px;
+  }
+
+  .lesson-tab {
+    flex: 1 1 0;
+    min-width: 0;
+    display: inline-flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 8px 8px;
+    border: 1.5px solid rgba(35, 32, 28, 0.42);
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    background-color: #eee5d3;
+    color: #5c554b;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1.1rem;
+    line-height: 1;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      border-color 160ms ease-out,
+      transform 160ms ease-out;
+  }
+
+  .lesson-tab:hover {
+    background-color: #fbf7ee;
+    border-color: #23201c;
+    color: #23201c;
+    transform: translateY(-1px);
+  }
+
+  .lesson-tab[aria-current="page"] {
+    position: relative;
+    z-index: 3;
+    margin-bottom: -2px;
+    padding-bottom: 12px;
+    border: 2px solid #23201c;
+    border-bottom: 0;
+    background-color: #fbf7ee;
+    color: #23201c;
+    font-weight: 700;
+    box-shadow: 0 -3px 0 #f6d64a inset;
+  }
+
+  .lesson-tab[aria-current="page"] .lesson-tab-num {
+    color: #a43b27;
+    opacity: 1;
+  }
+
+  .lesson-tab-num {
+    font-family: "Caveat", "Patrick Hand", cursive;
+    font-size: 1.28rem;
+    line-height: 0.8;
+    opacity: 0.72;
+  }
+}
+
+/* ---------- Header inside the sheet ---------- */
+
+.gpt2-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gpt2-runhead {
+  display: none;
+  text-align: right;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.08rem;
+  line-height: 1;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+@media (min-width: 1080px) {
+  .gpt2-runhead {
+    display: block;
+  }
+
+  .gpt2-lesson-pill {
+    display: none !important;
+  }
+}
+
+.gpt2-lesson-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 4px 8px 5px 10px;
+  border: 1.4px solid rgba(35, 32, 28, 0.55);
+  border-radius: 9px 7px 10px 6px;
+  background: #f4eee0;
+  color: #3d3832;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.gpt2-lesson-pill:hover {
+  background: #fbf7ee;
+  border-color: #23201c;
+}
+
+.gpt2-lesson-pill-tab {
+  color: #6e675e;
+}
+
+/* ---------- Contents drawer: lessons + chapters ---------- */
+
+.gpt2-drawer-lessons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px 6px;
+  padding: 0 6px 4px;
+}
+
+.gpt2-drawer-lesson {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 8px 6px;
+  border: 1.4px solid rgba(35, 32, 28, 0.35);
+  border-radius: 7px 5px 8px 5px;
+  background: #fbf7ee;
+  color: #4d463f;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.08rem;
+  line-height: 1.05;
+  text-align: left;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.gpt2-drawer-lesson:hover {
+  border-color: #23201c;
+  background: #fffdf7;
+}
+
+.gpt2-drawer-lesson[aria-current="page"] {
+  border-color: #23201c;
+  background: #f6d64a;
+  color: #23201c;
+  font-weight: 700;
+}
+
+.gpt2-drawer-lesson span:first-child {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.24rem;
+  line-height: 0.8;
+  opacity: 0.7;
+}
+
+.gpt2-drawer-lesson[aria-current="page"] span:first-child {
+  opacity: 1;
+  color: #a43b27;
+}
+
+/* ---------- Footer progress: 6 lessons × 4 chapters ---------- */
+
+.gpt2-progress {
+  display: none;
+  align-items: center;
+  gap: 9px;
+}
+
+@media (min-width: 640px) {
+  .gpt2-progress {
+    display: flex;
+  }
+}
+
+.gpt2-progress-lesson {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.5px;
+}
+
+.gpt2-progress-lesson + .gpt2-progress-lesson {
+  padding-left: 7px;
+  border-left: 1px dashed rgba(110, 103, 94, 0.4);
+}
+
+.gpt2-tick {
+  width: 5px;
+  height: 8px;
+  border-radius: 2px;
+  border: 1.2px solid rgba(110, 103, 94, 0.55);
+  background: transparent;
+  transition: background-color 180ms ease, width 180ms ease, border-color 180ms ease;
+}
+
+.gpt2-tick.is-done {
+  border-color: transparent;
+  background: rgba(110, 103, 94, 0.55);
+}
+
+.gpt2-tick.is-active {
+  width: 13px;
+  border-color: #23201c;
+  background: #f6d64a;
+}
+
+/* ---------- Footer buttons at tiny widths ---------- */
+
+.gpt2-stage .page-turn .doodle-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .gpt2-stage .page-turn .doodle-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 1.05rem;
+  }
+}
+
+/* ---------- Compact header at tiny widths ---------- */
+
+@media (max-width: 359px) {
+  .gpt2-lesson-pill {
+    font-size: 0.95rem;
+    padding: 4px 7px 5px 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-tab,
+  .gpt2-lesson-pill,
+  .gpt2-drawer-lesson,
+  .gpt2-tick {
+    transition: none;
+  }
+}

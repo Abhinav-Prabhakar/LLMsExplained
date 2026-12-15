@@ -2,11 +2,6 @@ import type { CSSProperties } from "react";
 import { COURSES, type Course } from "../content/courses";
 import { Vignette } from "./Vignettes";
 
-function statusLine(course: Course): string {
-  if (course.status === "live") return "read it";
-  return course.book === "02" ? "up next" : "in the bindery";
-}
-
 function Cover({ course }: { course: Course }) {
   return (
     <div className="book-cover">
@@ -23,8 +18,12 @@ function Cover({ course }: { course: Course }) {
   );
 }
 
+function clothVars(course: Course): CSSProperties {
+  return { "--cloth": course.cloth, "--cloth-dark": course.clothDark } as CSSProperties;
+}
+
 export function Shelf() {
-  const [live, ...upcoming] = COURSES;
+  const [live, ...others] = COURSES;
 
   return (
     <section id="shelf" aria-labelledby="shelf-title" className="home-section shelf-section">
@@ -32,14 +31,14 @@ export function Shelf() {
         <h2 id="shelf-title" className="section-title">
           The shelf
         </h2>
-        <p className="section-note">Seven thin books, read in order. The first is ready.</p>
+        <p className="section-note">Seven thin books, read in order. All seven are ready.</p>
       </div>
 
       <div className="shelf-feature">
         <a
           href={live.href ?? "#attention/0"}
           className="book-link book-link-live shelf-feature-book"
-          style={{ "--cloth": live.cloth, "--cloth-dark": live.clothDark } as CSSProperties}
+          style={clothVars(live)}
           aria-label={`Open Book 01: ${live.title}`}
         >
           <span aria-hidden="true" className="book-card" />
@@ -71,20 +70,23 @@ export function Shelf() {
       <div aria-hidden="true" className="shelf-board shelf-board-feature" />
 
       <ul className="shelf-grid">
-        {upcoming.map((course) => (
+        {others.map((course) => (
           <li key={course.id} className="shelf-item">
-            <div
-              className="book-link book-link-upcoming"
-              style={{ "--cloth": course.cloth, "--cloth-dark": course.clothDark } as CSSProperties}
+            <a
+              href={course.href ?? `#${course.id}/0`}
+              className="book-link book-link-live"
+              style={clothVars(course)}
+              aria-label={`Open Book ${course.book}: ${course.title}`}
             >
               <span aria-hidden="true" className="book-card" />
               <Cover course={course} />
-            </div>
+              <span aria-hidden="true" className="book-ribbon" />
+            </a>
             <div aria-hidden="true" className="shelf-board shelf-board-cell" />
             <div className="shelf-caption">
               <p className="shelf-blurb">{course.blurb}</p>
-              <span className={`status-stamp ${course.book === "02" ? "status-stamp-next" : "status-stamp-soon"}`}>
-                {statusLine(course)}
+              <span className="status-stamp status-stamp-live" aria-hidden="true">
+                read it
               </span>
             </div>
           </li>

@@ -1,12 +1,13 @@
 import type { VignetteKind } from "../content/courses";
+import type { BuildVignetteKind } from "../content/buildCourses";
 
 /**
  * Signature cover vignettes: one tiny hand-drawn scene per notebook in the
- * series. Each is pure SVG with CSS-only loops defined in home.css. Base poses
- * are the fully composed "reduced motion" still; loops only run while motion
- * is welcome.
+ * series. Each is pure SVG with CSS-only loops defined in home.css (Field
+ * Notes) and build.css (Building LLM). Base poses are the fully composed
+ * "reduced motion" still; loops only run while motion is welcome.
  */
-export function Vignette({ kind }: { kind: VignetteKind }) {
+export function Vignette({ kind }: { kind: VignetteKind | BuildVignetteKind }) {
   switch (kind) {
     case "attention":
       return <AttentionVig />;
@@ -22,6 +23,14 @@ export function Vignette({ kind }: { kind: VignetteKind }) {
       return <AlignmentVig />;
     case "capstone":
       return <CapstoneVig />;
+    case "gpt2":
+      return <Gpt2Vig />;
+    case "llama3":
+      return <Llama3Vig />;
+    case "bert":
+      return <BertVig />;
+    case "mixture":
+      return <MixtureVig />;
   }
 }
 
@@ -433,6 +442,386 @@ function CapstoneVig() {
 
       <text x="180" y="164" className="font-title" fontSize="15" fill="#6E675E">
         out
+      </text>
+    </svg>
+  );
+}
+
+/* =====================================================================
+   BUILDING LLM — cover vignettes for the build-bench series.
+   Base poses live in build.css; loops only run when motion is welcome.
+   ===================================================================== */
+
+/** Course 01 · GPT-2: prompt, a small stack of layers, and "mat" dropping into the next-token slot. */
+function Gpt2Vig() {
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-gpt2" aria-hidden="true" focusable="false">
+      {/* drafting sheet */}
+      <rect x="10" y="12" width="200" height="146" rx="4" fill="#FBF7EE" stroke="#23201C" strokeWidth="2.2" />
+      <path d="M23 17v136" stroke="#C8462F" strokeWidth="1.2" opacity=".32" />
+      <path d="M29 48h110" stroke="#6E675E" strokeWidth="1" opacity=".26" strokeDasharray="2 5" strokeLinecap="round" />
+      <path d="M29 147h162" stroke="#6E675E" strokeWidth="1" opacity=".2" strokeDasharray="2 5" strokeLinecap="round" />
+
+      {/* prompt */}
+      <text x="26" y="39.5" className="font-hand" fontSize="15.5" fill="#23201C">
+        the cat sat on the
+      </text>
+      <path
+        d="M128 36.5h12M135.5 33l4.5 3.5-4.5 3.5"
+        fill="none"
+        stroke="#6E675E"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+
+      {/* token slot + chosen tile */}
+      <rect x="147" y="19" width="54" height="35" rx="5" fill="none" stroke="#6E675E" strokeWidth="1.3" strokeDasharray="3 4" opacity=".65" />
+      <g transform="translate(149 23)">
+        <rect className="v-g2-halo" x="-5" y="-5" width="60" height="36" rx="7" fill="#F6D64A" opacity=".35" />
+        <g className="v-g2-tile">
+          <rect x="0" y="0" width="50" height="28" rx="3.5" fill="#F6D64A" stroke="#23201C" strokeWidth="2.1" />
+          <text x="25" y="20.5" textAnchor="middle" className="font-title" fontSize="21" fontWeight="600" fill="#23201C">
+            mat
+          </text>
+        </g>
+      </g>
+      <text x="174" y="68" textAnchor="middle" className="font-hand" fontSize="12" fill="#6E675E">
+        next token
+      </text>
+      <path
+        className="v-g2-spark"
+        d="M141 19.5l1.9 4.6 4.6 1.9-4.6 1.9-1.9 4.6-1.9-4.6-4.6-1.9 4.6-1.9Z"
+        fill="#F6D64A"
+        stroke="#23201C"
+        strokeWidth="1.3"
+        strokeLinejoin="round"
+      />
+
+      {/* transformer stack */}
+      <rect x="31" y="58" width="86" height="19" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.9" />
+      <rect x="39" y="64" width="9" height="7" rx="1.5" fill="#F6D64A" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="51" y="64" width="9" height="7" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="63" y="64" width="9" height="7" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <path d="M82 66h24M82 71h15" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      <rect x="27" y="84" width="94" height="19" rx="3" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.9" />
+      <rect className="v-g2-band" x="33" y="89" width="54" height="9" rx="2" fill="#F6D64A" />
+      <path d="M38 93.5h8M50 93.5h8M62 93.5h8" stroke="#23201C" strokeWidth="1.5" strokeLinecap="round" opacity=".45" />
+      <path d="M94 90h18M94 96h11" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      <rect x="31" y="110" width="86" height="19" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.9" />
+      <circle cx="42" cy="119.5" r="3" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.4" />
+      <circle cx="53" cy="119.5" r="3" fill="#F6D64A" stroke="#23201C" strokeWidth="1.4" />
+      <circle cx="64" cy="119.5" r="3" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.4" />
+      <path d="M75 116h32M75 122h20" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      {/* flow arrows up the stack */}
+      <g fill="none" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M74 83.5V80M71.5 81.5 74 79l2.5 2.5" />
+        <path d="M74 109.5V106M71.5 107.5 74 105l2.5 2.5" />
+        <path d="M74 136.5V132.5M71.5 134 74 131.5l2.5 2.5" />
+      </g>
+
+      {/* input token chips */}
+      <g fill="#FBF7EE" stroke="#23201C" strokeWidth="1.6">
+        <rect x="34" y="138" width="24" height="14" rx="2" />
+        <rect x="62" y="138" width="24" height="14" rx="2" />
+        <rect x="90" y="138" width="24" height="14" rx="2" />
+      </g>
+      <path d="M39 145h14M67 143h12M67 147h8M95 145h10" fill="none" stroke="#6E675E" strokeWidth="1.5" strokeLinecap="round" />
+
+      {/* next-token odds */}
+      <text x="140" y="101" className="font-hand" fontSize="12" fill="#6E675E">
+        odds
+      </text>
+      <rect className="v-g2-bar" x="140" y="107" width="48" height="8" rx="2" fill="#F6D64A" stroke="#23201C" strokeWidth="1.5" />
+      <rect x="140" y="120" width="30" height="8" rx="2" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.5" />
+      <rect x="140" y="133" width="18" height="8" rx="2" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.5" />
+
+      {/* stack -> next token */}
+      <path className="v-g2-arrow" d="M117 63C130 63 139 57 144 46" fill="none" stroke="#2F5D8C" strokeWidth="2.2" strokeLinecap="round" pathLength="1" />
+      <path
+        className="v-g2-arrow"
+        d="M139 50.5 144 45.5l.8 6.6"
+        fill="none"
+        stroke="#2F5D8C"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength="1"
+      />
+    </svg>
+  );
+}
+
+/** Course 02 · Llama 3: a tall decoder stack with a rope coiled around a rotary axis (RoPE). */
+function Llama3Vig() {
+  const coilY = [58, 72, 86, 100, 114];
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-llama3" aria-hidden="true" focusable="false">
+      {/* rotary axis */}
+      <path d="M166 38v100" fill="none" stroke="#6E675E" strokeWidth="1.4" strokeDasharray="3 5" opacity=".5" strokeLinecap="round" />
+
+      {/* rope strand tucking into the stack */}
+      <path d="M147 86C133 86 130 100 110 100" fill="none" stroke="#23201C" strokeWidth="6.8" strokeLinecap="round" />
+      <path d="M147 86C133 86 130 100 110 100" fill="none" stroke="#D2A65C" strokeWidth="3.4" strokeLinecap="round" />
+
+      {/* decoder stack (four of thirty-two layers) */}
+      <rect x="24" y="32" width="88" height="20" rx="3" fill="#FBF7EE" stroke="#23201C" strokeWidth="2" />
+      <rect className="v-ll-band" x="30" y="36.5" width="52" height="11" rx="2" fill="#F6D64A" />
+      <rect x="33" y="38" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="44" y="38" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="55" y="38" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="66" y="38" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <path d="M82 39h22M82 45h14" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      <rect x="20" y="60" width="96" height="20" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="2" />
+      <circle cx="30" cy="70" r="3.2" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.4" />
+      <circle cx="42" cy="70" r="3.2" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.4" />
+      <circle cx="54" cy="70" r="3.2" fill="#F6D64A" stroke="#23201C" strokeWidth="1.4" />
+      <path d="M64 67h44M64 73h28" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      <rect x="22" y="88" width="92" height="20" rx="3" fill="#FBF7EE" stroke="#23201C" strokeWidth="2" />
+      <rect x="30" y="94" width="9" height="4.5" rx="1.5" fill="#6E675E" opacity=".5" />
+      <rect x="30" y="100.5" width="9" height="4.5" rx="1.5" fill="#6E675E" opacity=".32" />
+      <rect x="43" y="94" width="9" height="4.5" rx="1.5" fill="#6E675E" opacity=".32" />
+      <rect x="43" y="100.5" width="9" height="4.5" rx="1.5" fill="#6E675E" opacity=".5" />
+      <rect x="56" y="94" width="14" height="11" rx="2" fill="#F6D64A" stroke="#23201C" strokeWidth="1.4" />
+      <path d="M78 96h26M78 101h18" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      <rect x="26" y="116" width="84" height="20" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="2" />
+      <rect x="34" y="122" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="46" y="122" width="8" height="8" rx="1.5" fill="#F6D64A" stroke="#23201C" strokeWidth="1.3" />
+      <rect x="58" y="122" width="8" height="8" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.3" />
+      <path d="M74 123h26M74 129h16" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" />
+
+      {/* flow arrows up the stack */}
+      <g fill="none" stroke="#6E675E" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M68 59.5V56.5M65.5 58 68 55.5l2.5 2.5" />
+        <path d="M68 87.5V84.5M65.5 86 68 83.5l2.5 2.5" />
+        <path d="M68 115.5V112.5M65.5 114 68 111.5l2.5 2.5" />
+      </g>
+      <text x="68" y="152" textAnchor="middle" className="font-title" fontSize="15" fontWeight="600" fill="#6E675E">
+        32 layers
+      </text>
+
+      {/* RoPE coil */}
+      {coilY.map((y, i) => (
+        <g key={y} className={`v-ll-loop v-ll-loop${i + 1}`}>
+          <path d={`M147 ${y}A19 6.5 0 0 1 185 ${y}`} fill="none" stroke="#23201C" strokeWidth="6.6" strokeLinecap="round" />
+          <path d={`M147 ${y}A19 6.5 0 0 1 185 ${y}`} fill="none" stroke="#C99A4E" strokeWidth="3.2" strokeLinecap="round" />
+          <path d={`M147 ${y}A19 6.5 0 0 0 185 ${y}`} fill="none" stroke="#23201C" strokeWidth="6.6" strokeLinecap="round" />
+          <path d={`M147 ${y}A19 6.5 0 0 0 185 ${y}`} fill="none" stroke="#E7C98C" strokeWidth="3.2" strokeLinecap="round" />
+          <path d={`M156.5 ${y + 4.8}l3.2-2.2M170 ${y + 5.6}l3.2-2.4`} fill="none" stroke="#8C6A3A" strokeWidth="1.3" strokeLinecap="round" />
+        </g>
+      ))}
+
+      {/* loose rope end */}
+      <path
+        d="M185 114C196 119 200 130 192 138C187 143 179 141 178 135C177.5 131 181 128.5 184 131"
+        fill="none"
+        stroke="#23201C"
+        strokeWidth="6.6"
+        strokeLinecap="round"
+      />
+      <path
+        d="M185 114C196 119 200 130 192 138C187 143 179 141 178 135C177.5 131 181 128.5 184 131"
+        fill="none"
+        stroke="#E7C98C"
+        strokeWidth="3.2"
+        strokeLinecap="round"
+      />
+
+      {/* rotation */}
+      <text x="166" y="21" textAnchor="middle" className="font-title" fontSize="15" fontWeight="600" fill="#6E675E">
+        RoPE
+      </text>
+      <path className="v-ll-arrow" d="M145 47C150 32 182 32 187 45" fill="none" stroke="#C8462F" strokeWidth="2.1" strokeLinecap="round" pathLength="1" />
+      <path
+        className="v-ll-arrow"
+        d="M181.7 40.4 187 45l.8-6.9"
+        fill="none"
+        stroke="#C8462F"
+        strokeWidth="2.1"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        pathLength="1"
+      />
+    </svg>
+  );
+}
+
+/** Course 03 · BERT: two masked blanks in a sentence, with arrows reading in both directions. */
+function BertVig() {
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-bert" aria-hidden="true" focusable="false">
+      <g transform="rotate(-1.2 110 84)">
+        <rect x="12" y="12" width="196" height="142" rx="3.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="2.2" />
+
+        {/* bidirectional reading arrows */}
+        <path className="v-be-arrow1" d="M28 54C62 34 158 34 192 54" fill="none" stroke="#2F5D8C" strokeWidth="2.3" strokeLinecap="round" pathLength="1" />
+        <path
+          className="v-be-arrow1"
+          d="M183.5 52.5 192 54l-4.5-7.5"
+          fill="none"
+          stroke="#2F5D8C"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength="1"
+        />
+        <path className="v-be-arrow2" d="M192 126C158 144 62 144 28 126" fill="none" stroke="#2F5D8C" strokeWidth="2.3" strokeLinecap="round" pathLength="1" />
+        <path
+          className="v-be-arrow2"
+          d="M36.5 127.5 28 126l4.5 7.5"
+          fill="none"
+          stroke="#2F5D8C"
+          strokeWidth="2.3"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          pathLength="1"
+        />
+
+        {/* sentence with two masked blanks */}
+        <text x="32" y="93.5" className="font-hand" fontSize="14.5" fill="#23201C">
+          the
+        </text>
+        <rect x="55" y="75" width="34" height="28" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.9" />
+        <text x="95" y="93.5" className="font-hand" fontSize="14.5" fill="#23201C">
+          sat on the
+        </text>
+        <rect x="153" y="75" width="34" height="28" rx="3" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.9" />
+
+        <text className="v-be-q v-be-q1 font-title" x="72" y="95.5" textAnchor="middle" fontSize="20" fontWeight="600" fill="#6E675E">
+          ?
+        </text>
+        <text className="v-be-q v-be-q2 font-title" x="170" y="95.5" textAnchor="middle" fontSize="20" fontWeight="600" fill="#6E675E">
+          ?
+        </text>
+
+        <g className="v-be-fill v-be-fill1">
+          <rect x="57" y="81.5" width="30" height="15" rx="2" fill="#F6D64A" />
+          <text x="72" y="93.5" textAnchor="middle" className="font-hand" fontSize="14.5" fill="#23201C">
+            cat
+          </text>
+        </g>
+        <g className="v-be-fill v-be-fill2">
+          <rect x="155" y="81.5" width="30" height="15" rx="2" fill="#F6D64A" />
+          <text x="170" y="93.5" textAnchor="middle" className="font-hand" fontSize="14.5" fill="#23201C">
+            mat
+          </text>
+        </g>
+      </g>
+    </svg>
+  );
+}
+
+/** Course 04 · Mixtral: one token card goes through the gate to two of the expert drawers. */
+function MixtureVig() {
+  const drawers = [
+    { n: 1, y: 26, picked: false },
+    { n: 2, y: 58, picked: true },
+    { n: 3, y: 90, picked: false },
+    { n: 4, y: 122, picked: true },
+  ];
+
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-mixture" aria-hidden="true" focusable="false">
+      {/* expert cabinet */}
+      <text x="168" y="13" textAnchor="middle" className="font-hand" fontSize="12.5" fill="#6E675E">
+        experts
+      </text>
+      <rect x="128" y="20" width="80" height="134" rx="4" fill="#EFE6D3" stroke="#23201C" strokeWidth="2.2" />
+
+      {/* glow behind the two chosen drawers */}
+      <rect className="v-mx-glow v-mx-glow1" x="130" y="54" width="76" height="34" rx="6" fill="#F6D64A" opacity=".4" />
+      <rect className="v-mx-glow v-mx-glow2" x="130" y="118" width="76" height="34" rx="6" fill="#F6D64A" opacity=".4" />
+
+      {/* routes from the gate to drawers 2 and 4 */}
+      <path
+        className="v-mx-route v-mx-route1"
+        d="M86.6 80.2C96 72 105 68 116 68.7C124 69.2 130 70.3 140 71"
+        fill="none"
+        stroke="#2F5D8C"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        pathLength="1"
+      />
+      <path
+        className="v-mx-route v-mx-route2"
+        d="M86.6 97.8C96 108 105 131 117 134.1C124 135.7 130 135.6 140 135"
+        fill="none"
+        stroke="#2F5D8C"
+        strokeWidth="2.3"
+        strokeLinecap="round"
+        pathLength="1"
+      />
+
+      {/* expert drawers */}
+      {drawers.map((d) => {
+        const cy = d.y + 13;
+        return (
+          <g key={d.n} className={d.picked ? `v-mx-drawer v-mx-d${d.n}` : "v-mx-drawer"}>
+            <rect
+              x="134"
+              y={d.y}
+              width="68"
+              height="26"
+              rx="2.5"
+              fill={d.picked ? "#F6D64A" : "#FBF7EE"}
+              stroke="#23201C"
+              strokeWidth="1.8"
+            />
+            <text x="141" y={cy + 5} className="font-title" fontSize="15" fontWeight="600" fill="#23201C" opacity=".78">
+              {d.n}
+            </text>
+            {d.picked ? (
+              <text x="166" y={cy + 4.5} textAnchor="middle" className="font-hand" fontSize="13" fill="#23201C">
+                cat
+              </text>
+            ) : (
+              <path
+                d={`M156 ${cy - 3}h22M156 ${cy + 3}h14`}
+                stroke="#6E675E"
+                strokeWidth="1.5"
+                strokeLinecap="round"
+                opacity=".4"
+              />
+            )}
+            <circle cx="195" cy={cy} r="2.8" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.8" />
+          </g>
+        );
+      })}
+
+      {/* the one token being routed */}
+      <g className="v-mx-token">
+        <g transform="rotate(-2 30 88)">
+          <rect x="8" y="73" width="44" height="30" rx="3.5" fill="#F6D64A" stroke="#23201C" strokeWidth="2.1" />
+          <text x="30" y="93" textAnchor="middle" className="font-title" fontSize="20" fontWeight="600" fill="#23201C">
+            cat
+          </text>
+        </g>
+      </g>
+      <text x="8" y="64" className="font-hand" fontSize="12" fill="#6E675E">
+        one token
+      </text>
+
+      {/* gate valve */}
+      <path d="M52 88h13.5" fill="none" stroke="#2F5D8C" strokeWidth="2.3" strokeLinecap="round" />
+      <g className="v-mx-valve">
+        <circle cx="78" cy="89" r="12.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="2.2" />
+        <path d="M70.5 81.5l15 15M85.5 81.5l-15 15" fill="none" stroke="#23201C" strokeWidth="1.9" strokeLinecap="round" />
+        <circle cx="78" cy="89" r="2.4" fill="#C8462F" stroke="#23201C" strokeWidth="1.3" />
+      </g>
+      <path d="M78 76.5V64" fill="none" stroke="#23201C" strokeWidth="2.4" strokeLinecap="round" />
+      <g className="v-mx-wheel">
+        <circle cx="78" cy="56" r="7.5" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.9" />
+        <path d="M70.5 56h15" fill="none" stroke="#C8462F" strokeWidth="2.4" strokeLinecap="round" />
+        <circle cx="78" cy="56" r="1.7" fill="#23201C" />
+      </g>
+      <text x="97" y="52" className="font-hand" fontSize="12.5" fill="#6E675E">
+        gate
       </text>
     </svg>
   );

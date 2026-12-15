@@ -1,0 +1,123 @@
+/* Shared shell for Field Notes Books 02–07. Chapter scenes bring their own
+   CSS in src/books/<id>/book.css, scoped with .b2- … .b7-. */
+
+.fieldbook-notebook {
+  --book-cloth: #4e735f;
+  --book-cloth-dark: #385646;
+}
+
+.fieldbook-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.fieldbook-runhead {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1;
+  color: var(--pencil, #6e675e);
+  white-space: nowrap;
+}
+
+@media (min-width: 700px) {
+  .fieldbook-runhead {
+    display: inline-flex;
+  }
+}
+
+.fieldbook-cloth-dot {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 11px;
+  height: 15px;
+  border: 1.5px solid rgba(35, 32, 28, 0.72);
+  border-radius: 2px 3px 3px 2px;
+  background-color: var(--book-cloth, #4e735f);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.16) 0 30%, transparent 30% 100%);
+  box-shadow: 2px 1px 0 rgba(35, 32, 28, 0.14);
+}
+
+.fieldbook-drawer {
+  max-height: min(74vh, 560px);
+  overflow-y: auto;
+}
+
+.fieldbook-drawer-head {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  padding: 2px 8px 0;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.fieldbook-drawer-promise {
+  margin: 5px 8px 7px;
+  padding-bottom: 7px;
+  border-bottom: 1px dashed rgba(110, 103, 94, 0.35);
+  font-family: var(--font-body);
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #6e675e;
+}
+
+/* Footer progress: eight ticks for eight chapters. */
+
+.fieldbook-progress {
+  display: none;
+  align-items: center;
+  gap: 5px;
+}
+
+@media (min-width: 560px) {
+  .fieldbook-progress {
+    display: flex;
+  }
+}
+
+.fieldbook-tick {
+  width: 6px;
+  height: 9px;
+  border-radius: 2px;
+  border: 1.2px solid rgba(110, 103, 94, 0.55);
+  background: transparent;
+  transition: background-color 180ms ease, width 180ms ease, border-color 180ms ease;
+}
+
+.fieldbook-tick.is-done {
+  border-color: transparent;
+  background: rgba(110, 103, 94, 0.55);
+}
+
+.fieldbook-tick.is-active {
+  width: 15px;
+  border-color: #23201c;
+  background: #f6d64a;
+}
+
+.fieldbook-stage .page-turn .doodle-btn {
+  white-space: nowrap;
+}
+
+@media (max-width: 359px) {
+  .fieldbook-stage .page-turn .doodle-btn {
+    padding: 0.4rem 0.65rem;
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fieldbook-tick {
+    transition: none;
+  }
+}

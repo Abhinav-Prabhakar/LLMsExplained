@@ -164,23 +164,33 @@ LIBRARY HOMEPAGE (as built in src/home/, styles in src/home/home.css)
 =====================================================================
 Idea: the site is a small lending library of cloth-bound field notebooks.
 Seven thin books teach "build an LLM from the ground up", read in order.
-Book 01, How Attention Works, is live; Books 02–07 sit on the shelf as
-future signatures. The homepage is the library desk, almost wordless.
+All seven Field Notes books (Book 01 How Attention Works, plus Books 02–07
+at #embeddings, #block, #training, #sampling, #alignment, #capstone) are
+live, and a second "Building LLM" workshop series sits below the shelf
+with Course 01, Re-building GPT-2 from scratch, live at #gpt2. The
+homepage is the library desk, almost wordless.
 
 Routing (src/lib/route.ts, unit tested in src/lib/route.test.ts):
   "" / "#" / "#/" / "#home" / "#library" → homepage
-  "#attention", "#attention/0"…"#attention/7" → lesson chapters
-  legacy "#0"…"#7" → matching chapter
+  "#attention", "#attention/0"…"#attention/7" → Book 01 chapters
+  legacy "#0"…"#7" → matching Book 01 chapter
+  "#embeddings" | "#block" | "#training" | "#sampling" | "#alignment"
+    | "#capstone" with optional "/<0-7>" → Field Notes Books 02–07
+  "#gpt2" (→ lesson 1, chapter 0) and "#gpt2/<lesson 1-6>/<chapter 0-3>"
+    → Building LLM course chapters; bad lesson → 1/0, bad chapter → 0
   unknown hash → homepage; bad chapter number (#attention/12) → 0
-  lessonHash(n) builds "#attention/N" clamped to 0…7.
+  lessonHash(n), bookHash(book, n), gpt2Hash(lesson, n) build canonical
+  hashes clamped to their ranges.
   In-page homepage scrolling uses buttons + scrollIntoView so the hash
   never fights the router. document.title updates per route; route
   changes focus the page h1 (or #home-title), close the compact drawer
-  and scroll to top, but never on first load.
+  and scroll to top, but never on first load. GPT-2 and Field Notes book
+  shells manage their own focus/scroll on route change.
 
 Page anatomy (top to bottom):
-  1. Top bar — open-book mark + "Field Notes"; in-page buttons "The shelf"
-     and "How it works" (shown ≥720px); yellow "Start reading" CTA.
+  1. Top bar — open-book mark + "Field Notes"; in-page buttons "The shelf",
+     "Building LLM" and "How it works" (shown ≥720px); yellow
+     "Start reading" CTA. "Building LLM" scrolls to #build.
   2. Hero, an open cloth-bound Book 01 on the desk:
      - Left leaf: "Build an LLM, from the ground up." with a hand-drawn
        highlighter swipe; one-line promise; "start here" red arrow note;
@@ -200,10 +210,14 @@ Page anatomy (top to bottom):
   3. The shelf — featured Book 01 cover (larger, with vignette plate,
      title, ribbon; hovering lifts the cover and slides the ruled
      library card out beneath) beside its stamp, title, blurb and "Read
-     Book 01" CTA. Below, six upcoming covers in a 2/3-column grid, each
-     with its own cloth colour, number, 220×170 hand-drawn SVG vignette
-     in a cream plate, title, short blurb and status stamp ("up next" /
-     "in the bindery"). Wooden shelf boards sit under every cover.
+     Book 01" CTA. Below, the six other books — 02 Tokens & Embeddings,
+     03 The Transformer Block, 04 Training & Gradients, 05 Sampling &
+     Generation, 06 Alignment & Chat, 07 Capstone: Build a Tiny GPT — in
+     a 2/3-column grid, each a live link to `#<book>/0` with its own
+     cloth colour, number, 220×170 hand-drawn SVG vignette in a cream
+     plate, title, short blurb and a "read it" stamp (the section note
+     reads "Seven thin books, read in order. All seven are ready.").
+     Wooden shelf boards sit under every cover.
   4. Inside Book 01 — an illustrated contents card (rough frame, dotted
      paper, "8 chapters" round stamp) listing all eight chapters with a
      32×32 glyph, name, teaser line and arrow; links go straight to
@@ -220,7 +234,21 @@ Page anatomy (top to bottom):
      in 60ms stagger, START stamp lands, pocket dips. The whole pocket
      is one link to #attention/0. Under reduced motion the card starts
      dealt. "Start with one sentence." headline + one-line note.
-  7. Colophon footer (open-book mark, one line on type/source, GitHub
+  7. Building LLM workshop shelf (#build, src/home/BuildShelf.tsx +
+     build.css) — a second series below the Field Notes shelf, styled as
+     a workbench corner of the same library. Heading "Building LLM" with
+     crossed ruler-and-pencil crest and "workshop notes, Python + NumPy"
+     tagline. Featured live Course 01, "Re-building GPT-2 from scratch":
+     a cloth-bound cover on a drafting plan with vignette plate, ribbon,
+     wooden board and bench pencil; status stamp "live", title, blurb
+     ("Build a GPT-2 that trains, writes, and fits in your head — Python
+     and NumPy only."), six-lesson ruled syllabus (Next token, Vectors,
+     Attention, Block, Training, Generate — each links straight to
+     #gpt2/<n>/0, labelled "start anywhere"), and an "Open the course"
+     CTA to #gpt2/1/0. Below, "Next on the bench" holds three upcoming
+     non-link covers — Llama 3, BERT, Mixtral — each with its own cloth
+     colour, vignette and status stamp. No horizontal overflow at 320px.
+  8. Colophon footer (open-book mark, one line on type/source, GitHub
      link) and a fixed 40px pause toggle bottom-right.
 
 Vignette signatures (cover-plate stories, ~4.8–5.8s gentle loops):
@@ -336,6 +364,103 @@ Keyboard & motion:
     "Back to the shelf →" pointing at #home.
 
 =====================================================================
+BUILDING LLM SERIES (as built in src/gpt2/)
+=====================================================================
+A second, separate series of hands-on build courses in the same notebook
+language. Course 01 is Re-building GPT-2 from scratch (6 lessons × 4
+chapters = 24 chapters), where every chapter is a drawn scene, a tiny
+interaction, a verified Python + NumPy snippet, and an inline check.
+
+Content & curriculum (src/content/gpt2.ts, src/gpt2/data.ts):
+  Lesson 01 Next token — The prediction machine: next token, BPE,
+    tensors/shapes, exploded blueprint of the machine.
+  Lesson 02 Vectors — Words become vectors: embedding lookup, position
+    stamps, LayerNorm, residual stream.
+  Lesson 03 Attention — The attention trick: Q/K/V, causal mask, four
+    heads, the NumPy function line by line.
+  Lesson 04 Block — The transformer block: GELU + MLP, pre-LN block and
+    residual bypass, stacking + tied head, full dry run on one prompt.
+  Lesson 05 Training — Training from scratch: cross-entropy loss,
+    backprop, AdamW, real Tiny GPT-2 run playback.
+  Lesson 06 Generate — Generate & scale: temperature / top-k / top-p
+    sampling, KV cache, scaling dials to GPT-2 small, one-page recap.
+  Shared canon: byte-level toy vocab 256, block 64, embd 64, 4 heads,
+  2 layers, MLP 256 → 120,576 parameters for Tiny GPT-2; real GPT-2
+  small = 124,439,808 parameters; prompt "the cat sat on the" →
+  [" mat"," rug"," floor"," sofa"," bed"," moon"] with logits
+  [3.0, 2.4, 2.0, 1.5, 1.0, 0.2], probs
+  [0.428, 0.235, 0.157, 0.096, 0.058, 0.026], loss 0.848, ppl 2.34.
+  Real lab run (scripts/tiny_gpt2_lab.py → src/gpt2/lab/tinyRun.json,
+  tested by tinyRun.test.ts): 120,576 params, gradient-check max rel
+  error 8.1e-7, 800 steps, loss 5.5456 → 0.078682, 81 loss points,
+  6 checkpoints (0/80/200/400/600/800), deterministic final sample.
+  Snippets: Python + NumPy + stdlib only; every chapter snippet was run
+  and its printed output matches the blueprint; code blocks use the
+  small custom highlighter in src/gpt2/kit/python.ts with tests.
+
+Course shell (src/gpt2/Gpt2Course.tsx + course.css):
+  Same notebook-on-a-desk geometry and content-width contract as Field
+  Notes. Two navigation layers:
+    - ≥1080px: six lesson divider tabs across the top edge (two-digit
+      number + short lesson name) and a right-edge rail of the four
+      chapter tabs for the active lesson. Footer Back/Next crosses
+      lesson boundaries; 24-tick progress (6 groups × 4) shows the whole
+      course; the last chapter offers "Back to the library →".
+    - compact: one chapter tab at top-left and a Lesson N/6 pill at
+      top-right both open one shared Contents drawer holding all six
+      lessons and the active lesson's four chapters. Escape, outside
+      tap, or switching route closes it; Escape returns focus.
+  Header: "The library" crumb (#home), running head "Building LLM ·
+  Re-building GPT-2 from scratch" ≥700px, lesson pill as needed.
+  Route changes focus the h1, scroll to top, update document.title to
+  "<chapter tab> · GPT-2 from scratch — Field Notes". Reduced motion:
+  all scenes rest in a complete static pose and skip timers/loops.
+  The 24 chapter components live in src/gpt2/chapters/lessonN/, own
+  `.lN-`-prefixed CSS, and register in src/gpt2/registry.tsx.
+  Chapter interaction/check formats are unique per chapter (railway
+  switchyard + flap, bead-string BPE press + tally strip, shape-tag
+  luggage run + stamp tray, exploded blueprint + slip ordering, card
+  catalog + withdrawal slip, position stamp rail + ticket tabs,
+  normalisation ruler + word chips, receipt residual + bug lines, and
+  so on; see design/gpt2/lesson-*.md and design/gpt2/REVIEW.md).
+
+=====================================================================
+FIELD NOTES BOOKS 02–07 (as built in src/books/)
+=====================================================================
+The remaining six Field Notes books are now live at the routes above:
+  02 Tokens & Embeddings (#embeddings, green) — The Word Butcher's Map
+  03 The Transformer Block (#block, red) — The Bookbinder's Press
+  04 Training & Gradients (#training, ochre) — Rolling Down the Margin
+  05 Sampling & Generation (#sampling, teal) — The Maybe Fan
+  06 Alignment & Chat (#alignment, plum) — The Red-Pencil Reply
+  07 Capstone: Build a Tiny GPT (#capstone, charcoal) — The Pocket Press
+Each book has 8 chapters (0–7) with its own 8-chapter story, shared toy
+data, and a distinct primary interaction and check format per chapter
+(design/fieldnotes/book-N.md; audit in design/fieldnotes/REVIEW.md).
+Book 01 (#attention) and its shell/chapters are untouched.
+
+Catalogue & shell:
+  src/content/fieldnotes.ts holds each book's number, title, blurb,
+  cloth colours, promise, and its 8 chapters' tab/title/intro synced
+  from the blueprints; chapter strings are unit tested
+  (fieldnotes.test.ts), and route round-trips are covered in route.test.ts.
+  src/books/FieldBook.tsx + book.css render the same notebook-on-a-desk:
+  eight right-edge chapter tabs ≥1080px, or a compact chapter tab that
+  opens an 8-chapter Contents drawer with the book's cloth dot, promise
+  and chapter titles (Escape/outside tap/focus-out closes it). Header
+  shows "The shelf" crumb + running head "Book 0N · Title" (≥700px).
+  Footer: Back (disabled at 0), 8 progress ticks (≥560px), Next named
+  chapter; at chapter 7 it carries on to the next book's chapter 0,
+  and Book 07 ends with "Back to the shelf →". Route changes focus the
+  h1, scroll to top, and set document.title to
+  "<chapter tab> · <book title> — Field Notes". Chapter scenes live in
+  src/books/<id>/ (Ch0.tsx–Ch7.tsx, book.css `.bN-`-prefixed, local
+  helpers, tests where math is pure) and register in src/books/registry.tsx.
+  As with everything else, reduced-motion shows a complete static pose,
+  every interaction is keyboard/tap operable, and checks are inline parts
+  of the page with gentle hand-written nudges (no red X, no QuizCard).
+
+=====================================================================
 TECH
 =====================================================================
 React + Vite + TypeScript. rough.js for drawing. Framer Motion or GSAP for
@@ -345,19 +470,34 @@ self-contained HTML file with vanilla JS + rough.js from CDN — state which
 you did.
 
 Architecture
-  /src/content/chapters.ts   all chapter copy, questions, answers
-  /src/content/courses.ts    the 7-book shelf catalogue + chapter teasers
+  /src/content/chapters.ts   Book 01 copy, questions, answers
+  /src/content/courses.ts    the Field Notes shelf catalogue + teasers
+  /src/content/fieldnotes.ts Field Notes Books 02–07 catalogue (synced)
+  /src/content/gpt2.ts       GPT-2 course metadata (lessons/chapters)
+  /src/content/buildCourses.ts Building LLM shelf catalogue
   /src/lib/attention.ts      pure functions: score, softmax, weightedSum,
                              sharpness scaling — with unit tests
-  /src/lib/route.ts          tiny hash router + route tests
+  /src/lib/route.ts          tiny hash router + route tests for all series
   /src/home/                 homepage: Home, HeroBook, AttentionPlayground,
-                             Shelf, Vignettes, InsideBook, ChapterGlyph,
-                             Method, Checkout, BookMark, home.css
+                             Shelf, BuildShelf, Vignettes, InsideBook,
+                             ChapterGlyph, Method, Checkout, BookMark,
+                             home.css, build.css
+  /src/gpt2/                 GPT-2 course shell (Gpt2Course, course.css),
+                             shared kit (CodeBlock, Python highlighter,
+                             kit.css, data.ts), lab data (tinyRun.json +
+                             test), chapters/lesson1…lesson6, registry.tsx
+  /src/books/                Field Notes Books 02–07 shell (FieldBook,
+                             book.css, registry.tsx) + per-book dirs
+                             embeddings/, block/, training/, sampling/,
+                             alignment/, capstone/
   /src/components/           Doodle primitives (RoughBox, RoughArrow,
                              StickyNote, Highlighter, Slider, QuizCard,
                              SketchIcons)
-  /src/chapters/             one component per chapter
-Keep attention math pure and tested; keep all copy out of components.
+  /src/chapters/             Book 01 chapter components
+  /scripts/tiny_gpt2_lab.py  reproducible real Tiny GPT-2 training run
+  /design/                   briefs, blueprints, builder contracts and
+                             review notes for both series
+Keep pure math/data tested; keep all copy out of components.
 
 No backend. No auth. No analytics. No external network calls except fonts
 (self-host them if possible).

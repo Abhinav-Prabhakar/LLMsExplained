@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { CHAPTERS } from "./content/chapters";
+import { getFieldBook, getFieldChapter } from "./content/fieldnotes";
+import { getGpt2Chapter } from "./content/gpt2";
 import { RoughFrame } from "./components/Doodle";
+import { FieldBook } from "./books/FieldBook";
 import { BookMark } from "./home/BookMark";
 import { Home } from "./home/Home";
+import { Gpt2Course } from "./gpt2/Gpt2Course";
 import { lessonHash, parseRoute, type Route } from "./lib/route";
 import Ch0Hook from "./chapters/Ch0Hook";
 import Ch1Tokens from "./chapters/Ch1Tokens";
@@ -21,7 +25,10 @@ function readRoute(): Route {
 }
 
 function keyOf(route: Route): string {
-  return route.kind === "home" ? "home" : `lesson-${route.chapter}`;
+  if (route.kind === "home") return "home";
+  if (route.kind === "gpt2") return `gpt2-${route.lesson}-${route.chapter}`;
+  if (route.kind === "book") return `book-${route.book}-${route.chapter}`;
+  return `lesson-${route.chapter}`;
 }
 
 export default function App() {
@@ -52,6 +59,8 @@ export default function App() {
   useEffect(() => {
     if (lastKey.current === routeKey) return;
     lastKey.current = routeKey;
+    // The GPT-2 and Field Notes book shells manage their own focus and scroll.
+    if (route.kind === "gpt2" || route.kind === "book") return;
     if (route.kind === "home") {
       document.getElementById("home-title")?.focus({ preventScroll: true });
     } else {
@@ -61,10 +70,16 @@ export default function App() {
   }, [route, routeKey]);
 
   useEffect(() => {
-    document.title =
-      route.kind === "home"
-        ? HOME_TITLE
-        : `${CHAPTERS[route.chapter].tab} · How Attention Works — Field Notes`;
+    if (route.kind === "home") {
+      document.title = HOME_TITLE;
+    } else if (route.kind === "gpt2") {
+      document.title = `${getGpt2Chapter(route.lesson, route.chapter).tab} · GPT-2 from scratch — Field Notes`;
+    } else if (route.kind === "book") {
+      const book = getFieldBook(route.book);
+      document.title = `${getFieldChapter(route.book, route.chapter).tab} · ${book.title} — Field Notes`;
+    } else {
+      document.title = `${CHAPTERS[route.chapter].tab} · How Attention Works — Field Notes`;
+    }
   }, [route]);
 
   // Escape or a tap outside closes the compact chapter index; Escape also hands focus back to its tab.
@@ -104,6 +119,8 @@ export default function App() {
   }, []);
 
   if (isHome) return <Home />;
+  if (route.kind === "gpt2") return <Gpt2Course lesson={route.lesson} chapter={route.chapter} />;
+  if (route.kind === "book") return <FieldBook book={route.book} chapter={route.chapter} />;
 
   return (
     <div className="notebook-stage">
