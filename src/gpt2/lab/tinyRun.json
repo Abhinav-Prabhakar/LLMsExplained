@@ -1,0 +1,430 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "n_embd": 64,
+    "n_head": 4,
+    "n_layer": 2,
+    "params": 120576,
+    "peak_lr": 0.003,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "steps": 800
+  },
+  "corpus": "the cat sat on the mat.\nthe cat sat on the mat and looked at the rain.\nthe mat was red and warm.\nthe cat was gray and small.\nher name was Mabel.\n\nMabel lived in a small library.\nthe library had one long table, two green lamps, and a tall window.\nevery morning the librarian opened the door and said, \"good morning, Mabel.\"\nMabel did not answer. she was a cat.\nshe walked to the window and sat on the red mat.\n\nthe cat sat on the mat and watched the children read.\nthe children read books about birds, boats, and the moon.\na boy read about a bird that could not sing.\na girl read about a boat that sailed to the moon.\nMabel listened to every page.\n\nwhen the sun went down, the library grew quiet.\nthe librarian turned off the lamps and said, \"good night, Mabel.\"\nMabel stayed on the mat.\nthe cat sat on the mat and closed her eyes.\nthe mat was warm, the library was still, and Mabel was home.\n",
+  "prompt": "the cat sat on the",
+  "loss_steps": [
+    [
+      0,
+      5.545592
+    ],
+    [
+      10,
+      4.928198
+    ],
+    [
+      20,
+      3.860988
+    ],
+    [
+      30,
+      2.97948
+    ],
+    [
+      40,
+      2.507554
+    ],
+    [
+      50,
+      2.187572
+    ],
+    [
+      60,
+      2.001966
+    ],
+    [
+      70,
+      1.894205
+    ],
+    [
+      80,
+      1.748372
+    ],
+    [
+      90,
+      1.644666
+    ],
+    [
+      100,
+      1.482315
+    ],
+    [
+      110,
+      1.419739
+    ],
+    [
+      120,
+      1.271044
+    ],
+    [
+      130,
+      1.102526
+    ],
+    [
+      140,
+      0.930316
+    ],
+    [
+      150,
+      0.786529
+    ],
+    [
+      160,
+      0.677488
+    ],
+    [
+      170,
+      0.559999
+    ],
+    [
+      180,
+      0.516123
+    ],
+    [
+      190,
+      0.484838
+    ],
+    [
+      200,
+      0.415141
+    ],
+    [
+      210,
+      0.335753
+    ],
+    [
+      220,
+      0.316071
+    ],
+    [
+      230,
+      0.276996
+    ],
+    [
+      240,
+      0.290018
+    ],
+    [
+      250,
+      0.249947
+    ],
+    [
+      260,
+      0.238815
+    ],
+    [
+      270,
+      0.238562
+    ],
+    [
+      280,
+      0.235263
+    ],
+    [
+      290,
+      0.21783
+    ],
+    [
+      300,
+      0.19939
+    ],
+    [
+      310,
+      0.203282
+    ],
+    [
+      320,
+      0.202743
+    ],
+    [
+      330,
+      0.183382
+    ],
+    [
+      340,
+      0.197714
+    ],
+    [
+      350,
+      0.187973
+    ],
+    [
+      360,
+      0.168597
+    ],
+    [
+      370,
+      0.163176
+    ],
+    [
+      380,
+      0.170367
+    ],
+    [
+      390,
+      0.150178
+    ],
+    [
+      400,
+      0.148014
+    ],
+    [
+      410,
+      0.125201
+    ],
+    [
+      420,
+      0.129817
+    ],
+    [
+      430,
+      0.131225
+    ],
+    [
+      440,
+      0.132078
+    ],
+    [
+      450,
+      0.110532
+    ],
+    [
+      460,
+      0.122576
+    ],
+    [
+      470,
+      0.118371
+    ],
+    [
+      480,
+      0.133337
+    ],
+    [
+      490,
+      0.118176
+    ],
+    [
+      500,
+      0.118577
+    ],
+    [
+      510,
+      0.11014
+    ],
+    [
+      520,
+      0.111202
+    ],
+    [
+      530,
+      0.110173
+    ],
+    [
+      540,
+      0.103885
+    ],
+    [
+      550,
+      0.104316
+    ],
+    [
+      560,
+      0.102187
+    ],
+    [
+      570,
+      0.101871
+    ],
+    [
+      580,
+      0.095826
+    ],
+    [
+      590,
+      0.09546
+    ],
+    [
+      600,
+      0.093966
+    ],
+    [
+      610,
+      0.091254
+    ],
+    [
+      620,
+      0.086392
+    ],
+    [
+      630,
+      0.087447
+    ],
+    [
+      640,
+      0.086599
+    ],
+    [
+      650,
+      0.086008
+    ],
+    [
+      660,
+      0.085883
+    ],
+    [
+      670,
+      0.084305
+    ],
+    [
+      680,
+      0.08617
+    ],
+    [
+      690,
+      0.08303
+    ],
+    [
+      700,
+      0.080899
+    ],
+    [
+      710,
+      0.083614
+    ],
+    [
+      720,
+      0.082479
+    ],
+    [
+      730,
+      0.082062
+    ],
+    [
+      740,
+      0.078476
+    ],
+    [
+      750,
+      0.080747
+    ],
+    [
+      760,
+      0.079727
+    ],
+    [
+      770,
+      0.077308
+    ],
+    [
+      780,
+      0.079352
+    ],
+    [
+      790,
+      0.08048
+    ],
+    [
+      800,
+      0.078682
+    ]
+  ],
+  "checkpoints": [
+    {
+      "step": 0,
+      "loss": 5.545592,
+      "sample": "the cat sat on the�·z�?���1��O�����:��}H���d�گ�V�·[p�·�tX·��A��xn������OXtpX�D·ODD�������"
+    },
+    {
+      "step": 80,
+      "loss": 1.748372,
+      "sample": "the cat sat on then admat at mad sry athee are t asas l, thee lan atan at s tabo boo on at"
+    },
+    {
+      "step": 200,
+      "loss": 0.415141,
+      "sample": "the cat sat on the mat.\nthe cat sat on the mat and clos.\nthe mat wat wat s alked at tahe r"
+    },
+    {
+      "step": 400,
+      "loss": 0.148014,
+      "sample": "the cat sat on the mat and looked at the rain.\nthe mat was red and warm.\n\nthe cat was gray"
+    },
+    {
+      "step": 600,
+      "loss": 0.093966,
+      "sample": "the cat sat on the mat.\nthe cat sat on the mat and closed her eyes.\nthe mat was warm, the "
+    },
+    {
+      "step": 800,
+      "loss": 0.078682,
+      "sample": "the cat sat on the mat.\nthe cat sat on the mat and looked at the rain.\nthe mat was red and"
+    }
+  ],
+  "final_loss": 0.078682,
+  "final_sample": "the cat sat on the mat.\nthe cat sat on the mat and looked at the rain.\nthe mat was red and",
+  "next_token": {
+    "prompt": "the cat sat on the",
+    "temperature": 1.0,
+    "top": [
+      {
+        "byte": 32,
+        "text": " ",
+        "logit": 13.497868,
+        "prob": 0.999613
+      },
+      {
+        "byte": 100,
+        "text": "d",
+        "logit": 4.789933,
+        "prob": 0.000165
+      },
+      {
+        "byte": 46,
+        "text": ".",
+        "logit": 3.995998,
+        "prob": 7.5e-05
+      },
+      {
+        "byte": 110,
+        "text": "n",
+        "logit": 2.642958,
+        "prob": 1.9e-05
+      },
+      {
+        "byte": 44,
+        "text": ",",
+        "logit": 2.540713,
+        "prob": 1.7e-05
+      },
+      {
+        "byte": 10,
+        "text": "\\x0a",
+        "logit": 2.486025,
+        "prob": 1.6e-05
+      },
+      {
+        "byte": 115,
+        "text": "s",
+        "logit": 2.200424,
+        "prob": 1.2e-05
+      },
+      {
+        "byte": 118,
+        "text": "v",
+        "logit": 2.120081,
+        "prob": 1.1e-05
+      }
+    ]
+  }
+}
