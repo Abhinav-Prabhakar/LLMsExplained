@@ -3,6 +3,8 @@
 @theme {
   --color-paper: #fbf7ee;
   --color-paper-2: #f4eee0;
+  --color-desk: #ece3d0;
+  --color-tab: #f1e9d9;
   --color-ink: #23201c;
   --color-pencil: #6e675e;
   --color-pen-blue: #2f5d8c;
@@ -17,7 +19,7 @@
 
 @layer base {
   html {
-    background: #fbf7ee;
+    background: #ece3d0;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -28,11 +30,12 @@
     font-family: var(--font-body);
     font-size: 18px;
     line-height: 1.6;
-    background-color: #fbf7ee;
+    background-color: #ece3d0;
     background-image:
-      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.11  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
-      radial-gradient(rgba(110, 103, 94, 0.16) 1px, transparent 1.2px);
-    background-size: 180px 180px, 24px 24px;
+      radial-gradient(1100px 680px at 50% 0%, rgba(255, 252, 244, 0.4), transparent 72%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.11  0 0 0 0.055 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    background-size: auto, 180px 180px;
+    background-repeat: no-repeat, repeat;
   }
 
   button,
@@ -57,7 +60,309 @@
   }
 }
 
-/* Hand-drawn buttons: doodled outline, tiny tilt and lift on hover. */
+/* ---------- Notebook shell: a sheet on a desk, with index tabs on its edge ---------- */
+
+.notebook-stage {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 52px 6px 44px;
+}
+
+.notebook {
+  position: relative;
+  z-index: 0;
+  width: 100%;
+  max-width: 720px;
+}
+
+/* Two loose sheets peeking out beneath the current page. */
+.notebook::before,
+.notebook::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(35, 32, 28, 0.12);
+  border-radius: 2px;
+  pointer-events: none;
+}
+
+.notebook::before {
+  z-index: -1;
+  background-color: #f4ede0;
+  transform: translate(3px, 4px);
+}
+
+.notebook::after {
+  z-index: -2;
+  background-color: #e9dfcc;
+  transform: translate(6px, 8px);
+  box-shadow: 0 24px 40px -24px rgba(64, 48, 28, 0.45);
+}
+
+.sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 22px 13px 22px;
+  border: 1px solid rgba(35, 32, 28, 0.14);
+  border-radius: 2px;
+  background-color: #fbf7ee;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.14  0 0 0 0 0.13  0 0 0 0 0.11  0 0 0 0.07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+    radial-gradient(rgba(110, 103, 94, 0.14) 1px, transparent 1.2px);
+  background-size: 180px 180px, 24px 24px;
+}
+
+.sheet-rule {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .notebook-stage {
+    padding: 50px 24px 56px;
+  }
+
+  .sheet {
+    padding: 32px 55px 28px;
+  }
+
+  .sheet-rule {
+    display: block;
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 22px;
+    width: 1px;
+    background: rgba(200, 70, 47, 0.4);
+    pointer-events: none;
+  }
+}
+
+@media (min-width: 900px) {
+  .notebook {
+    max-width: 832px;
+  }
+
+  .notebook::before {
+    transform: translate(4px, 5px);
+  }
+
+  .notebook::after {
+    transform: translate(8px, 10px);
+  }
+
+  .sheet {
+    padding: 34px 111px 32px;
+  }
+
+  .sheet-rule {
+    left: 62px;
+  }
+}
+
+@media (min-width: 1080px) {
+  .notebook-stage {
+    padding: 42px 24px 64px;
+  }
+
+  .notebook {
+    margin-right: 172px;
+  }
+}
+
+.chapter {
+  padding-top: 26px;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 639px) {
+  .chapter {
+    padding-top: 20px;
+  }
+}
+
+.page-enter {
+  animation: page-in 300ms cubic-bezier(0.22, 0.7, 0.25, 1) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Page-turn footer ---------- */
+
+.page-turn {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 2px dashed rgba(110, 103, 94, 0.4);
+}
+
+@media (min-width: 640px) {
+  .page-turn {
+    margin-top: 3.5rem;
+  }
+}
+
+.turn-next {
+  background-color: #f6d64a;
+}
+
+.turn-next:hover:not(:disabled) {
+  background-color: #f8df6c;
+}
+
+/* ---------- Compact index: current chapter's tab opens the contents list ---------- */
+
+.compact-index {
+  display: block;
+}
+
+.chapter-tab {
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 18px;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  padding: 0 14px 0 13px;
+  border: 1.6px solid #23201c;
+  border-bottom: 0;
+  border-radius: 11px 11px 0 0;
+  background-color: #f6d64a;
+  color: #23201c;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 160ms ease-out;
+}
+
+.chapter-tab:hover {
+  background-color: #f8df6c;
+}
+
+.index-drawer {
+  position: relative;
+  margin: 4px 0 10px;
+  padding: 10px 6px 8px;
+  background-color: #f4eee0;
+  animation: drawer-in 200ms ease-out both;
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- Desktop index tabs, on the right edge of the sheet ---------- */
+
+.index-rail {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .compact-index {
+    display: none;
+  }
+
+  .index-rail {
+    display: block;
+    position: absolute;
+    top: 104px;
+    left: 100%;
+    z-index: 20;
+  }
+
+  .index-rail ol {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+  }
+
+  .index-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    width: 156px;
+    height: 42px;
+    padding: 0 12px 0 14px;
+    border: 1.5px solid rgba(35, 32, 28, 0.48);
+    border-left: 0;
+    border-radius: 0 11px 11px 0;
+    background-color: #f1e9d9;
+    color: #5c554b;
+    font-family: var(--font-hand);
+    font-size: 1.25rem;
+    line-height: 1;
+    text-align: left;
+    white-space: nowrap;
+    transition:
+      background-color 160ms ease-out,
+      color 160ms ease-out,
+      border-color 160ms ease-out,
+      width 180ms ease-out,
+      box-shadow 160ms ease-out;
+  }
+
+  .index-tab:hover {
+    width: 162px;
+    border-color: #23201c;
+    background-color: #fbf7ee;
+    color: #23201c;
+  }
+
+  .index-tab[aria-current="step"] {
+    position: relative;
+    z-index: 2;
+    width: 168px;
+    height: 44px;
+    margin-left: -2px;
+    padding-left: 16px;
+    border: 2px solid #23201c;
+    border-left: 0;
+    background-color: #f6d64a;
+    color: #23201c;
+    font-weight: 700;
+    box-shadow: 2px 2px 0 rgba(35, 32, 28, 0.16);
+  }
+
+  .index-tab[aria-current="step"]:hover {
+    width: 168px;
+    border-color: #23201c;
+    background-color: #f6d64a;
+  }
+
+  .index-tab[aria-current="step"] > span:first-child {
+    opacity: 1;
+  }
+}
+
+/* ---------- Hand-drawn buttons: doodled outline, tiny tilt and lift on hover. ---------- */
+
 .doodle-btn {
   position: relative;
   display: inline-flex;
@@ -118,10 +423,6 @@
 
 .animate-flow {
   animation: flow-in 480ms ease-out both;
-}
-
-.tab-btn {
-  white-space: nowrap;
 }
 
 @media (prefers-reduced-motion: reduce) {
