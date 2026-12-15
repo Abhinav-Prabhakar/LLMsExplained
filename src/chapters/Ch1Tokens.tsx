@@ -3,6 +3,7 @@ import { TOKENS } from "../lib/model";
 import { QuizCard } from "../components/QuizCard";
 import { QUIZ_TOKENS } from "../content/chapters";
 import { RoughFrame, Swoosh } from "../components/Doodle";
+import { ScissorsIcon, TapeIcon } from "../components/SketchIcons";
 import { Fragment } from "react";
 
 const GAPS = TOKENS.length - 1;
@@ -44,7 +45,7 @@ export default function Ch1Tokens() {
     <div className="space-y-8">
       <div>
         <p className="font-hand text-2xl">Cut the sentence into pieces.</p>
-        <p className="text-pencil">Tap a gap, or press and drag across several gaps.</p>
+        <p className="text-pencil">Tap or drag across the gaps.</p>
       </div>
 
       <div
@@ -99,12 +100,14 @@ export default function Ch1Tokens() {
         <p className="text-lg">
           Notice <Swoosh seed="tired-piece">“tired.”</Swoosh> stays one piece, full stop and all. The model never reads letters. It gets an ID for each piece.
         </p>
-        <div className="flex flex-wrap gap-3 pt-1">
-          <button type="button" className="doodle-btn" onClick={() => setCuts(cuts.map(() => true))}>
-            Cut every gap
+        <div className="flex flex-wrap items-start gap-6 pt-1">
+          <button type="button" className="tool-btn" onClick={() => setCuts(cuts.map(() => true))}>
+            <ScissorsIcon className="tool-btn-icon h-9 w-11" />
+            <span>Cut every gap</span>
           </button>
-          <button type="button" className="doodle-btn" onClick={() => setCuts(cuts.map(() => false))}>
-            Join it back up
+          <button type="button" className="tool-btn" onClick={() => setCuts(cuts.map(() => false))}>
+            <TapeIcon className="tool-btn-icon h-9 w-11" />
+            <span>Tape it back up</span>
           </button>
         </div>
       </div>

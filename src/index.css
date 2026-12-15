@@ -361,6 +361,207 @@
   }
 }
 
+/* ---------- Library crumb & bookplate in the lesson header ---------- */
+
+.shelf-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -3px;
+  padding: 4px 7px 4px 3px;
+  border-radius: 5px;
+  color: #23201c;
+  font-family: var(--font-hand);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 160ms ease-out;
+}
+
+.shelf-crumb svg {
+  transform: rotate(-7deg);
+  transition: transform 200ms ease-out;
+}
+
+.shelf-crumb:hover {
+  background-color: rgba(246, 214, 74, 0.6);
+}
+
+.shelf-crumb:hover svg {
+  transform: rotate(3deg) translateY(-1px);
+}
+
+/* ---------- Icon-over-label tools (cut, tape, print) ---------- */
+
+.tool-btn {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 44px;
+  padding: 4px 8px 2px;
+  border: 0;
+  background: transparent;
+  color: #23201c;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.1;
+}
+
+.tool-btn > span {
+  padding: 0 2px;
+  background-image: linear-gradient(transparent 58%, rgba(246, 214, 74, 0.85) 58%);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 180ms ease-out;
+}
+
+.tool-btn:hover > span,
+.tool-btn:focus-visible > span {
+  background-size: 100% 100%;
+}
+
+.tool-btn-icon {
+  overflow: visible;
+  transition: transform 180ms ease-out;
+}
+
+.tool-btn:hover .tool-btn-icon {
+  transform: translateY(-2px) rotate(-4deg);
+}
+
+.tool-btn:active .tool-btn-icon {
+  transform: translateY(0) scale(0.95);
+}
+
+/* ---------- Query bubble & name tag (chapter 3) ---------- */
+
+.qk-mark {
+  position: absolute;
+  top: -13px;
+  left: -9px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid #23201c;
+  border-radius: 50%;
+  background-color: #f6d64a;
+  color: #2f5d8c;
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1;
+  transform: rotate(-7deg);
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.14);
+  pointer-events: none;
+}
+
+.qk-mark::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: -4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #23201c;
+  border-bottom: 2px solid #23201c;
+  background-color: #f6d64a;
+  transform: rotate(45deg);
+}
+
+.qk-tail {
+  position: absolute;
+  left: 22px;
+  bottom: -15px;
+  z-index: 2;
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.qk-string {
+  position: absolute;
+  left: 4px;
+  top: 5px;
+  width: 46px;
+  height: 46px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+/* ---------- Manila divider tabs (chapter 7) ---------- */
+
+.folder-tabs {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding-top: 8px;
+  border-bottom: 2px solid #23201c;
+}
+
+.folder-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 42px;
+  margin-bottom: -2px;
+  padding: 6px 8px 7px;
+  border: 1.7px solid rgba(35, 32, 28, 0.5);
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+  background-color: #e8d5ad;
+  color: #5c4f3c;
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    padding 160ms ease-out;
+}
+
+.folder-tab:hover {
+  background-color: #f0e0bd;
+  color: #23201c;
+}
+
+.folder-tab[aria-pressed="true"] {
+  z-index: 1;
+  min-height: 47px;
+  padding-top: 9px;
+  border-color: #23201c;
+  border-bottom: 2px solid #fbf7ee;
+  background-color: #fbf7ee;
+  color: #23201c;
+  font-weight: 700;
+}
+
+.folder-tab-num {
+  font-family: var(--font-title);
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 0.8;
+}
+
+.folder-tab-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.folder-tab-label {
+  display: none;
+  white-space: nowrap;
+}
+
+.folder-tab[aria-pressed="true"] .folder-tab-label {
+  display: inline;
+}
+
 /* ---------- Hand-drawn buttons: doodled outline, tiny tilt and lift on hover. ---------- */
 
 .doodle-btn {
@@ -377,6 +578,7 @@
   font-family: var(--font-hand);
   font-size: 1.2rem;
   line-height: 1.2;
+  text-decoration: none;
   transition: transform 160ms ease-out, box-shadow 160ms ease-out, background-color 160ms;
 }
 

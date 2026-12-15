@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { QuizCard } from "../components/QuizCard";
+import { OrderIcon, PrinterIcon, RecapIcon, SheetIcon } from "../components/SketchIcons";
 import {
   PIPELINE,
   PIPELINE_NUDGE,
@@ -10,10 +11,10 @@ import {
 import CheatSheet from "./CheatSheet";
 
 type Step = "order" | "recap" | "sheet";
-const STEPS: { id: Step; label: string }[] = [
-  { id: "order", label: "1 · Order the pipeline" },
-  { id: "recap", label: "2 · Quick recap" },
-  { id: "sheet", label: "3 · Cheat sheet" },
+const STEPS: { id: Step; num: string; label: string; name: string; icon: ReactNode }[] = [
+  { id: "order", num: "1", label: "Order", name: "Order the pipeline", icon: <OrderIcon className="h-6 w-7" /> },
+  { id: "recap", num: "2", label: "Recap", name: "Quick recap", icon: <RecapIcon className="h-6 w-7" /> },
+  { id: "sheet", num: "3", label: "Cheat sheet", name: "Cheat sheet", icon: <SheetIcon className="h-6 w-7" /> },
 ];
 
 export default function Ch7Build() {
@@ -37,19 +38,31 @@ export default function Ch7Build() {
 
   return (
     <div className="space-y-8">
-      <div role="group" aria-label="Chapter 7 sections" className="flex flex-wrap gap-2">
+      <div role="group" aria-label="Chapter 7 sections" className="folder-tabs">
         {STEPS.map((s) => (
-          <button key={s.id} type="button" aria-pressed={step === s.id} onClick={() => setStep(s.id)} className="doodle-btn">
-            {s.label}
+          <button
+            key={s.id}
+            type="button"
+            aria-pressed={step === s.id}
+            aria-label={`${s.num}. ${s.name}`}
+            title={s.name}
+            onClick={() => setStep(s.id)}
+            className="folder-tab"
+          >
+            <span aria-hidden="true" className="folder-tab-num">
+              {s.num}
+            </span>
+            <span aria-hidden="true" className="folder-tab-icon">
+              {s.icon}
+            </span>
+            <span className="folder-tab-label">{s.label}</span>
           </button>
         ))}
       </div>
 
       {step === "order" && (
         <section className="space-y-6" aria-label="Order the pipeline">
-          <p className="font-hand text-2xl">
-            Put the pieces in order, from the first step to the last. Drag them, or use the arrow buttons.
-          </p>
+          <p className="font-hand text-2xl">First step at the top.</p>
           <ol className="space-y-3">
             {order.map((idx, pos) => {
               const item = PIPELINE[idx];
@@ -119,14 +132,13 @@ export default function Ch7Build() {
 
       {step === "sheet" && (
         <section className="space-y-6" aria-label="Cheat sheet">
-          <p className="font-hand text-xl text-pencil">
-            This card stands on its own. Screenshot it, or print it to keep.
-          </p>
+          <p className="font-hand text-xl text-pencil">Tear it out and keep it.</p>
           <div className="overflow-x-auto">
             <CheatSheet />
           </div>
-          <button type="button" className="doodle-btn" onClick={() => window.print()}>
-            Print this page
+          <button type="button" className="tool-btn" aria-label="Print this page" onClick={() => window.print()}>
+            <PrinterIcon className="tool-btn-icon h-9 w-11" />
+            <span>Print</span>
           </button>
         </section>
       )}

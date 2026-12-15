@@ -64,7 +64,7 @@ export const CHAPTERS: Chapter[] = [
 
 export const HOOK = {
   sentence: "The trophy didn't fit in the suitcase because it was too big.",
-  prompt: "Your guess: what does “it” point to?",
+  prompt: "What does “it” point to?",
   choices: ["trophy", "suitcase", "can't tell"],
   reveal:
     "Whatever you picked, you just weighed which words mattered. Nobody checked a grammar rule. “Too big” and “didn't fit” pulled your attention toward one noun.",

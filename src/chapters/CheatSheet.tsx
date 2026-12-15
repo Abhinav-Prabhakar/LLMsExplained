@@ -2,6 +2,7 @@ import { CAT, IT, SCORES, TIRED, TOKENS, attentionRow } from "../lib/model";
 import { formatWeight } from "../lib/attention";
 import { roughArrow } from "../lib/rough";
 import { RoughFrame, Sketch } from "./../components/Doodle";
+import { ScissorsIcon } from "../components/SketchIcons";
 import { CHEAT_SENTENCES, SENTENCE } from "../content/chapters";
 
 /** One screen that stands alone as a screenshot. Every number comes from the same model as the chapters. */
@@ -26,7 +27,10 @@ export default function CheatSheet() {
       <RoughFrame seed="cheat-frame" roughness={1.2} />
 
       <header className="relative">
-        <p className="font-hand text-xl text-pencil">Field notes · cheat sheet</p>
+        <div aria-hidden="true" className="mb-1 flex items-center gap-2">
+          <ScissorsIcon className="h-5 w-7 shrink-0 -rotate-6" />
+          <span className="h-0 flex-1 border-t-2 border-dashed border-pencil/45" />
+        </div>
         <h2 className="font-title text-5xl leading-tight sm:text-6xl">Attention, on one page</h2>
       </header>
 

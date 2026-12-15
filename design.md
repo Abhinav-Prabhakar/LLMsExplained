@@ -160,12 +160,105 @@ Every interactive element must be keyboard operable and have a visible
 focus state that fits the hand-drawn aesthetic (a sketched outline).
 
 =====================================================================
+LIBRARY HOMEPAGE (as built in src/home/, styles in src/home/home.css)
+=====================================================================
+Idea: the site is a small lending library of cloth-bound field notebooks.
+Seven thin books teach "build an LLM from the ground up", read in order.
+Book 01, How Attention Works, is live; Books 02–07 sit on the shelf as
+future signatures. The homepage is the library desk, almost wordless.
+
+Routing (src/lib/route.ts, unit tested in src/lib/route.test.ts):
+  "" / "#" / "#/" / "#home" / "#library" → homepage
+  "#attention", "#attention/0"…"#attention/7" → lesson chapters
+  legacy "#0"…"#7" → matching chapter
+  unknown hash → homepage; bad chapter number (#attention/12) → 0
+  lessonHash(n) builds "#attention/N" clamped to 0…7.
+  In-page homepage scrolling uses buttons + scrollIntoView so the hash
+  never fights the router. document.title updates per route; route
+  changes focus the page h1 (or #home-title), close the compact drawer
+  and scroll to top, but never on first load.
+
+Page anatomy (top to bottom):
+  1. Top bar — open-book mark + "Field Notes"; in-page buttons "The shelf"
+     and "How it works" (shown ≥720px); yellow "Start reading" CTA.
+  2. Hero, an open cloth-bound Book 01 on the desk:
+     - Left leaf: "Build an LLM, from the ground up." with a hand-drawn
+       highlighter swipe; one-line promise; "start here" red arrow note;
+       dark "Open Book 01" pill + "Browse the shelf" underlined button.
+     - Right leaf: dog-eared corner, pulsing green dot, "Book 01 · How
+       attention works", and the live AttentionPlayground: tokens whose
+       highlighter backgrounds show attention weights, ink arcs to the
+       top five listeners, red arcs for the hot it→cat / tired→cat
+       pairs, a torn-paper tag with the top word + weight, and an "auto"
+       replay chip. Until touched (or paused / reduced motion), the
+       spotlight cycles it → cat → tired every 2.8s. Tokens are a
+       roving-tabindex group: arrows, Home/End, Enter/Space all work.
+     - Cover furniture: red ribbon bookmark (swings gently), 8 chapter
+       tabs (right edge ≥1120px, wrapped chips below the book under
+       that), and a yellow desk pencil. Deep blue book cloth with woven
+       texture and layered page shadows.
+  3. The shelf — featured Book 01 cover (larger, with vignette plate,
+     title, ribbon; hovering lifts the cover and slides the ruled
+     library card out beneath) beside its stamp, title, blurb and "Read
+     Book 01" CTA. Below, six upcoming covers in a 2/3-column grid, each
+     with its own cloth colour, number, 220×170 hand-drawn SVG vignette
+     in a cream plate, title, short blurb and status stamp ("up next" /
+     "in the bindery"). Wooden shelf boards sit under every cover.
+  4. Inside Book 01 — an illustrated contents card (rough frame, dotted
+     paper, "8 chapters" round stamp) listing all eight chapters with a
+     32×32 glyph, name, teaser line and arrow; links go straight to
+     #attention/N. Two columns fill down the left then right (0–3 | 4–7)
+     at ≥760px.
+  5. How each book works — three ink props on paper stages, labels only:
+     lift-the-flap "Predict, then lift"; volvelle + sliding index tab
+     "Turn, drag, play"; manila pocket with rising marked page "Keep the
+     page".
+  6. Closing pocket — manila checkout pocket holding a library card
+     (Field Notes · Lending Library, No. 01, title, 8 tick boxes reading
+     0–7, "free · eight short chapters", START stamp). IntersectionObserver
+     deals the card once at 35% visibility: card slides up, checks tick
+     in 60ms stagger, START stamp lands, pocket dips. The whole pocket
+     is one link to #attention/0. Under reduced motion the card starts
+     dealt. "Start with one sentence." headline + one-line note.
+  7. Colophon footer (open-book mark, one line on type/source, GitHub
+     link) and a fixed 40px pause toggle bottom-right.
+
+Vignette signatures (cover-plate stories, ~4.8–5.8s gentle loops):
+  01 Attention — highlighter on "it", ink threads to "cat" and "tired",
+     "looking" note. Base pose: "it" highlighted, threads drawn.
+  02 Tokens & Embeddings — "The Word Butcher's Map": scissors snip the
+     tape, scraps fly to map dots labelled cat / dog / tea.
+  03 The Transformer Block — "The Bookbinder's Press": two-shelf press,
+     token cards, blue arcs, rollers, red residual ribbon, yellow "+".
+  04 Training & Gradients — "Rolling Down the Margin": loss curve, a
+     yellow bead hops down, nudges the book spines on the right.
+  05 Sampling & Generation — "The Maybe Fan": probability cards fan,
+     the yellow card pops out, a new dash is written.
+  06 Alignment & Chat — "The Red-Pencil Reply": draft is struck out,
+     feedback tab, pencil, reply bubble with mint check stamp.
+  07 Capstone — "The Pocket Press": tape in, dial turns, red belt runs,
+     crank turns, word strip slides out with a yellow bookmark flag.
+
+Motion & pause:
+  Homepage CSS defines the complete static pose first. Every entrance
+  and loop lives inside @media (prefers-reduced-motion: no-preference),
+  so reduced motion is the still illustration with all content present.
+  The fixed toggle (.motion-toggle, aria-pressed) adds .motion-paused to
+  the homepage root, which pauses every ambient loop and the
+  playground's auto-cycle; the playground's user-driven arc draw-ins
+  still run, and the auto chip lets the user restart the cycle.
+  Checkout deals immediately under reduced motion. Hover lifts and
+  colour transitions remain.
+
+=====================================================================
 UI SHELL & NAVIGATION (as built in src/App.tsx + src/index.css)
 =====================================================================
 Navigation model: a loose notebook sheet resting on a desk, with index
 tabs on its edge. Rationale in one line: the tabs keep every beat visible
 at a glance like a real notebook's index, while the page-turn footer
 keeps the linear predict → reveal lesson one thumb-tap away.
+The lesson lives at "#attention/<chapter>" (legacy "#0"–"#7" still
+resolve); the sheet's "The shelf" breadcrumb returns to the homepage.
 
 Why this instead of a top tab bar:
   - A top row of tabs reads as a web-app toolbar; with eight items it
@@ -207,19 +300,40 @@ Tabs & type:
   stock, soft ink border. The compact chapter tab uses the same recipe
   at 40px tall, 11px top radii. Focus-visible stays the shared 2.5px
   dashed pen-blue outline.
+  Lesson header is a breadcrumb, not an eyebrow: open-book mark + "The
+  shelf" link (#home, .shelf-crumb) on the left, running head "Book 01
+  · How attention works" in Patrick Hand on the right (hidden <640px).
+  The old tagline and "Chapter X of 7" line are gone.
+
+Copy & control trims (fewer eyebrows, more pictures):
+  - QuizCard opens with a yellow "?" speech-bubble doodle + hand-lettered
+    "guess first"; no uppercase eyebrow.
+  - Ch3 draws Q as a rough speech bubble with a "?" badge and tail, and
+    K as a red-framed name tag with a punched hole and string; labels
+    live inside the drawings.
+  - Ch1 cut/tape actions are icon-over-label tools (scissors, tape).
+  - Ch7 steps are manila folder tabs numbered 1–3 with icons; the label
+    only shows on the active tab (full name in aria-label + title).
+    Cheat sheet opens with a dashed tear-line + scissors instead of an
+    eyebrow, and print is a printer icon-over-label tool.
+  - Extra helper sentences were cut in Ch0, Ch1, Ch2, Ch3, Ch4, Ch5,
+    Ch6 and Ch7; keyboard hints move to title/aria-label where visual
+    space is precious.
 
 Keyboard & motion:
   - Rail tabs come first in DOM order; on compact widths the chapter tab
     is first inside the sheet, so Tab reaches navigation before content.
-  - Changing chapter focuses the new <h1> (tabIndex -1), scrolls to top
-    and plays a 300ms page-in (opacity + 8px rise). Initial page load
-    does not steal focus.
+  - Changing route focuses the new <h1> (tabIndex -1) — or #home-title on
+    the homepage — scrolls to top, and lessons play a 300ms page-in
+    (opacity + 8px rise). Initial page load does not steal focus.
+    document.title is "<tab> · How Attention Works — Field Notes" on
+    lessons and "Field Notes — build an LLM from the ground up" on home.
   - Shell transitions are colour/border/shadow and a 6px width nudge,
     160–200ms; everything collapses to instant under
     prefers-reduced-motion.
   - The footer shows ← Back (disabled at chapter 0), 8 progress dots on
-    ≥640px, and the next chapter by name; the last page offers Start
-    over.
+    ≥640px, and the next chapter by name; the last page offers an anchor
+    "Back to the shelf →" pointing at #home.
 
 =====================================================================
 TECH
@@ -231,11 +345,17 @@ self-contained HTML file with vanilla JS + rough.js from CDN — state which
 you did.
 
 Architecture
-  /src/content/chapters.ts   all copy, questions, answers as structured data
+  /src/content/chapters.ts   all chapter copy, questions, answers
+  /src/content/courses.ts    the 7-book shelf catalogue + chapter teasers
   /src/lib/attention.ts      pure functions: score, softmax, weightedSum,
                              sharpness scaling — with unit tests
+  /src/lib/route.ts          tiny hash router + route tests
+  /src/home/                 homepage: Home, HeroBook, AttentionPlayground,
+                             Shelf, Vignettes, InsideBook, ChapterGlyph,
+                             Method, Checkout, BookMark, home.css
   /src/components/           Doodle primitives (RoughBox, RoughArrow,
-                             StickyNote, Highlighter, Slider, QuizCard)
+                             StickyNote, Highlighter, Slider, QuizCard,
+                             SketchIcons)
   /src/chapters/             one component per chapter
 Keep attention math pure and tested; keep all copy out of components.
 

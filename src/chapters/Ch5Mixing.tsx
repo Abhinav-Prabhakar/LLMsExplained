@@ -43,7 +43,7 @@ export default function Ch5Mixing() {
       />
 
       <div className="space-y-3">
-        <p className="font-hand text-xl text-pencil">How much of each paint goes in (weights for “it”):</p>
+        <p className="font-hand text-xl text-pencil">each paint's share, for “it”:</p>
         <div className="flex h-10 overflow-hidden rounded-md ring-2 ring-ink/70" role="img" aria-label="Stacked paint bar, one segment per word">
           {TOKENS.map((t, i) => (
             <div

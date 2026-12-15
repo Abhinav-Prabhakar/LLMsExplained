@@ -40,7 +40,7 @@ export default function Ch3QueryKey() {
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <p className="font-hand text-2xl">Hover or tap a word to see its question and its name tag.</p>
+        <p className="font-hand text-2xl">Hover or tap a word.</p>
         <div role="group" aria-label="Words" className="flex flex-wrap gap-2">
           {TOKENS.map((t, i) => (
             <button
@@ -58,16 +58,24 @@ export default function Ch3QueryKey() {
         </div>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2" aria-live="polite">
-        <div className="relative bg-paper-2 p-4">
+      <div className="grid gap-6 pb-2 sm:grid-cols-2 sm:gap-4" aria-live="polite">
+        <div className="qk-bubble relative bg-paper-2 px-4 pb-4 pl-12 pt-4">
           <RoughFrame seed={`q-bubble-${active}`} roughness={1.4} />
-          <p className="font-body text-sm uppercase tracking-wider text-pen-blue">Q · the question</p>
-          <p className="font-hand text-2xl text-pen-blue">{qk.q}</p>
+          <span aria-hidden="true" className="qk-mark">
+            ?
+          </span>
+          <p className="relative font-hand text-2xl leading-snug text-pen-blue">{qk.q}</p>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="qk-tail">
+            <path d="M3 1c1.5 8.5 5.5 15 17 21C10 20.5 2.2 15 3 1Z" fill="#F4EEE0" stroke="#23201C" strokeWidth="1.8" strokeLinejoin="round" />
+          </svg>
         </div>
-        <div className="relative bg-paper-2 p-4">
+        <div className="qk-tag relative bg-paper-2 px-4 py-4 pl-12">
           <RoughFrame seed={`k-tag-${active}`} roughness={1.4} stroke="#C8462F" />
-          <p className="font-body text-sm uppercase tracking-wider text-marker-ink">K · the name tag</p>
-          <p className="font-hand text-2xl text-marker-ink">{qk.k}</p>
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 46 46" className="qk-string">
+            <path d="M-6 6c14 1 26 9 32 27" fill="none" stroke="#6E675E" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx="27" cy="33" r="5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.9" />
+          </svg>
+          <p className="relative font-hand text-2xl leading-snug text-marker-ink">{qk.k}</p>
         </div>
       </div>
 
@@ -118,7 +126,7 @@ export default function Ch3QueryKey() {
       </div>
 
       <div>
-        <p className="mb-2 font-hand text-xl text-pencil">“it” scores with every word right now:</p>
+        <p className="mb-2 font-hand text-xl text-pencil">“it” with every word right now:</p>
         <ul className="flex flex-wrap gap-2 font-body text-base tabular-nums">
           {TOKENS.map((t, j) => (
             <li

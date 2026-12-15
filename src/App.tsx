@@ -1,6 +1,9 @@
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { CHAPTERS } from "./content/chapters";
 import { RoughFrame } from "./components/Doodle";
+import { BookMark } from "./home/BookMark";
+import { Home } from "./home/Home";
+import { lessonHash, parseRoute, type Route } from "./lib/route";
 import Ch0Hook from "./chapters/Ch0Hook";
 import Ch1Tokens from "./chapters/Ch1Tokens";
 import Ch2Meaning from "./chapters/Ch2Meaning";
@@ -11,41 +14,58 @@ import Ch6Heads from "./chapters/Ch6Heads";
 import Ch7Build from "./chapters/Ch7Build";
 
 const VIEWS: ComponentType[] = [Ch0Hook, Ch1Tokens, Ch2Meaning, Ch3QueryKey, Ch4Spotlight, Ch5Mixing, Ch6Heads, Ch7Build];
+const HOME_TITLE = "Field Notes — build an LLM from the ground up";
 
-function readHash(): number {
-  const n = Number.parseInt(window.location.hash.slice(1), 10);
-  return Number.isInteger(n) && n >= 0 && n < VIEWS.length ? n : 0;
+function readRoute(): Route {
+  return parseRoute(window.location.hash);
+}
+
+function keyOf(route: Route): string {
+  return route.kind === "home" ? "home" : `lesson-${route.chapter}`;
 }
 
 export default function App() {
-  const [index, setIndex] = useState<number>(readHash);
+  const [route, setRoute] = useState<Route>(readRoute);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const tabRef = useRef<HTMLButtonElement>(null);
   const compactNavRef = useRef<HTMLElement>(null);
-  const lastIndex = useRef(index);
+  const lastKey = useRef(keyOf(route));
 
+  const isHome = route.kind === "home";
+  const index = route.kind === "lesson" ? route.chapter : 0;
+  const routeKey = keyOf(route);
   const View = VIEWS[index];
   const meta = CHAPTERS[index];
   const isLast = index === VIEWS.length - 1;
 
   useEffect(() => {
-    const onHash = () => setIndex(readHash());
+    const onHash = () => {
+      setRoute(readRoute());
+      setDrawerOpen(false);
+    };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // Move focus to the new chapter title so keyboard and screen-reader users land on the change.
+  // Move focus to the new page's title so keyboard and screen-reader users land on the change.
   useEffect(() => {
-    if (lastIndex.current === index) return;
-    lastIndex.current = index;
-    headingRef.current?.focus();
+    if (lastKey.current === routeKey) return;
+    lastKey.current = routeKey;
+    if (route.kind === "home") {
+      document.getElementById("home-title")?.focus({ preventScroll: true });
+    } else {
+      headingRef.current?.focus({ preventScroll: true });
+    }
     window.scrollTo({ top: 0 });
-  }, [index]);
+  }, [route, routeKey]);
 
   useEffect(() => {
-    document.title = `${meta.tab} · Field Notes: How Attention Works`;
-  }, [meta.tab]);
+    document.title =
+      route.kind === "home"
+        ? HOME_TITLE
+        : `${CHAPTERS[route.chapter].tab} · How Attention Works — Field Notes`;
+  }, [route]);
 
   // Escape or a tap outside closes the compact chapter index; Escape also hands focus back to its tab.
   useEffect(() => {
@@ -72,12 +92,18 @@ export default function App() {
     };
   }, [drawerOpen]);
 
-  const go = (n: number) => {
+  const go = useCallback((n: number) => {
     const next = Math.max(0, Math.min(VIEWS.length - 1, n));
     setDrawerOpen(false);
-    setIndex(next);
-    history.replaceState(null, "", `#${next}`);
-  };
+    const hash = lessonHash(next);
+    if (window.location.hash === hash) {
+      setRoute(parseRoute(hash));
+    } else {
+      window.location.hash = hash;
+    }
+  }, []);
+
+  if (isHome) return <Home />;
 
   return (
     <div className="notebook-stage">
@@ -152,13 +178,17 @@ export default function App() {
             )}
           </nav>
 
-          <header className="flex items-end justify-between gap-3">
-            <p className="font-hand text-xl leading-none text-pencil">Field notes · how attention works</p>
-            <p className="hidden font-hand text-lg leading-none text-pencil md:block">a sentence, a notebook, a few numbers</p>
+          <header className="flex items-center justify-between gap-3">
+            <a href="#home" className="shelf-crumb" aria-label="Back to the shelf">
+              <BookMark className="h-7 w-8" />
+              <span>The shelf</span>
+            </a>
+            <p className="hidden text-right font-hand text-lg leading-none text-pencil sm:block">
+              Book 01 · How attention works
+            </p>
           </header>
 
           <main key={index} className="chapter page-enter">
-            <p className="font-hand text-xl text-pencil">Chapter {meta.num} of {CHAPTERS.length - 1}</p>
             <h1
               ref={headingRef}
               tabIndex={-1}
@@ -190,9 +220,15 @@ export default function App() {
                 />
               ))}
             </div>
-            <button type="button" className="doodle-btn turn-next" onClick={() => go(isLast ? 0 : index + 1)}>
-              {isLast ? "Start over" : `Next: ${CHAPTERS[index + 1].tab} →`}
-            </button>
+            {isLast ? (
+              <a href="#home" className="doodle-btn turn-next">
+                Back to the shelf →
+              </a>
+            ) : (
+              <button type="button" className="doodle-btn turn-next" onClick={() => go(index + 1)}>
+                Next: {CHAPTERS[index + 1].tab} →
+              </button>
+            )}
           </footer>
         </div>
       </div>

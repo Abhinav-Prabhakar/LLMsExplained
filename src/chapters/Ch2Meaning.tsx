@@ -92,20 +92,18 @@ export default function Ch2Meaning() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <p className="font-hand text-2xl">
-          Drag any word. <span className="text-pencil">Keyboard: focus a word, then use the arrow keys.</span>
-        </p>
+        <p className="font-hand text-2xl">Drag any word.</p>
         <p className="text-lg">
           The <Swoosh seed="nearby">nearby words</Swoosh> redraw as you go. Their neighbors are whatever sits closest on this map.
         </p>
       </div>
 
-      <div className="relative bg-paper-2 p-3 sm:p-5">
+      <div className="relative bg-paper-2 p-3 sm:p-5" title="Keyboard: focus a word, then use the arrow keys.">
         <svg
           ref={svgRef}
           viewBox={`0 0 ${MAP_SIZE.w} ${MAP_SIZE.h}`}
           role="group"
-          aria-label="Meaning map. Words are dots; closer dots have more similar use."
+          aria-label="Meaning map. Words are dots; closer dots have more similar use. With a keyboard, focus a word and use the arrow keys to move it."
           className="mx-auto block w-full max-w-md touch-none select-none overflow-visible"
           onPointerMove={onMapMove}
           onPointerUp={() => (dragging.current = null)}

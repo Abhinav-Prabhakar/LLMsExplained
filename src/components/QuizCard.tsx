@@ -13,10 +13,22 @@ export function QuizCard({ spec }: { spec: QuizSpec }) {
   const qid = `quiz-${spec.id}`;
 
   return (
-    <section aria-labelledby={`${qid}-q`} className="relative bg-paper-2 p-5 sm:p-6">
+    <section aria-labelledby={`${qid}-q`} className="relative bg-paper-2 p-5 pt-4 sm:p-6 sm:pt-5">
       <RoughFrame seed={`${spec.id}-frame`} roughness={1.3} />
-      <p className="relative font-body text-sm uppercase tracking-wider text-pencil">Your guess</p>
-      <h3 id={`${qid}-q`} className="relative mt-1 font-hand text-2xl leading-snug">
+      <p aria-hidden="true" className="relative -ml-1 mb-1 flex items-center gap-1.5 font-hand text-lg leading-none text-pencil">
+        <svg viewBox="0 0 24 24" className="h-6 w-6 shrink-0 -rotate-6">
+          <circle cx="12" cy="12" r="9.6" fill="#F6D64A" stroke="#23201C" strokeWidth="1.8" />
+          <path
+            d="M8.9 9.5c.2-1.9 1.6-3.1 3.4-3 1.8.1 3.1 1.3 3.1 3 0 2.2-2.9 2.5-3.3 4.4M12 17.2v.3"
+            fill="none"
+            stroke="#23201C"
+            strokeWidth="1.9"
+            strokeLinecap="round"
+          />
+        </svg>
+        guess first
+      </p>
+      <h3 id={`${qid}-q`} className="relative font-hand text-2xl leading-snug">
         {spec.question}
       </h3>
       <div role="group" aria-labelledby={`${qid}-q`} className="relative mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

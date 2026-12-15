@@ -23,10 +23,8 @@ export default function Ch4Spotlight() {
   return (
     <div className="space-y-8">
       <div className="space-y-3">
-        <p className="font-hand text-2xl">
-          Spotlight for <span className="text-marker-ink underline decoration-2 underline-offset-4">{TOKENS[active]}</span>
-        </p>
-        <p className="text-pencil">Hover or tap any word. Brighter means more of its attention.</p>
+        <p className="font-hand text-2xl">Spotlight</p>
+        <p className="text-pencil">Tap any word. Brighter means more attention.</p>
 
         <div
           role="group"
@@ -69,7 +67,7 @@ export default function Ch4Spotlight() {
       <div className="grid gap-8 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] md:items-start">
         <div className="relative bg-paper-2 p-4 sm:p-5">
           <RoughFrame seed="bars-frame" roughness={1.2} />
-          <p className="mb-3 font-hand text-xl">How much to look: weights that add to 1</p>
+          <p className="mb-3 font-hand text-xl">how much it looks at each word</p>
           <ol className="space-y-2" aria-label={`Attention weights for ${TOKENS[active]}`}>
             {TOKENS.map((t, i) => (
               <li key={t + i} className="grid grid-cols-[5.5rem_minmax(0,1fr)_3.25rem] items-center gap-3">

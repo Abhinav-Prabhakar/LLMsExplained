@@ -3,6 +3,7 @@ import { HEADS, IT, TOKENS, attentionRow, type HeadId } from "../lib/model";
 import { formatWeight, rgba } from "../lib/attention";
 import { Toggle } from "../components/Toggle";
 import { StickyNote } from "../components/StickyNote";
+import { EyeIcon } from "../components/SketchIcons";
 import { HEAD_NAMES, HEAD_NOTES, HEAD_NUDGE, PATTERN_OPTIONS } from "../content/chapters";
 
 export default function Ch6Heads() {
@@ -16,18 +17,15 @@ export default function Ch6Heads() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1fr)_auto] md:items-center">
-        <div className="space-y-3">
-          <p className="font-hand text-2xl">Look through one head, or all four at once.</p>
-          <Toggle
-            id="head-mode"
-            label="Number of heads shown"
-            checked={multi}
-            onChange={setMulti}
-            offText="1 head"
-            onText="4 heads"
-          />
-        </div>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <Toggle
+          id="head-mode"
+          label="Number of heads shown"
+          checked={multi}
+          onChange={setMulti}
+          offText="1 head"
+          onText="4 heads"
+        />
         <div role="group" aria-label="Choose a head" className="flex flex-wrap gap-2">
           {HEADS.map((h) => (
             <button
@@ -45,7 +43,10 @@ export default function Ch6Heads() {
       </div>
 
       <div>
-        <p className="mb-2 font-hand text-xl text-pencil">Which word is looking? Pick one:</p>
+        <p className="mb-2 flex items-center gap-2 font-hand text-xl text-pencil">
+          <EyeIcon className="h-5 w-7 shrink-0" />
+          Which word is looking?
+        </p>
         <div role="group" aria-label="Query word" className="flex flex-wrap gap-2">
           {TOKENS.map((t, i) => (
             <button
@@ -100,11 +101,10 @@ export default function Ch6Heads() {
         </StickyNote>
       </div>
 
-      <section aria-labelledby="match-title" className="space-y-4 border-t-2 border-dashed border-pencil/50 pt-8">
+      <section aria-labelledby="match-title" className="space-y-4 border-t-2 border-dashed border-pencil/50 pt-8" title="Try different query words above to see each head's habit.">
         <h3 id="match-title" className="font-hand text-2xl">
-          Match each head to the pattern it seems to track.
+          Match each head to its pattern.
         </h3>
-        <p className="text-pencil">Try different query words above to see each head's habit.</p>
         <div className="grid gap-3">
           {HEADS.map((h) => {
             const pick = picks[h.id];

@@ -5,6 +5,7 @@ import "@fontsource/atkinson-hyperlegible/latin-700.css";
 import "@fontsource/patrick-hand/latin-400.css";
 import "@fontsource/caveat/latin-600.css";
 import "./index.css";
+import "./home/home.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
