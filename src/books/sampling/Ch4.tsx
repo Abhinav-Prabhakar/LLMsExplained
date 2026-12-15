@@ -312,9 +312,9 @@ export default function Ch4() {
                     orderRefs.current[i] = el;
                   }}
                   tabIndex={0}
-                  className={`b5-ch4-slip${held === i ? " is-held" : ""}${dragging === i ? " is-dragging" : ""}${
-                    mismatch === i ? " is-mismatch" : ""
-                  }${checked && checkKind === "correct" ? " is-straight" : ""}`}
+                  className={`b5-ch4-slip${held === i ? " b5-is-held" : ""}${dragging === i ? " b5-is-dragging" : ""}${
+                    mismatch === i ? " b5-is-mismatch" : ""
+                  }${checked && checkKind === "correct" ? " b5-is-straight" : ""}`}
                   aria-label={`${slip.title}: ${slip.text}. Slot ${i + 1} of 4.`}
                   onKeyDown={(e) => onSlipKey(e, i)}
                 >
@@ -404,7 +404,7 @@ export default function Ch4() {
             {STATIONS.map((name, i) => {
               const isActive = activeStation === i;
               return (
-                <div key={name} className={`b5-ch4-station${isActive ? " is-active" : ""}`} aria-current={isActive ? "step" : undefined}>
+                <div key={name} className={`b5-ch4-station${isActive ? " b5-is-active" : ""}`} aria-current={isActive ? "step" : undefined}>
                   <StationIcon name={name} />
                   <span className="b5-hand b5-ch4-station-name">{name}</span>
                   {isActive ? <span className="b5-hand b5-ch4-now">now</span> : null}
@@ -428,8 +428,8 @@ export default function Ch4() {
                     <span
                       key={card.word}
                       role="listitem"
-                      className={`b5-ch4-fancard${picked ? " is-picked" : ""}${
-                        picked && card.word === "." ? " is-stop" : ""
+                      className={`b5-ch4-fancard${picked ? " b5-is-picked" : ""}${
+                        picked && card.word === "." ? " b5-is-stop" : ""
                       }`}
                     >
                       <span className={`${card.word === "." ? "b5-ch4-period" : "b5-hand"} b5-ch4-fanword`}>
@@ -441,7 +441,11 @@ export default function Ch4() {
                   );
                 })}
               </div>
-              {step === 5 ? <span className="b5-hand b5-ch4-stop-note">stop card `.`</span> : null}
+              {step === 5 ? (
+                <span className="b5-hand b5-ch4-stop-note">
+                  stop card <span className="b5-code">.</span>
+                </span>
+              ) : null}
             </>
           )}
           <p className="b5-pencil-note b5-ch4-demo-note">one pre-picked walk for the demo</p>
@@ -451,7 +455,7 @@ export default function Ch4() {
           <div className="b5-ch4-tape" aria-label="Token tape">
             {dropped.map((tok) => (
               <span key={`drop-${tok}`} className="b5-ch4-dropped">
-                <span className="b5-ch4-cell is-dropped">{tok}</span>
+                <span className="b5-ch4-cell b5-is-dropped">{tok}</span>
                 <span className="b5-hand b5-ch4-offleft">off the left</span>
               </span>
             ))}
@@ -463,7 +467,7 @@ export default function Ch4() {
                   return (
                     <li
                       key={`${tok}-${globalIndex}`}
-                      className={`b5-ch4-cell${newest ? " is-new" : ""}${tok === "." ? " is-period" : ""}`}
+                      className={`b5-ch4-cell${newest ? " b5-is-new" : ""}${tok === "." ? " b5-is-period" : ""}`}
                     >
                       {tok}
                       {newest ? <span className="b5-ch4-newtag b5-hand">new</span> : null}
@@ -485,7 +489,7 @@ export default function Ch4() {
           <button
             ref={crankRef}
             type="button"
-            className={`b5-ch4-crank${flying ? " is-turning" : ""}`}
+            className={`b5-ch4-crank${flying ? " b5-is-turning" : ""}`}
             aria-disabled={flying || finished}
             aria-busy={flying}
             disabled={finished || flying}
@@ -514,7 +518,7 @@ export default function Ch4() {
       </div>
 
       <p className="b5-bodytext b5-prose">
-        One pick adds one word. To keep going, the loop copies that word onto the tape’s end and feeds the whole longer
+        One pick adds one word. To keep going, the loop copies that word onto the tape's end and feeds the whole longer
         tape back in. A fresh fan appears for this new prompt; pick, write, crank again. Stop when the stop card{" "}
         <span className="b5-code">.</span> is picked. The context window is how many recent tokens the model can read at
         once; here it holds eight, so when a ninth arrives the oldest slides off the left. Real windows hold far more.

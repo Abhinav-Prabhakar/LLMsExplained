@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { usePrefersReducedMotion } from "../../home/useReducedMotion";
 import { BANDS, PROMPT, picks, rolls, type Word } from "./sampler";
 import { MintStamp, PaperClip, SeedStepper } from "./parts";
@@ -27,7 +27,25 @@ const RECEIPTS: { id: ReceiptId; label: string }[] = [
 ];
 
 const REVEAL =
-  "Seeds 7 and 7 print the same four picks: drifted, drifted, sang, turned. Seed 8's second roll 0.625 turns to turned instead of another drifted.";
+  "Seeds 7 and 7 print the same four picks: drifted, drifted, sang, turned. Seed 8's second roll 0.625 turns to `turned` instead of another `drifted`.";
+
+const plain = (text: string) => text.replace(/`/g, "");
+
+function CodeText({ text }: { text: string }) {
+  return (
+    <>
+      {text.split("`").map((part, i) =>
+        i % 2 === 1 ? (
+          <span key={i} className="b5-code">
+            {part}
+          </span>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        )
+      )}
+    </>
+  );
+}
 
 function isCorrect(tag: TagId, receipt: ReceiptId): boolean {
   if (tag === "seed8") return receipt === "r1";
@@ -36,10 +54,10 @@ function isCorrect(tag: TagId, receipt: ReceiptId): boolean {
 
 function nudgeFor(tag: TagId, receipt: ReceiptId): string {
   if (tag === "seed8") {
-    return "Seed 8's second roll is u = 0.625 — that lands on turned (0.604–0.784); seed 7's second roll 0.062 stays on drifted.";
+    return "Seed 8's second roll is u = 0.625 — that lands on `turned` (0.604–0.784); seed 7's second roll 0.062 stays on `drifted`.";
   }
   void receipt;
-  return "Seed 7's first roll is u = 0.012 → drifted, then 0.062 → drifted again; R1 turns on roll two.";
+  return "Seed 7's first roll is u = 0.012 → `drifted`, then 0.062 → `drifted` again; R1 turns on roll two.";
 }
 
 function randomSeed99(): number {
@@ -85,6 +103,7 @@ export default function Ch6() {
   const [attempts, setAttempts] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [matchNews, setMatchNews] = useState("");
+  const [nudge, setNudge] = useState<string | null>(null);
   const [threads, setThreads] = useState<
     { key: string; x1: number; y1: number; x2: number; y2: number; ok: boolean }[]
   >([]);
@@ -109,7 +128,7 @@ export default function Ch6() {
 
   useEffect(() => {
     if (completed && !wasComplete.current) {
-      setMatchNews(`All three matched. ${REVEAL}`);
+      setMatchNews(`All three matched. ${plain(REVEAL)}`);
     }
     wasComplete.current = completed;
   }, [completed]);
@@ -164,6 +183,7 @@ export default function Ch6() {
   };
 
   const activateTag = (tagId: TagId) => {
+    setNudge(null);
     if (links[tagId]) {
       setLinks((prev) => {
         const copy = { ...prev };
@@ -182,6 +202,7 @@ export default function Ch6() {
   const activateReceipt = (rid: ReceiptId) => {
     const owner = (Object.entries(links) as [TagId, ReceiptId][]).find(([, r]) => r === rid)?.[0];
     if (owner) {
+      setNudge(null);
       setLinks((prev) => {
         const copy = { ...prev };
         delete copy[owner];
@@ -192,6 +213,7 @@ export default function Ch6() {
       return;
     }
     if (!held) {
+      setNudge(null);
       setMatchNews("Pick a seed tag first, then a receipt.");
       return;
     }
@@ -209,13 +231,16 @@ export default function Ch6() {
       const label = tag.label;
       setHeld(null);
       setWrong(null);
+      setNudge(null);
       setMatchNews(`${label} connected to receipt ${receiptNumber(rid)} — matched.`);
       return;
     }
     // wrong match
+    const message = nudgeFor(held, rid);
     setAttempts((n) => n + 1);
     setWrong({ tag: held, receipt: rid });
-    setMatchNews(nudgeFor(held, rid));
+    setNudge(message);
+    setMatchNews(plain(message));
     dropWrongSoon();
   };
 
@@ -225,6 +250,7 @@ export default function Ch6() {
     setHeld(null);
     setWrong(null);
     setShowAnswer(false);
+    setNudge(null);
     setMatchNews("Undo thread. All threads cleared.");
   };
 
@@ -234,7 +260,8 @@ export default function Ch6() {
     setHeld(null);
     setWrong(null);
     setShowAnswer(true);
-    setMatchNews(`${REVEAL} Same seed, same rolls.`);
+    setNudge(null);
+    setMatchNews(`${plain(REVEAL)} Same seed, same rolls.`);
   };
 
   const tickStyle = (u: number): CSSProperties => ({ left: `${u * 100}%` });
@@ -284,8 +311,8 @@ export default function Ch6() {
 
       <div className="b5-ch6-ruler" aria-label="Zero to one ruler with both seeds' rolls">
         <div className="b5-ch6-legend" aria-hidden="true">
-          <span><i className="is-solid" /> solid: Seed A</span>
-          <span><i className="is-dashed" /> - - dashed: Seed B</span>
+          <span><i className="b5-ch6-solid" /> solid: Seed A</span>
+          <span><i className="b5-ch6-dashed" /> - - dashed: Seed B</span>
           <span className="b5-pencil-note">seed → stream</span>
         </div>
         <div className="b5-ch6-ruler-inner">
@@ -298,10 +325,10 @@ export default function Ch6() {
           </div>
           <div className="b5-ch6-ticks" aria-hidden="true">
             {rollsA.map((r, i) => (
-              <span key={`a-${i}`} className="b5-ch6-tick is-a" style={tickStyle(r.u)} />
+              <span key={`a-${i}`} className="b5-ch6-tick b5-is-a" style={tickStyle(r.u)} />
             ))}
             {rollsB.map((r, i) => (
-              <span key={`b-${i}`} className="b5-ch6-tick is-b" style={tickStyle(r.u)} />
+              <span key={`b-${i}`} className="b5-ch6-tick b5-is-b" style={tickStyle(r.u)} />
             ))}
             {same ? <span className="b5-hand b5-ch6-abeq" style={tickStyle(rollsA[0].u)}>A=B</span> : null}
           </div>
@@ -319,7 +346,7 @@ export default function Ch6() {
 
       <span className="b5-hand b5-ch6-sharedprompt">{PROMPT}</span>
 
-      <div className={`b5-ch6-tapes-wrap${same ? " is-same" : ""}`}>
+      <div className={`b5-ch6-tapes-wrap${same ? " b5-is-same" : ""}`}>
         <div className="b5-ch6-receipt" aria-label={`Tape A, seed ${seedA}`} aria-describedby="b5-ch6-u-a">
           <span className="b5-ch6-clip" aria-hidden="true" />
           <span className="b5-ch6-tapehead b5-hand">Tape A</span>
@@ -384,7 +411,7 @@ export default function Ch6() {
             {threads.map((t) => {
               const bend = Math.max(24, Math.abs(t.x2 - t.x1) * 0.45);
               return (
-                <g key={t.key} className={`${t.ok ? "is-ok" : "is-wrong"}${showAnswer ? " is-answer" : ""}`}>
+                <g key={t.key} className={`${t.ok ? "b5-is-ok" : "b5-is-wrong"}${showAnswer ? " b5-is-answer" : ""}`}>
                   <path
                     d={`M ${t.x1} ${t.y1} C ${t.x1 + bend} ${t.y1}, ${t.x2 - bend} ${t.y2}, ${t.x2} ${t.y2}`}
                     fill="none"
@@ -409,7 +436,7 @@ export default function Ch6() {
                     tagRefs.current[tag.id] = el;
                   }}
                   type="button"
-                  className={`b5-ch6-tag${held === tag.id ? " is-held" : ""}${linked ? " is-linked" : ""}`}
+                  className={`b5-ch6-tag${held === tag.id ? " b5-is-held" : ""}${linked ? " b5-is-linked" : ""}`}
                   aria-pressed={held === tag.id}
                   aria-label={`${tag.label}${linked ? `, linked to receipt ${receiptNumber(linked)}` : ""}`}
                   onClick={() => activateTag(tag.id)}
@@ -434,7 +461,7 @@ export default function Ch6() {
                     recRefs.current[rec.id] = el;
                   }}
                   type="button"
-                  className={`b5-ch6-stub${linkedTag ? " is-linked" : ""}${isWrong && !reduced ? " is-shaking" : ""}`}
+                  className={`b5-ch6-stub${linkedTag ? " b5-is-linked" : ""}${isWrong && !reduced ? " b5-is-shaking" : ""}`}
                   aria-label={`Receipt ${receiptNumber(rec.id)}: ${RECEIPT_WORDS[rec.id].join(", ")}${linkedTag ? ", linked" : ""}`}
                   onClick={() => activateReceipt(rec.id)}
                 >
@@ -466,7 +493,16 @@ export default function Ch6() {
               <p className="b5-ch6-matchyes">Same seed, same rolls.</p>
             </>
           ) : null}
-          {completed || showAnswer ? <p className="b5-pencil-note b5-ch6-reveal">{REVEAL}</p> : null}
+          {nudge && !completed && !showAnswer ? (
+            <p className="b5-ch6-nudge">
+              <CodeText text={nudge} />
+            </p>
+          ) : null}
+          {completed || showAnswer ? (
+            <p className="b5-pencil-note b5-ch6-reveal">
+              <CodeText text={REVEAL} />
+            </p>
+          ) : null}
         </div>
         <div className="b5-sr" aria-live="polite">{matchNews}</div>
       </aside>

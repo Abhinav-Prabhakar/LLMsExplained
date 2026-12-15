@@ -28,7 +28,7 @@ export function MintStamp({
   );
   return (
     <span
-      className={`b5-stamp${justCheck ? " is-mini" : ""} ${className}`}
+      className={`b5-stamp${justCheck ? " b5-is-mini" : ""} ${className}`}
       style={{ width: size, height: size, ...style }}
     >
       {check}

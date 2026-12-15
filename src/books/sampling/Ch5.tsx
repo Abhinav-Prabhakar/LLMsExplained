@@ -100,7 +100,7 @@ export default function Ch5() {
           </div>
           <div className="b5-ch5-accordion" aria-label="Turns and tokens reread">
             {[1, 2, 3, 4, 5, 6].map((n) => (
-              <div key={n} className={`b5-ch5-curl${n === step ? " is-active" : ""}`}>
+              <div key={n} className={`b5-ch5-curl${n === step ? " b5-is-active" : ""}`}>
                 <span className="b5-hand b5-ch5-curl-turn">turn {n}</span>
                 <span className="b5-ch5-curl-read">
                   <b>{rereadPerTurn(n)}</b>
@@ -148,7 +148,7 @@ export default function Ch5() {
                 return (
                   <li
                     key={n}
-                    className={`b5-ch5-lrow${filled ? " is-filled" : " is-empty"}${isNew ? " is-new" : ""}`}
+                    className={`b5-ch5-lrow${filled ? " b5-is-filled" : " b5-is-empty"}${isNew ? " b5-is-new" : ""}`}
                     aria-label={`Row ${n}: ${filled ? LEDGER_LABELS[i] : "empty"}, K and V ${
                       filled ? "kept" : "waiting"
                     }`}
@@ -158,7 +158,7 @@ export default function Ch5() {
                     </span>
                     <span className="b5-ch5-kcell">{filled ? <i aria-hidden="true" /> : null}</span>
                     <span className="b5-ch5-vcell">{filled ? <i aria-hidden="true" /> : null}</span>
-                    <span className={`b5-hand b5-ch5-lmark${isNew ? " is-new" : ""}`}>
+                    <span className={`b5-hand b5-ch5-lmark${isNew ? " b5-is-new" : ""}`}>
                       {filled ? (isNew ? "new" : "kept ✓") : ""}
                     </span>
                   </li>

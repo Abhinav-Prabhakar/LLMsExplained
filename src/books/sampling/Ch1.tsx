@@ -82,7 +82,7 @@ export default function Ch1() {
 
       <div className="b5-ch1-stage">
         <div className="b5-ch1-lanes">
-          <section className={`b5-ch1-lane${mode === "top" ? " is-active" : ""}`} aria-label="Always top lane">
+          <section className={`b5-ch1-lane${mode === "top" ? " b5-is-active" : ""}`} aria-label="Always top lane">
             <div className="b5-ch1-lane-head">
               <span className="b5-ch1-tag b5-hand">ALWAYS TOP</span>
               {mode === "top" ? <span className="b5-ch1-lane-arrow b5-hand" aria-hidden="true">→</span> : null}
@@ -127,7 +127,7 @@ export default function Ch1() {
 
           <div className="b5-ch1-divider" aria-hidden="true" />
 
-          <section className={`b5-ch1-lane${mode === "dice" ? " is-active" : ""}`} aria-label="Loaded dice lane">
+          <section className={`b5-ch1-lane${mode === "dice" ? " b5-is-active" : ""}`} aria-label="Loaded dice lane">
             <div className="b5-ch1-lane-head">
               <span className="b5-ch1-tag b5-hand">ROLL LOADED DICE</span>
               {mode === "dice" ? <span className="b5-ch1-lane-arrow b5-hand" aria-hidden="true">→</span> : null}
@@ -142,7 +142,7 @@ export default function Ch1() {
                 {CANDIDATES.map((c) => (
                   <span
                     key={c.word}
-                    className={`b5-ch1-mini${last?.word === c.word ? " is-landed" : ""}`}
+                    className={`b5-ch1-mini${last?.word === c.word ? " b5-is-landed" : ""}`}
                   >
                     <span className="b5-hand">{c.word}</span>
                     <b>{c.share.toFixed(1)}%</b>
@@ -262,7 +262,7 @@ export default function Ch1() {
           <div className="b5-ch1-check-tapes">
             <button
               type="button"
-              className={`b5-ch1-answer-tape${checkPick === "A" ? " is-chosen" : ""}`}
+              className={`b5-ch1-answer-tape${checkPick === "A" ? " b5-is-chosen" : ""}`}
               aria-pressed={checkPick === "A"}
               onClick={() => setCheckPick("A")}
             >
@@ -275,7 +275,7 @@ export default function Ch1() {
             </button>
             <button
               type="button"
-              className={`b5-ch1-answer-tape${checkPick === "B" ? " is-chosen" : ""}`}
+              className={`b5-ch1-answer-tape${checkPick === "B" ? " b5-is-chosen" : ""}`}
               aria-pressed={checkPick === "B"}
               onClick={() => setCheckPick("B")}
             >
@@ -283,7 +283,7 @@ export default function Ch1() {
               <span className="b5-ch1-answer-lines">
                 <em>{PROMPT}</em>
                 {TAPE_B.map((w, i) => (
-                  <span key={`${w}-${i}`} className={`b5-hand${checkPick === "B" && i === 0 ? " is-underlined" : ""}`}>
+                  <span key={`${w}-${i}`} className={`b5-hand${checkPick === "B" && i === 0 ? " b5-is-underlined" : ""}`}>
                     {w}
                   </span>
                 ))}
@@ -293,10 +293,16 @@ export default function Ch1() {
           <div className="b5-ch1-check-feedback" aria-live="polite">
             {checkPick ? (
               <>
-                <p className={checkPick === "A" ? "b5-hand b5-ch1-yes" : "b5-hand b5-ch1-wander"}>
-                  {checkPick === "A"
-                    ? "Yes — greedy takes drifted every time on this fan."
-                    : "This one wandered. Always-top would pick drifted all four times."}
+                <p className={checkPick === "A" ? "b5-ch1-yes" : "b5-ch1-wander"}>
+                  {checkPick === "A" ? (
+                    <>
+                      Yes — greedy takes <span className="b5-code">drifted</span> every time on this fan.
+                    </>
+                  ) : (
+                    <>
+                      This one wandered. Always-top would pick <span className="b5-code">drifted</span> all four times.
+                    </>
+                  )}
                 </p>
                 <p className="b5-pencil-note">Always top = the same highest card at every step.</p>
               </>
@@ -309,7 +315,7 @@ export default function Ch1() {
 
       <p className="b5-bodytext b5-prose">
         Greedy is the simplest rule: take the highest share every time. On this fixed fan that is always{" "}
-        <span className="b5-code">drifted</span>, so the tape drones. A real model’s fan changes each step, yet a
+        <span className="b5-code">drifted</span>, so the tape drones. A real model's fan changes each step, yet a
         confident loop can still pull it back to the same phrase. Sampling rolls a loaded die instead: each roll
         prints a ticket from 0 to 1. Each card owns a slice as wide as its share; where the ticket lands wins. The
         story wobbles into <span className="b5-code">rocked</span>, <span className="b5-code">sank</span>, even{" "}

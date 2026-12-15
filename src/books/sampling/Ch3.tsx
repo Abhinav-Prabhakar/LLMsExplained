@@ -163,8 +163,8 @@ export default function Ch3() {
                   return (
                     <div
                       key={card.word}
-                      className={`b5-ch3-card ${isKept ? "is-kept" : "is-trimmed"}${
-                        crossing === i ? " is-crossing" : ""
+                      className={`b5-ch3-card ${isKept ? "b5-is-kept" : "b5-is-trimmed"}${
+                        crossing === i ? " b5-is-crossing" : ""
                       }`}
                       data-state={isKept ? "kept" : "trimmed"}
                       aria-label={`${card.word}, originally ${card.share.toFixed(1)} percent, cumulative ${CUMS[
@@ -196,6 +196,7 @@ export default function Ch3() {
               </div>
             </div>
             <div className="b5-ch3-baseline" aria-hidden="true" />
+            <p className="b5-pencil-note b5-ch3-oldshare">trimmed cards keep their old share on the tag</p>
           </div>
 
           <div className="b5-ch3-side">
@@ -234,7 +235,7 @@ export default function Ch3() {
               </button>
             </div>
 
-            <div className={`b5-ch3-gauge${mode === "k" ? " is-active" : " is-off"}`}>
+            <div className={`b5-ch3-gauge${mode === "k" ? " b5-is-active" : " b5-is-off"}`}>
               <div className="b5-ch3-gauge-head">
                 <span className="b5-hand">TOP-K · count</span>
                 {mode !== "k" ? <span className="b5-hand b5-ch3-off">off</span> : null}
@@ -276,7 +277,7 @@ export default function Ch3() {
               </div>
             </div>
 
-            <div className={`b5-ch3-gauge${mode === "p" ? " is-active" : " is-off"}`}>
+            <div className={`b5-ch3-gauge${mode === "p" ? " b5-is-active" : " b5-is-off"}`}>
               <div className="b5-ch3-gauge-head">
                 <span className="b5-hand">TOP-P · budget</span>
                 {mode !== "p" ? <span className="b5-hand b5-ch3-off">off</span> : null}
@@ -340,7 +341,7 @@ export default function Ch3() {
             </span>
             {readout.split("rescaled")[1]}
           </p>
-          <span className="b5-pencil-note b5-ch3-readout-note">kept shares → 100%</span>
+          <span className="b5-pencil-note b5-ch3-readout-note">kept shares rescaled → 100%</span>
         </div>
 
         <aside className="b5-ch3-check" aria-label="Trim the T = 2.0 fan">
@@ -355,7 +356,7 @@ export default function Ch3() {
                 <button
                   key={word}
                   type="button"
-                  className={`b5-ch3-checkcard is-${state}`}
+                  className={`b5-ch3-checkcard b5-is-${state}`}
                   aria-pressed={state !== "none"}
                   aria-label={`${word}, ${T2_SHARES[i].toFixed(1)} percent, ${state === "none" ? "unmarked" : state}`}
                   onClick={() => cycleCard(i)}

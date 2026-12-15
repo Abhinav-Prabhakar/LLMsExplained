@@ -55,7 +55,7 @@ export default function Ch2() {
       "0.4% — colder stretches the gaps; the tail shrinks."
     ) : checkChoice === "3.0" ? (
       <>
-        That is <span className="b5-code">sang</span>’s share at T = 1.0. Colder makes the tail smaller.
+        That is <span className="b5-code">sang</span>'s share at T = 1.0. Colder makes the tail smaller.
       </>
     ) : (
       <>
@@ -118,17 +118,17 @@ export default function Ch2() {
             <div className="b5-ch2-check-head">
               <span className="b5-ch2-check-tag b5-hand">T = 0.5</span>
               <p className="b5-ch2-check-prompt">
-                Cold day: at T = 0.5, what is <span className="b5-code">sang</span>’s share? Pick a number, then lift the
+                Cold day: at T = 0.5, what is <span className="b5-code">sang</span>'s share? Pick a number, then lift the
                 smudge.
               </p>
             </div>
             <div className="b5-ch2-check-body">
               <div className="b5-ch2-check-row">
                 <span className="b5-hand">sang</span>
-                <span className={`b5-ch2-flap-value${flapOpen ? " is-open" : ""}`} aria-hidden={!flapOpen}>
+                <span className={`b5-ch2-flap-value${flapOpen ? " b5-is-open" : ""}`} aria-hidden={!flapOpen}>
                   0.4%
                 </span>
-                <span className={`b5-ch2-smudge${flapOpen ? " is-up" : ""}`} aria-hidden="true" />
+                <span className={`b5-ch2-smudge${flapOpen ? " b5-is-up" : ""}`} aria-hidden="true" />
                 <span className="b5-ch2-check-curve" aria-hidden="true" />
               </div>
               <div className="b5-ch2-tabs" role="radiogroup" aria-label="sang share at T = 0.5">
@@ -195,7 +195,7 @@ export default function Ch2() {
 
           <div className="b5-ch2-rows">
             {WORDS.map((w, i) => (
-              <div key={w} className={`b5-ch2-row${i === 0 ? " is-top" : ""}${i === 5 ? " is-tail" : ""}`}>
+              <div key={w} className={`b5-ch2-row${i === 0 ? " b5-is-top" : ""}${i === 5 ? " b5-is-tail" : ""}`}>
                 <span className="b5-ch2-word b5-hand">{w}</span>
                 <span className="b5-ch2-logit-inline" aria-hidden="true">{LOGITS[i].toFixed(1)}</span>
                 <span className="b5-ch2-track" aria-hidden="true">

@@ -256,7 +256,7 @@ export default function Ch7() {
                 <button
                   key={recipe.id}
                   type="button"
-                  className={`b5-ch7-recipe b5-hand${active ? " is-active" : ""}`}
+                  className={`b5-ch7-recipe b5-hand${active ? " b5-is-active" : ""}`}
                   aria-pressed={active}
                   onClick={() => applyRecipe(recipe)}
                 >
@@ -301,7 +301,7 @@ export default function Ch7() {
             <span className="b5-ch7-slot" aria-hidden="true" />
           </div>
 
-          <div className={`b5-ch7-tape${printing ? " is-printing" : ""}`} aria-busy={printing}>
+          <div className={`b5-ch7-tape${printing ? " b5-is-printing" : ""}`} aria-busy={printing}>
             <div className="b5-ch7-tape-holes" aria-hidden="true" />
             <p className="b5-ch7-paper">
               <span className="b5-ch7-prompt">{PROMPT}</span>
@@ -352,14 +352,14 @@ export default function Ch7() {
         </div>
 
         <aside className="b5-ch7-check" aria-label="Recipe slip spot the bug">
-          <p className="b5-ch7-checkhead b5-hand">{SPOT_BUG.prompt}</p>
+          <p className="b5-ch7-checkhead">{SPOT_BUG.prompt}</p>
           <div className="b5-ch7-lines">
             {SPOT_BUG_LINES.map((line) => (
               <button
                 key={line.n}
                 type="button"
-                className={`b5-ch7-line${choice === line.n ? " is-tapped" : ""}${
-                  solved && line.n === SPOT_BUG.answer ? " is-right" : ""
+                className={`b5-ch7-line${choice === line.n ? " b5-is-tapped" : ""}${
+                  solved && line.n === SPOT_BUG.answer ? " b5-is-right" : ""
                 }`}
                 aria-pressed={choice === line.n}
                 onClick={() => selectLine(line.n)}

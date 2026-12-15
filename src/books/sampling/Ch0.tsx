@@ -161,8 +161,8 @@ export default function Ch0() {
                 aria-checked={isPicked}
                 aria-label={`${card.word}, ${card.share.toFixed(1)} percent, logit ${logitLabel(card.logit)}`}
                 tabIndex={focusIndex === i ? 0 : -1}
-                className={`b5-ch0-card${isPicked ? " is-picked" : ""}${dimmed ? " is-dimmed" : ""}${
-                  stamped && card.word === "drifted" ? " is-answer" : ""
+                className={`b5-ch0-card${isPicked ? " b5-is-picked" : ""}${dimmed ? " b5-is-dimmed" : ""}${
+                  stamped && card.word === "drifted" ? " b5-is-answer" : ""
                 }`}
                 style={cardStyle(i)}
                 onClick={() => onCardClick(card)}
@@ -194,7 +194,7 @@ export default function Ch0() {
 
         <div className="b5-ch0-output">
           <span className="b5-hand b5-ch0-slot-label">picked card</span>
-          <div className={`b5-ch0-slot${picked ? " is-filled" : ""}`}>
+          <div className={`b5-ch0-slot${picked ? " b5-is-filled" : ""}`}>
             {picked ? (
               <>
                 <span className="b5-hand b5-ch0-slot-word">{picked.word}</span>
@@ -208,7 +208,7 @@ export default function Ch0() {
           <DrawnArrow className="b5-ch0-pick-arrow" d="M8 8C28 6 34 26 29 46" color="#2F5D8C" dashed />
           <span className="b5-hand b5-ch0-pick-label" aria-hidden="true">pick</span>
 
-          <div className={`b5-ch0-tape${picked ? " is-done" : ""}`}>
+          <div className={`b5-ch0-tape${picked ? " b5-is-done" : ""}`}>
             <span>{PROMPT}</span>
             {picked ? <span className="b5-ch0-tape-word"> {picked.word}</span> : <span className="b5-ch0-blank" aria-hidden="true" />}
           </div>
@@ -319,7 +319,8 @@ export default function Ch0() {
             </div>
           </div>
           <p className="b5-ch0-check-prompt">
-            Run this prompt 100 times. About how many trips land on <strong>drifted</strong>?
+            Run this prompt 100 times. About how many trips land on{" "}
+            <span className="b5-code">drifted</span>?
           </p>
           <button type="button" className="b5-btn b5-ch0-stamp" onClick={stamp}>
             Stamp guess
@@ -334,11 +335,16 @@ export default function Ch0() {
                   </div>
                 ) : (
                   <p className="b5-ch0-gentle">
-                    {guess > 60
-                      ? "It is the biggest card, but only about a third of trips — 36 in 100."
-                      : guess < 15
-                        ? "More than that: drifted takes roughly one trip in three — 36 in 100."
-                        : "Close. The dial lands on 36 of 100 trips (36.2%)."}
+                    {guess > 60 ? (
+                      "It is the biggest card, but only about a third of trips — 36 in 100."
+                    ) : guess < 15 ? (
+                      <>
+                        More than that: <span className="b5-code">drifted</span> takes roughly one trip in three — 36
+                        in 100.
+                      </>
+                    ) : (
+                      "Close. The dial lands on 36 of 100 trips (36.2%)."
+                    )}
                   </p>
                 )}
                 <p className="b5-ch0-reveal">
