@@ -280,34 +280,11 @@ def run(args):
                 record("#home", "homepage", "still shows upcoming/bindery copy")
             if not home["continueHref"] or not str(home["continueHref"]).startswith("#"):
                 record("#home", "progress", f"missing saved-progress continue slip (href={home['continueHref']})")
-
-            # Global search overlay: open from the header trigger, search qwen, Escape closes.
-            search_btn = page.locator('button[aria-label="Search the library"]:visible').first
-            if search_btn.count() == 0:
-                record("#home", "search", "missing header Search the library button")
-            else:
-                search_btn.click()
-                page.wait_for_timeout(180)
-                dialog = page.locator('[role="dialog"]:visible')
-                if dialog.count() == 0:
-                    record("#home", "search", "search dialog did not open")
-                else:
-                    inbox = page.locator('input[role="combobox"]')
-                    inbox.fill("qwen")
-                    page.wait_for_timeout(160)
-                    res = page.evaluate(
-                        """() => ({
-                            results: document.querySelectorAll('.search-results [role="option"]').length,
-                            qwenLinks: [...document.querySelectorAll('.search-results a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('#qwen/')),
-                            status: (document.querySelector('.search-status') || {}).textContent || '',
-                        })"""
-                    )
-                    if res["results"] == 0 or not res["qwenLinks"]:
-                        record("#home", "search", {"query": "qwen", "results": res})
-                    page.keyboard.press("Escape")
-                    page.wait_for_timeout(140)
-                    if page.locator('[role="dialog"]:visible').count() != 0:
-                        record("#home", "search", "Escape did not close the search dialog")
+            search_chrome = page.evaluate(
+                """() => document.querySelectorAll('.search-trigger, [role="dialog"], input[type="search"]').length"""
+            )
+            if search_chrome:
+                record("#home", "search", f"search chrome should be removed, found {search_chrome} element(s)")
 
             # Saved progress: open a qwen chapter, return to shelf, resume link updates; clear wipes it.
             page.goto(base + "#qwen/2/1", wait_until="load")

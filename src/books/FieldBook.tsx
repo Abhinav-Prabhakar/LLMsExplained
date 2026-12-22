@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { RoughFrame } from "../components/Doodle";
 import { ReadTick } from "../components/ProgressMarks";
-import { SearchButton } from "../components/SearchOverlay";
 import { FIELD_BOOKS, getFieldBook, getFieldChapter } from "../content/fieldnotes";
 import { BookMark } from "../home/BookMark";
 import { bookHash, BOOK_CHAPTERS, type BookId } from "../lib/route";
@@ -181,7 +180,6 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
                 <span className="fieldbook-cloth-dot" aria-hidden="true" />
                 Book {book.book} · {book.title}
               </p>
-              <SearchButton />
             </div>
           </header>
 

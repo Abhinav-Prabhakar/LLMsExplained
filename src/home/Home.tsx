@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { SearchButton } from "../components/SearchOverlay";
 import { BookMark } from "./BookMark";
 import { BuildShelf } from "./BuildShelf";
 import { Checkout } from "./Checkout";
@@ -45,7 +44,6 @@ export function Home() {
           <button type="button" className="home-nav-link" onClick={() => scrollTo("build")}>
             Building LLM
           </button>
-          <SearchButton />
           <a href="#attention/0" className="home-nav-cta">
             Start reading
             <svg aria-hidden="true" focusable="false" viewBox="0 0 18 12">
@@ -63,10 +61,10 @@ export function Home() {
       </header>
 
       <main>
-        <ContinueReading />
         <section className="home-hero" aria-label="Build an LLM from the ground up">
           <HeroBook paused={paused} onSection={scrollTo} />
         </section>
+        <ContinueReading />
         <Shelf />
         <BuildShelf />
         <SeriesPoster />

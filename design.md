@@ -406,8 +406,7 @@ Course shell (src/build/Course.tsx + src/gpt2/course.css):
       lessons and the active lesson's four chapters. Escape, outside
       tap, or switching route closes it; Escape returns focus.
   Header: "The library" crumb (#home), running head "Building LLM ·
-  <course title>" ≥700px, lesson pill as needed. A header
-  "Search the library" button opens the global search overlay. Every
+  <course title>" ≥700px, lesson pill as needed. Every
   visited chapter gets a mint tick in the lesson tabs, chapter rail,
   Contents drawer and lesson index (src/components/ProgressMarks.tsx,
   src/lib/progress.ts; localStorage key fieldnotes.progress.v1). Lesson
@@ -589,20 +588,18 @@ Library features shared by the shell (src/components/ + src/lib/):
   - Progress (src/lib/progress.ts, progress.test.ts): {visited, last,
     updatedAt} in localStorage fieldnotes.progress.v1; App marks every
     canonical route hash (not home) on route change. Home's
-    ContinueReading slip shows the last chapter's live title from the
-    search index, a visited-count meter and "Clear progress".
+    ContinueReading is a quiet, right-aligned bookmark line tucked under
+    the hero (not a card): bookmark glyph, "Continue where you left off",
+    the last chapter's live title resolved from the library index, a
+    small arrow and a discreet Clear control.
   - Series bridge (src/content/seriesChanges.ts + test,
     src/components/SeriesBridge.tsx): six entries, each with title,
     lead, facts, carousel "kept from" line and route chain; rendered
     only on lesson 1 chapter 0. GPT-2 opens as "Series start"; Gemma 2
     is stitched from Qwen 2.5.
-  - Global search (src/lib/searchIndex.ts + test, src/lib/searchOverlay.ts,
-    src/components/SearchOverlay.tsx): 248 entries across all books and
-    courses (chapter entries, plus featured starting points); overlay
-    dialog with combobox/listbox semantics, optimistic focus trap,
-    scroll lock and polite status; opens from header buttons, ⌘/Ctrl+K,
-    or "/" outside inputs; Escape closes and restores focus; picking a
-    result navigates.
+  - Library index (src/lib/searchIndex.ts + test): 248 chapter entries
+    used to resolve canonical route hashes to live titles; there is no
+    search bar, overlay or keyboard shortcut in the chrome.
 
 =====================================================================
 FIELD NOTES BOOKS 02–07 (as built in src/books/)
@@ -662,8 +659,7 @@ Architecture
   /src/content/buildCourses.ts Building LLM shelf catalogue (6 live volumes)
   /src/content/seriesChanges.ts "What changed since…" bridge copy + test
   /src/lib/progress.ts       saved-progress store (localStorage) + test
-  /src/lib/searchIndex.ts    whole-library search index + test
-  /src/lib/searchOverlay.ts  open/close/query store for the search dialog
+  /src/lib/searchIndex.ts    whole-library chapter index + test
   /src/lib/attention.ts      pure functions: score, softmax, weightedSum,
                              sharpness scaling — with unit tests
   /src/lib/route.ts          tiny hash router + route tests for all series
@@ -699,8 +695,7 @@ Architecture
   /src/components/           Doodle primitives (RoughBox, RoughArrow,
                              StickyNote, Highlighter, Slider, QuizCard,
                              SketchIcons) plus library chrome
-                             (SearchOverlay, SeriesBridge, ProgressMarks,
-                             library.css)
+                             (SeriesBridge, ProgressMarks, library.css)
   /src/chapters/             Book 01 chapter components
   /scripts/tiny_gpt2_lab.py  reproducible real Tiny GPT-2 training run
   /scripts/tiny_llama_lab.py reproducible real Tiny Llama training run

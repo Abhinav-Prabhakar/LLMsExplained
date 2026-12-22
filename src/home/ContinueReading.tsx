@@ -1,56 +1,58 @@
-import { countVisited, progressStore, useProgress } from "../lib/progress";
-import { findEntry, SEARCH_INDEX } from "../lib/searchIndex";
+import { progressStore, useProgress } from "../lib/progress";
+import { findEntry } from "../lib/searchIndex";
 
 /**
- * Homepage bookmark slip: shown only after this browser has opened at least
- * one chapter. Resolves the saved hash to its live title via the search index,
- * so renaming a chapter can never leave stale copy behind.
+ * Homepage bookmark line: shown only after this browser has opened at least
+ * one chapter. Resolves the saved hash to its live title via the library
+ * index, so renaming a chapter can never leave stale copy behind.
  */
 export function ContinueReading() {
   const progress = useProgress();
   const entry = progress.last ? findEntry(progress.last) : undefined;
   if (!entry) return null;
-  const opened = countVisited(
-    progress,
-    SEARCH_INDEX.map((item) => item.hash)
-  );
 
   return (
     <section aria-labelledby="continue-title" className="continue-slip">
-      <div className="continue-head">
-        <p className="continue-kicker">Saved in this browser</p>
-        <button type="button" className="continue-clear" onClick={() => progressStore.clear()}>
-          Clear progress
-        </button>
-      </div>
-      <h2 id="continue-title" className="continue-title">
+      <span className="continue-mark" aria-hidden="true">
+        <svg viewBox="0 0 12 18" focusable="false">
+          <path
+            d="M2 1.8h8v14.4L6 13.2l-4 3Z"
+            fill="currentColor"
+            fillOpacity="0.12"
+            stroke="currentColor"
+            strokeWidth="1.4"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </span>
+      <h2 id="continue-title" className="continue-kicker">
         Continue where you left off
       </h2>
-      <a href={entry.hash} className="continue-link">
-        <span className="continue-meta">
-          {entry.group} · {entry.context}
+      <a href={entry.hash} className="continue-link" title={`${entry.group} · ${entry.context}`}>
+        <span className="continue-tab">{entry.tab}</span>
+        <span className="continue-sep" aria-hidden="true">
+          ·
         </span>
-        <span className="continue-chapter">
-          <span className="continue-tab">{entry.tab}</span>
-          <span className="continue-name">{entry.title}</span>
-        </span>
-        <span className="continue-cta">
-          Resume reading
-          <svg aria-hidden="true" focusable="false" viewBox="0 0 24 14">
-            <path
-              d="M1 7h19M15 1.8 20.5 7 15 12.2"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </span>
+        <span className="continue-name">{entry.title}</span>
+        <svg className="continue-arrow" aria-hidden="true" focusable="false" viewBox="0 0 18 12">
+          <path
+            d="M1 6h14M10.5 1.5 15 6l-4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </a>
-      <p className="continue-count">
-        {opened} of {SEARCH_INDEX.length} chapters opened · stored only on this device
-      </p>
+      <button
+        type="button"
+        className="continue-clear"
+        onClick={() => progressStore.clear()}
+        aria-label="Clear saved reading progress"
+      >
+        Clear
+      </button>
     </section>
   );
 }

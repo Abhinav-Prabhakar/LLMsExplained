@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState, type ComponentType } from "re
 import { BookMark } from "../home/BookMark";
 import { RoughFrame } from "../components/Doodle";
 import { ReadTick } from "../components/ProgressMarks";
-import { SearchButton } from "../components/SearchOverlay";
 import { SeriesBridge } from "../components/SeriesBridge";
 import { hasVisited, useProgress } from "../lib/progress";
 
@@ -280,7 +279,6 @@ export function BuildCourse({
                 <p className="gpt2-runhead">
                   {meta.series} · {meta.title}
                 </p>
-                <SearchButton />
                 <button
                   ref={lessonPillRef}
                   type="button"

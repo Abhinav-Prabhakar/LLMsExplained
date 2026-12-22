@@ -9,7 +9,6 @@ import { getQwenChapter } from "./content/qwen";
 import { getGemmaChapter } from "./content/gemma";
 import { RoughFrame } from "./components/Doodle";
 import { ReadTick } from "./components/ProgressMarks";
-import { SearchButton, SearchOverlay } from "./components/SearchOverlay";
 import { FieldBook } from "./books/FieldBook";
 import { BookMark } from "./home/BookMark";
 import { Home } from "./home/Home";
@@ -29,7 +28,6 @@ import {
   type Route,
 } from "./lib/route";
 import { hasVisited, progressStore, useProgress } from "./lib/progress";
-import { closeSearch, isSearchOpen, openSearch, toggleSearch } from "./lib/searchOverlay";
 import Ch0Hook from "./chapters/Ch0Hook";
 import Ch1Tokens from "./chapters/Ch1Tokens";
 import Ch2Meaning from "./chapters/Ch2Meaning";
@@ -87,7 +85,6 @@ export default function App() {
     const onHash = () => {
       setRoute(readRoute());
       setDrawerOpen(false);
-      if (isSearchOpen()) closeSearch(false);
     };
     window.addEventListener("hashchange", onHash);
     return () => window.removeEventListener("hashchange", onHash);
@@ -98,29 +95,6 @@ export default function App() {
     const hash = hashOfRoute(route);
     if (hash) progressStore.mark(hash);
   }, [route]);
-
-  // Global search shortcuts: Ctrl/Cmd+K toggles; "/" opens while not typing.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && !e.altKey && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        toggleSearch();
-        return;
-      }
-      if (e.key === "/" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-        const target = e.target as HTMLElement | null;
-        const tag = target?.tagName;
-        const editing =
-          tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || target?.isContentEditable === true;
-        if (!editing) {
-          e.preventDefault();
-          openSearch();
-        }
-      }
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
 
   // Move focus to the new page's title so keyboard and screen-reader users land on the change.
   useEffect(() => {
@@ -198,72 +172,31 @@ export default function App() {
   const readChapters = CHAPTERS.map((chapter) => hasVisited(progress, lessonHash(chapter.num)));
 
   if (isHome) {
-    return (
-      <>
-        <Home />
-        <SearchOverlay />
-      </>
-    );
+    return <Home />;
   }
   if (route.kind === "gpt2") {
-    return (
-      <>
-        <Gpt2Course lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <Gpt2Course lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "llama3") {
-    return (
-      <>
-        <Llama3Course lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <Llama3Course lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "bert") {
-    return (
-      <>
-        <BertCourse lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <BertCourse lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "mixtral") {
-    return (
-      <>
-        <MixtralCourse lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <MixtralCourse lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "qwen") {
-    return (
-      <>
-        <QwenCourse lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <QwenCourse lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "gemma") {
-    return (
-      <>
-        <GemmaCourse lesson={route.lesson} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <GemmaCourse lesson={route.lesson} chapter={route.chapter} />;
   }
   if (route.kind === "book") {
-    return (
-      <>
-        <FieldBook book={route.book} chapter={route.chapter} />
-        <SearchOverlay />
-      </>
-    );
+    return <FieldBook book={route.book} chapter={route.chapter} />;
   }
 
   return (
-    <>
     <div className="notebook-stage">
       <div className="notebook">
         <nav aria-label="Chapters" className="index-rail">
@@ -351,7 +284,6 @@ export default function App() {
               <p className="hidden text-right font-hand text-lg leading-none text-pencil sm:block">
                 Book 01 · How attention works
               </p>
-              <SearchButton />
             </div>
           </header>
 
@@ -400,7 +332,5 @@ export default function App() {
         </div>
       </div>
     </div>
-    <SearchOverlay />
-    </>
   );
 }
