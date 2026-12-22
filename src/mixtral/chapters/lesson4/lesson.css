@@ -1,0 +1,4259 @@
+/* ==========================================================================
+   Mixtral · Lesson 4 — Dispatch, balance, stack
+   Every class and keyframe is scoped with .mx4- / mx4-.
+   The four chapter roots are inline-size containers; layout switches at
+   480 / 350 / 280 px. All transitions and animations live inside
+   @media (prefers-reduced-motion: no-preference); static poses are complete.
+   ========================================================================== */
+
+.mx4-0,
+.mx4-1,
+.mx4-2,
+.mx4-3 {
+  container-type: inline-size;
+  container-name: mx4;
+}
+
+.mx4-scene {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+.mx4-scene *,
+.mx4-scene *::before,
+.mx4-scene *::after {
+  box-sizing: border-box;
+}
+
+.mx4-scene p {
+  margin: 0;
+}
+
+.mx4-scene button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mx4-scene button:not(:disabled) {
+  cursor: pointer;
+}
+
+.mx4-scene button:focus-visible,
+.mx4-scene input:focus-visible {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 3px;
+}
+
+/* ---------- Shared prose, code, live region, tick ---------- */
+
+.mx4-prose {
+  max-width: 66ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: #2c2822;
+}
+
+.mx4-prose:first-child,
+.mx4-2-left > .mx4-prose:first-child,
+.mx4-3-right > .mx4-prose:first-child {
+  margin-top: 0;
+}
+
+.mx4-bridge {
+  margin-top: 1.05rem;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #23201c;
+}
+
+.mx4-code {
+  margin-top: 1.6rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.mx4-code .code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.mx4-code-note {
+  margin-top: 0.55rem;
+  max-width: 70ch;
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: #4d463f;
+}
+
+.mx4-code-note .py-inline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.mx4-live {
+  min-height: 1.5em;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  color: #2c2822;
+}
+
+.mx4-live:empty::before {
+  content: "\00A0";
+}
+
+.mx4-tick {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
+   4.0 — Dispatch · market stall
+   ========================================================================== */
+
+.mx4-0-p2 {
+  margin-top: 1.15rem;
+}
+
+.mx4-0-table {
+  position: relative;
+  display: grid;
+  grid-template-columns: 216px 50px minmax(0, 1fr);
+  grid-template-areas:
+    "tray flow baskets"
+    "line line line";
+  align-items: start;
+  gap: 6px 0;
+  margin-top: 1.15rem;
+  padding: 12px 4px 0;
+  min-width: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(138, 111, 77, 0.06) 0,
+    rgba(138, 111, 77, 0.06) 34px,
+    transparent 34px,
+    transparent 38px
+  );
+  border-radius: 8px 10px 6px 12px / 10px 6px 12px 8px;
+}
+
+.mx4-0-tray {
+  grid-area: tray;
+  position: relative;
+  min-width: 0;
+  padding: 9px 8px 9px;
+  background-color: rgba(244, 238, 224, 0.86);
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(138, 111, 77, 0.09) 0,
+    rgba(138, 111, 77, 0.09) 2px,
+    transparent 2px,
+    transparent 9px
+  );
+  border-radius: 8px 10px 9px 12px / 10px 8px 12px 9px;
+}
+
+.mx4-0-tray-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mx4-0-tray > :not(.mx4-0-tray-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.mx4-0-tray-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 8px;
+}
+
+.mx4-0-hand {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.16rem;
+  line-height: 1.05;
+  color: #4d463f;
+}
+
+.mx4-0-monotag {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  line-height: 1.2;
+  color: #6e675e;
+  background: rgba(251, 247, 238, 0.8);
+  padding: 1px 5px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.mx4-0-crossout {
+  margin-top: 3px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx4-0-crossout span {
+  position: relative;
+  display: inline-block;
+  padding: 0 2px;
+}
+
+.mx4-0-crossout span::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 52%;
+  height: 2.4px;
+  background: #c8462f;
+  border-radius: 2px;
+  transform: rotate(-3deg);
+  pointer-events: none;
+}
+
+.mx4-0-picknote {
+  margin-top: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #2f5d8c;
+}
+
+.mx4-0-slips {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.mx4-0-slip {
+  position: relative;
+  min-width: 0;
+  padding: 5px 6px 6px;
+  background: #fffdf7;
+  border-radius: 5px 8px 6px 9px / 7px 5px 9px 6px;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+}
+
+.mx4-0-slip > :not(.mx4-0-ring) {
+  position: relative;
+  z-index: 1;
+}
+
+.mx4-0-slip.mx4-ringed {
+  background: #fff9df;
+}
+
+.mx4-0-ring {
+  position: absolute;
+  inset: -4px;
+  z-index: 0;
+  display: block;
+  width: calc(100% + 8px);
+  height: calc(100% + 8px);
+  pointer-events: none;
+}
+
+.mx4-0-slip-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 4px;
+  min-width: 0;
+}
+
+.mx4-0-slipseat {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.1;
+  color: #4d463f;
+  white-space: nowrap;
+}
+
+.mx4-0-slipseat strong {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #23201c;
+}
+
+.mx4-0-pairrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mx4-0-pairtag {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-0-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 3px;
+  border: 1.2px solid #23201c;
+  border-radius: 50% 46% 54% 47% / 47% 54% 46% 50%;
+  background: #f6d64a;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-0-logits {
+  margin-top: 2px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  color: #4d463f;
+  overflow-wrap: anywhere;
+}
+
+.mx4-0-weightrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 5px;
+  margin-top: 4px;
+}
+
+.mx4-0-weight {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.5px;
+  flex: 1 1 92px;
+  min-width: 0;
+  max-width: 116px;
+}
+
+.mx4-0-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 13px;
+  border: 1px solid rgba(110, 103, 94, 0.45);
+  border-radius: 2px;
+  background: #f4eee0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.46rem;
+  line-height: 1;
+  color: #8a7d6b;
+}
+
+.mx4-0-slot.mx4-filled {
+  border-color: #23201c;
+  background: #f6d64a;
+  color: #23201c;
+  font-weight: 700;
+}
+
+.mx4-0-weightcap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 1 auto;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.05;
+  color: #2f5d8c;
+}
+
+.mx4-0-backarrow {
+  width: 20px;
+  height: 13px;
+  flex: 0 0 auto;
+}
+
+.mx4-0-flow {
+  grid-area: flow;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 0 3px;
+}
+
+.mx4-0-flow-arrow {
+  display: block;
+  flex: 0 0 auto;
+  width: 38px;
+  height: 24px;
+  overflow: visible;
+}
+
+.mx4-0-flow.mx4-back .mx4-0-flow-arrow {
+  transform: scaleX(-1);
+}
+
+.mx4-0-flow-label {
+  max-width: 48px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #2f5d8c;
+}
+
+.mx4-0-basketcol {
+  grid-area: baskets;
+  min-width: 0;
+}
+
+.mx4-0-baskets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 8px 6px;
+  border-radius: 10px 8px 11px 9px / 8px 11px 9px 12px;
+  background: rgba(138, 111, 77, 0.06);
+  box-shadow: inset 0 0 0 1.3px rgba(138, 111, 77, 0.22);
+}
+
+.mx4-0-basket {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 44px;
+  min-height: 78px;
+  padding: 4px 4px 3px;
+  border: 0;
+  border-radius: 8px 8px 14px 14px / 10px 10px 18px 18px;
+  background: #f7efdf;
+  text-align: center;
+}
+
+.mx4-0-basket-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mx4-0-basket > :not(.mx4-0-basket-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.mx4-0-basket.mx4-loaded {
+  background: #fbf3dc;
+}
+
+.mx4-0-basket.mx4-picked {
+  background: #fdf2c4;
+  outline: 2px dashed #6e675e;
+  outline-offset: 1px;
+}
+
+.mx4-0-basket-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px;
+  width: 100%;
+  padding: 0 2px;
+}
+
+.mx4-0-basket-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 21px;
+  padding: 1px 5px 0;
+  border: 1px solid rgba(35, 32, 28, 0.45);
+  border-radius: 3px 5px 4px 6px;
+  background: #fffdf7;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.14);
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #23201c;
+  transform: rotate(-2deg);
+}
+
+.mx4-0-basket-count {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx4-0-basket.mx4-loaded .mx4-0-basket-count {
+  color: #2f5d8c;
+}
+
+.mx4-0-wicker {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 32%;
+  bottom: 13%;
+  z-index: 0;
+  display: block;
+  border-radius: 5px 5px 10px 10px;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(138, 111, 77, 0.3) 0,
+      rgba(138, 111, 77, 0.3) 1.4px,
+      transparent 1.4px,
+      transparent 6px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(138, 111, 77, 0.26) 0,
+      rgba(138, 111, 77, 0.26) 1.4px,
+      transparent 1.4px,
+      transparent 7px
+    );
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.mx4-0-tally {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 15%;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 4px;
+  pointer-events: none;
+}
+
+.mx4-0-tally i {
+  display: block;
+  width: 2px;
+  height: 15px;
+  border-radius: 1px;
+  background: #6e675e;
+  transform: rotate(9deg);
+}
+
+.mx4-0-empty {
+  position: relative;
+  z-index: 1;
+  margin-top: 17px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  color: #8a7d6b;
+}
+
+.mx4-0-selected-note {
+  min-height: 1.9em;
+  margin: 7px 4px 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: #2f5d8c;
+  text-align: left;
+}
+
+.mx4-0-tableline {
+  grid-area: line;
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.mx4-0-controls {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 11px;
+}
+
+.mx4-0-stepbtn {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 134px;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid #23201c;
+  border-radius: 255px 14px 225px 16px / 14px 225px 16px 255px;
+  background: #f6d64a;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.18rem;
+  line-height: 1.1;
+  color: #23201c;
+  text-align: center;
+}
+
+.mx4-0-readout {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: start;
+  min-width: 0;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: rgba(47, 93, 140, 0.08);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #2f5d8c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-0-stagenote {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1.25;
+  color: #6e675e;
+}
+
+/* 4.0 check strip */
+
+.mx4-0-check {
+  margin-top: 1.35rem;
+  min-width: 0;
+}
+
+.mx4-0-check-prompt {
+  margin-bottom: 8px;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: #23201c;
+}
+
+.mx4-0-check-strip {
+  position: relative;
+  max-width: 100%;
+  min-width: 0;
+  padding: 15px 13px 5px;
+  border-radius: 11px 8px 13px 7px / 8px 12px 7px 11px;
+  background-color: #f6f0e3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(110, 103, 94, 0.09) 25px,
+    rgba(110, 103, 94, 0.09) 26px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.2deg);
+}
+
+.mx4-0-check-strip::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 26px;
+  width: 58px;
+  height: 16px;
+  background: rgba(246, 214, 74, 0.72);
+  border-left: 1px dashed rgba(35, 32, 28, 0.25);
+  border-right: 1px dashed rgba(35, 32, 28, 0.25);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+.mx4-0-checkline {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-bottom: 5px;
+  overflow: visible;
+}
+
+.mx4-0-batches {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mx4-0-batch {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 7px;
+  min-width: 0;
+}
+
+.mx4-0-batch-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.1;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.mx4-0-pairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+
+.mx4-0-pairslip {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
+  padding: 2px 4px 3px;
+  border-radius: 4px 6px 5px 7px;
+  background: #fffdf7;
+  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.09);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx4-0-pairidx {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #6e675e;
+}
+
+.mx4-0-check-baskets {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 5px;
+  align-items: start;
+  margin-top: 11px;
+  min-width: 0;
+}
+
+.mx4-0-check-bwrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-width: 0;
+  padding-bottom: 1.25rem;
+}
+
+.mx4-0-check-basket {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 54px;
+  min-width: 44px;
+  height: 46px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.6px solid #8a6f4d;
+  border-radius: 8px 7px 11px 8px / 7px 10px 8px 12px;
+  background-color: #f4eee0;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(138, 111, 77, 0.16) 0,
+    rgba(138, 111, 77, 0.16) 1.2px,
+    transparent 1.2px,
+    transparent 5px
+  );
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.32rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-0-check-basket.mx4-picked {
+  background-color: #f6d64a;
+  border-color: #23201c;
+}
+
+.mx4-0-check-basket.mx4-correct {
+  background-color: #e4f2e6;
+  border-color: #2f6b45;
+}
+
+.mx4-0-checktick {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fbf7ee;
+}
+
+.mx4-0-checkcount {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  text-align: center;
+}
+
+.mx4-0-check-strip .mx4-live {
+  margin-top: 3px;
+  min-height: 2.3em;
+  padding-top: 5px;
+  border-top: 1px dashed rgba(110, 103, 94, 0.35);
+}
+
+/* 4.0 container queries */
+
+@container mx4 (max-width: 480px) {
+  .mx4-0-table {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "tray"
+      "flow"
+      "baskets"
+      "line";
+    padding: 12px 6px 0;
+  }
+
+  .mx4-0-slips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mx4-0-flow {
+    flex-direction: row;
+    gap: 6px;
+    min-height: 42px;
+    padding: 2px 0;
+  }
+
+  .mx4-0-flow-arrow {
+    width: 28px;
+    height: 40px;
+    transform: rotate(90deg);
+  }
+
+  .mx4-0-flow.mx4-back .mx4-0-flow-arrow {
+    transform: rotate(-90deg);
+  }
+
+  .mx4-0-flow-label {
+    max-width: none;
+    font-size: 0.9rem;
+  }
+}
+
+@container mx4 (max-width: 350px) {
+  .mx4-0-table {
+    padding: 10px 2px 0;
+  }
+
+  .mx4-0-tray {
+    padding: 8px 7px 8px;
+  }
+
+  .mx4-0-baskets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 8px 6px 6px;
+  }
+
+  .mx4-0-basket {
+    min-height: 62px;
+  }
+
+  .mx4-0-empty {
+    margin-top: 10px;
+  }
+
+  .mx4-0-batch {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .mx4-0-check-baskets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px 5px;
+  }
+}
+
+@container mx4 (max-width: 280px) {
+  .mx4-0-slips {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mx4-0-slip-top {
+    align-items: flex-start;
+  }
+
+  .mx4-0-baskets {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .mx4-0-basket {
+    min-height: 56px;
+  }
+
+  .mx4-0-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .mx4-0-stepbtn {
+    grid-column: 1;
+    grid-row: auto;
+    width: 100%;
+  }
+
+  .mx4-0-readout {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: stretch;
+    width: 100%;
+  }
+
+  .mx4-0-stagenote {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .mx4-0-check-strip {
+    padding: 14px 9px 5px;
+  }
+
+  .mx4-0-pairs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .mx4-0-pairslip {
+    font-size: 0.7rem;
+  }
+
+  .mx4-0-check-baskets {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px 4px;
+  }
+}
+
+/* ==========================================================================
+   4.1 — Balance · canteen benches and aux gauge
+   ========================================================================== */
+
+.mx4-1-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 0.83fr);
+  align-items: start;
+  gap: 18px 20px;
+  margin-top: 1.15rem;
+  min-width: 0;
+}
+
+.mx4-1-left,
+.mx4-1-right {
+  min-width: 0;
+}
+
+.mx4-1-benches-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.mx4-1-benches-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+  margin-bottom: 8px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.2;
+  color: #4d463f;
+}
+
+.mx4-1-benchreadout {
+  color: #2f5d8c;
+}
+
+.mx4-1-benches {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px 7px;
+  padding: 12px 6px 10px;
+  margin-bottom: 10px;
+  border-radius: 12px 10px 14px 9px / 9px 13px 8px 12px;
+  background: rgba(244, 238, 224, 0.72);
+  box-shadow: inset 0 -2px 0 rgba(138, 125, 107, 0.28);
+}
+
+.mx4-1-benches::before,
+.mx4-1-benches::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  width: 2px;
+  height: 8px;
+  background: #8a7d6b;
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+.mx4-1-benches::before {
+  left: 14px;
+}
+
+.mx4-1-benches::after {
+  right: 14px;
+}
+
+.mx4-1-benchrule {
+  position: absolute;
+  top: 3px;
+  left: 8px;
+  width: calc(100% - 16px);
+  height: 8px;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.mx4-1-bench {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 4px 4px 3px;
+  border-radius: 6px 5px 7px 5px;
+  background: rgba(251, 247, 238, 0.74);
+}
+
+.mx4-1-bench.mx4-crowded {
+  background: #fff4cf;
+}
+
+.mx4-1-bench-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px;
+  min-width: 0;
+}
+
+.mx4-1-bench-label {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.05;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx4-1-expert-word {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: #6e675e;
+}
+
+.mx4-1-bench-count {
+  flex: 0 0 auto;
+  min-width: 1.2em;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2f5d8c;
+  text-align: right;
+}
+
+.mx4-1-bench.mx4-crowded .mx4-1-bench-count {
+  color: #c8462f;
+}
+
+.mx4-1-bench.mx4-starving .mx4-1-bench-count {
+  color: #6e675e;
+}
+
+.mx4-1-bench-figs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 1px;
+  min-height: 22px;
+  padding: 1px 0 0;
+  color: #4d463f;
+}
+
+.mx4-1-figure {
+  display: block;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 14px;
+}
+
+.mx4-1-bench.mx4-crowded .mx4-1-bench-figs {
+  color: #8e2f1e;
+}
+
+.mx4-1-tallyspill {
+  position: absolute;
+  right: -8px;
+  bottom: -9px;
+  z-index: 2;
+  display: block;
+  width: 88px;
+  height: auto;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0.9;
+}
+
+.mx4-1-starving {
+  position: absolute;
+  top: 21px;
+  right: 2px;
+  z-index: 2;
+  padding: 1px 4px;
+  border: 1px solid rgba(110, 103, 94, 0.5);
+  border-radius: 4px 3px 6px 4px;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.05;
+  color: #6e675e;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+
+.mx4-1-pullarrow {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  z-index: 3;
+  display: block;
+  height: 15px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.mx4-1-pullarrow-svg {
+  display: block;
+  width: 100%;
+  height: 15px;
+  overflow: visible;
+}
+
+.mx4-1-bench:first-of-type .mx4-1-pullarrow {
+  display: none;
+}
+
+.mx4-1-bench:nth-of-type(2) .mx4-1-pullarrow,
+.mx4-1-bench:nth-of-type(3) .mx4-1-pullarrow,
+.mx4-1-bench:nth-of-type(4) .mx4-1-pullarrow {
+  transform: translateX(-50%) rotate(180deg);
+}
+
+.mx4-1-bench:nth-of-type(5) .mx4-1-pullarrow {
+  top: -7px;
+  transform: translateX(-50%) rotate(-90deg);
+}
+
+.mx4-1-bench:nth-of-type(6) .mx4-1-pullarrow,
+.mx4-1-bench:nth-of-type(7) .mx4-1-pullarrow,
+.mx4-1-bench:nth-of-type(8) .mx4-1-pullarrow {
+  top: -4px;
+  transform: translateX(-50%) rotate(-135deg);
+}
+
+.mx4-1-bench-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 4px;
+  margin-top: auto;
+  padding-top: 1px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.6rem;
+  line-height: 1.25;
+  color: #6e675e;
+}
+
+.mx4-1-supervisor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.mx4-1-supervisor-arrow {
+  display: block;
+  flex: 0 0 auto;
+  width: 46px;
+  height: 22px;
+  overflow: visible;
+}
+
+.mx4-1-supervisor-note {
+  font-size: 0.95rem;
+  max-width: none;
+}
+
+/* 4.1 controls */
+
+.mx4-1-controls {
+  display: grid;
+  gap: 9px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.mx4-1-sliderbox {
+  min-width: 0;
+}
+
+.mx4-1-sliderbox label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #4d463f;
+}
+
+.mx4-1-sliderbox output {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #2f5d8c;
+}
+
+.mx4-1-sliderbox .text-pencil {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  color: #6e675e;
+}
+
+.mx4-1 input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mx4-1 input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border: 1.4px solid #6e675e;
+  border-radius: 5px;
+  background: #f4eee0;
+}
+
+.mx4-1 input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  margin-top: -10.5px;
+  border: 2.5px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.18);
+}
+
+.mx4-1 input[type="range"]::-moz-range-track {
+  height: 8px;
+  border: 1.4px solid #6e675e;
+  border-radius: 5px;
+  background: #f4eee0;
+}
+
+.mx4-1 input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.18);
+}
+
+.mx4-1-stops {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mx4-1-stopskey {
+  margin-right: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  color: #6e675e;
+}
+
+.mx4-1-stop {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 10px;
+  border: 1.8px solid #23201c;
+  border-radius: 7px 5px 9px 6px / 6px 9px 5px 8px;
+  background: #fffdf7;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-1-stop[aria-pressed="true"] {
+  background: #f6d64a;
+}
+
+.mx4-1-togglewrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 10px;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.mx4-1-togglelabel {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #4d463f;
+}
+
+.mx4-1-togglewrap > div {
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.mx4-1-togglewrap button[role="switch"] {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.mx4-1-togglewrap button[role="switch"] > span {
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(4px);
+  translate: none;
+}
+
+.mx4-1-togglewrap button[role="switch"][aria-checked="true"] > span {
+  transform: translateX(40px);
+}
+
+/* 4.1 math sheet */
+
+.mx4-1-sheet {
+  position: relative;
+  min-width: 0;
+  margin-top: 2px;
+  padding: 16px 11px 10px;
+  border-radius: 8px 11px 7px 12px / 10px 7px 12px 8px;
+  background-color: #f8f2e5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 24px,
+    rgba(110, 103, 94, 0.09) 24px,
+    rgba(110, 103, 94, 0.09) 25px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(0.2deg);
+}
+
+.mx4-1-sheet::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  width: 58px;
+  height: 16px;
+  margin-left: -29px;
+  background: rgba(246, 214, 74, 0.68);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(1.5deg);
+  pointer-events: none;
+}
+
+.mx4-1-sheet > * {
+  position: relative;
+}
+
+.mx4-1-sheetrule {
+  display: block;
+  width: 100%;
+  height: 8px;
+  margin-bottom: 2px;
+  overflow: visible;
+}
+
+.mx4-1-countsrow {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  line-height: 1.4;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-1-hist {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  align-items: end;
+  margin: 8px 0 8px;
+  padding: 3px 1px 0;
+  min-width: 0;
+}
+
+.mx4-1-hcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mx4-1-hcount {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.64rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-1-htrack {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 100%;
+  max-width: 22px;
+  height: 40px;
+  border-bottom: 1.6px solid #6e675e;
+}
+
+.mx4-1-hbar {
+  display: block;
+  width: 76%;
+  min-height: 5px;
+  border-radius: 2px 2px 0 0;
+  background: #2f5d8c;
+  opacity: 0.84;
+}
+
+.mx4-1-hlab {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx4-1-row {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.mx4-1-rowkey {
+  flex: 0 0 1em;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2f5d8c;
+}
+
+.mx4-1-rowval {
+  min-width: 0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  line-height: 1.42;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-1-pnote {
+  margin-top: 5px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  color: #6e675e;
+}
+
+.mx4-1-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 8px;
+  margin-top: 9px;
+  padding: 6px 6px;
+  border-top: 1.4px dashed rgba(110, 103, 94, 0.42);
+  border-bottom: 1.4px dashed rgba(110, 103, 94, 0.42);
+  min-width: 0;
+}
+
+.mx4-1-formula .py-inline {
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.mx4-1-eq {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-1-check-prompt {
+  margin-top: 10px;
+  font-size: 0.95rem;
+  line-height: 1.42;
+  color: #23201c;
+}
+
+.mx4-1-gauge {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.mx4-1-gauge-svg {
+  display: block;
+  width: 100%;
+  max-width: 268px;
+  height: auto;
+  overflow: visible;
+}
+
+.mx4-1-gscale {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 11px;
+  fill: #6e675e;
+}
+
+.mx4-1-auxtag {
+  display: inline-block;
+  margin-top: -7px;
+  padding: 2px 9px;
+  border: 1.2px solid rgba(110, 103, 94, 0.35);
+  border-radius: 4px;
+  background: #fbf7ee;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #2f5d8c;
+}
+
+.mx4-1-ticks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  margin-top: 6px;
+  min-width: 0;
+}
+
+.mx4-1-tickwrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 24px;
+}
+
+.mx4-1-pickmark {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #6e675e;
+  white-space: nowrap;
+  transform: translateX(-50%) rotate(-6deg);
+  pointer-events: none;
+}
+
+.mx4-1-pickneedle {
+  display: block;
+  width: 15px;
+  height: 11px;
+  flex: 0 0 auto;
+}
+
+.mx4-1-tick {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 64px;
+  min-height: 46px;
+  padding: 6px 12px;
+  border: 2px solid #23201c;
+  border-radius: 50% 46% 52% 48% / 48% 52% 46% 50%;
+  background: #fbf7ee;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-1-tick.mx4-picked {
+  background: #fff6d6;
+  border-color: #6e675e;
+}
+
+.mx4-1-tick.mx4-correct {
+  background: #e4f2e6;
+  border-color: #2f6b45;
+}
+
+.mx4-1-tickring {
+  position: absolute;
+  inset: -7px -8px;
+  display: block;
+  width: calc(100% + 16px);
+  height: calc(100% + 14px);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mx4-1-tickcheck {
+  position: absolute;
+  top: -9px;
+  right: -7px;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fbf7ee;
+}
+
+.mx4-1-refline {
+  margin-top: 6px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.25;
+  color: #6e675e;
+  text-align: center;
+}
+
+.mx4-1-marginrow {
+  margin-top: 3px;
+  text-align: right;
+}
+
+.mx4-1-marginnote {
+  font-size: 0.9rem;
+  max-width: 24ch;
+}
+
+.mx4-1-sheet .mx4-live {
+  margin-top: 5px;
+  min-height: 2.7em;
+}
+
+.mx4-1-careful {
+  margin-top: 1.2rem;
+  max-width: 60ch;
+  padding: 8px 12px;
+  border-left: 3px solid #bfe3c6;
+  border-radius: 4px 8px 6px 9px;
+  background: rgba(191, 227, 198, 0.18);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: #23201c;
+}
+
+/* 4.1 container queries */
+
+@container mx4 (max-width: 480px) {
+  .mx4-1-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .mx4-1-sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    grid-template-areas:
+      "rule rule"
+      "counts f"
+      "hist p"
+      "hist pnote"
+      "hist formula"
+      "check check"
+      "gauge gauge"
+      "ref ref"
+      "margin margin"
+      "live live";
+    align-items: start;
+    gap: 0 12px;
+  }
+
+  .mx4-1-sheetrule {
+    grid-area: rule;
+  }
+
+  .mx4-1-countsrow {
+    grid-area: counts;
+    align-self: end;
+  }
+
+  .mx4-1-hist {
+    grid-area: hist;
+    margin-top: 8px;
+  }
+
+  .mx4-1-row-f {
+    grid-area: f;
+    align-self: end;
+    margin-top: 0;
+  }
+
+  .mx4-1-row-p {
+    grid-area: p;
+    margin-top: 4px;
+  }
+
+  .mx4-1-pnote {
+    grid-area: pnote;
+  }
+
+  .mx4-1-formula {
+    grid-area: formula;
+  }
+
+  .mx4-1-check-prompt {
+    grid-area: check;
+  }
+
+  .mx4-1-gauge {
+    grid-area: gauge;
+  }
+
+  .mx4-1-gauge-svg {
+    max-width: 330px;
+  }
+
+  .mx4-1-refline {
+    grid-area: ref;
+  }
+
+  .mx4-1-marginrow {
+    grid-area: margin;
+  }
+
+  .mx4-1-sheet .mx4-live {
+    grid-area: live;
+  }
+}
+
+@container mx4 (max-width: 350px) {
+  .mx4-1-benches {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px 7px;
+  }
+
+  .mx4-1-controls {
+    width: 100%;
+  }
+
+  .mx4-1-sheet {
+    display: block;
+  }
+
+  .mx4-1-gauge-svg {
+    max-width: 300px;
+  }
+
+  .mx4-1-figure {
+    width: 9px;
+    height: 15px;
+  }
+}
+
+@container mx4 (max-width: 280px) {
+  .mx4-1-benches {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding: 8px 6px 10px;
+  }
+
+  .mx4-1-bench {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head meta"
+      "bar bar";
+    align-items: center;
+    gap: 3px 6px;
+    padding: 5px 6px 4px;
+    background: #fbf7ee;
+  }
+
+  .mx4-1-bench.mx4-crowded {
+    background: #fff4cf;
+  }
+
+  .mx4-1-bench-head {
+    grid-area: head;
+  }
+
+  .mx4-1-bench-meta {
+    grid-area: meta;
+    justify-content: flex-end;
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  .mx4-1-bench-figs,
+  .mx4-1-tallyspill,
+  .mx4-1-starving {
+    display: none;
+  }
+
+  .mx4-1-bench::before,
+  .mx4-1-bench::after {
+    content: "";
+    grid-area: bar;
+    display: block;
+    height: 10px;
+    border-radius: 2px 4px 4px 2px;
+  }
+
+  .mx4-1-bench::before {
+    z-index: 0;
+    width: 100%;
+    background: rgba(110, 103, 94, 0.17);
+  }
+
+  .mx4-1-bench::after {
+    z-index: 1;
+    width: calc(var(--mx4-share, 0.25) * 100%);
+    background: #2f5d8c;
+  }
+
+  .mx4-1-bench.mx4-crowded::after {
+    background: #c8462f;
+  }
+
+  .mx4-1-stop {
+    flex: 1 1 44px;
+  }
+
+  .mx4-1-stops {
+    gap: 8px;
+  }
+
+  .mx4-1-sheet {
+    display: block;
+    padding: 15px 9px 9px;
+  }
+
+  .mx4-1-hist {
+    gap: 2px;
+  }
+
+  .mx4-1-htrack {
+    max-width: 20px;
+  }
+
+  .mx4-1-formula {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mx4-1-gauge-svg {
+    max-width: 100%;
+  }
+
+  .mx4-1-ticks {
+    gap: 5px;
+  }
+
+  .mx4-1-tick {
+    min-width: 58px;
+    padding: 6px 8px;
+    font-size: 0.8rem;
+  }
+
+  .mx4-1-pickmark {
+    font-size: 0.66rem;
+  }
+}
+
+/* ==========================================================================
+   4.2 — Stack · switch-house and parameter ledger
+   ========================================================================== */
+
+.mx4-2-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  align-items: start;
+  gap: 18px 17px;
+  margin-top: 1.15rem;
+  min-width: 0;
+}
+
+.mx4-2-left,
+.mx4-2-right {
+  min-width: 0;
+}
+
+.mx4-2-house {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 14px 16px 10px;
+  background: rgba(251, 247, 238, 0.5);
+  border-radius: 10px 12px 8px 11px / 12px 8px 11px 9px;
+}
+
+.mx4-2-house-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mx4-2-house > *:not(.mx4-2-house-bg) {
+  position: relative;
+  z-index: 1;
+}
+
+.mx4-2-roof {
+  order: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3px 8px;
+  min-height: 34px;
+  padding: 0 4px;
+  margin-bottom: 8px;
+}
+
+.mx4-2-outlabel {
+  order: 1;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-2-roofhatch {
+  order: 2;
+  display: block;
+  width: 32px;
+  height: 15px;
+  border: 1.4px solid #6e675e;
+  border-radius: 3px 3px 1px 1px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(110, 103, 94, 0.38) 0,
+    rgba(110, 103, 94, 0.38) 1.4px,
+    transparent 1.4px,
+    transparent 5px
+  );
+  flex: 0 0 auto;
+}
+
+.mx4-2-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1.8px solid #6e675e;
+  border-radius: 50%;
+  background: rgba(251, 247, 238, 0.76);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1;
+  color: #6e675e;
+  transform: rotate(-8deg);
+  white-space: nowrap;
+}
+
+.mx4-2-stamp-roof {
+  order: 3;
+}
+
+.mx4-2-floor {
+  padding: 0 2px;
+  min-width: 0;
+}
+
+.mx4-2-ground {
+  order: 3;
+  padding-top: 10px;
+  padding-bottom: 4px;
+  border-top: 1.8px solid rgba(35, 32, 28, 0.6);
+}
+
+.mx4-2-first {
+  order: 2;
+  padding-bottom: 4px;
+}
+
+.mx4-2-floorsign {
+  margin-bottom: 5px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx4-2-chain {
+  display: grid;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+}
+
+.mx4-2-ground .mx4-2-chain {
+  grid-template-columns: 1.1fr 1.12fr 0.78fr;
+}
+
+.mx4-2-first .mx4-2-chain {
+  grid-template-columns: 1.05fr 1.35fr 0.7fr;
+}
+
+.mx4-2-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 4px 5px;
+  border: 1.7px solid #23201c;
+  border-radius: 7px 5px 8px 6px / 5px 8px 6px 7px;
+  background: #fffdf7;
+  color: #23201c;
+  text-align: left;
+}
+
+.mx4-2-node.mx4-active {
+  background: #fff6d6;
+  box-shadow: 0 0 0 2.5px #f6d64a, 2px 2px 0 rgba(35, 32, 28, 0.14);
+}
+
+.mx4-2-node-top {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mx4-2-node-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 1.3px solid #6e675e;
+  border-radius: 50%;
+  background: #fbf7ee;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx4-2-node.mx4-active .mx4-2-node-num {
+  border-color: #23201c;
+  background: #f6d64a;
+  color: #23201c;
+}
+
+.mx4-2-node-label {
+  min-width: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: #23201c;
+  overflow-wrap: break-word;
+}
+
+.mx4-2-cutaway {
+  display: block;
+  margin-top: 2px;
+}
+
+.mx4-2-doors {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1px;
+}
+
+.mx4-2-door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 13px;
+  border: 1px solid #a79c8c;
+  border-radius: 3px 3px 1px 1px;
+  background: #f4eee0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.5rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx4-2-door.mx4-open {
+  border-color: #23201c;
+  background: #f6d64a;
+  color: #23201c;
+  font-weight: 700;
+}
+
+.mx4-2-expert-tag {
+  display: block;
+  margin-top: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.64rem;
+  line-height: 1.08;
+  color: #6e675e;
+}
+
+.mx4-2-addlabel {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-height: 22px;
+  margin-top: 3px;
+}
+
+.mx4-2-addtick {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 2px;
+  border-radius: 2px;
+  background: #2f5d8c;
+  transform: rotate(-32deg);
+}
+
+.mx4-2-addnote {
+  font-size: 0.86rem;
+  max-width: none;
+}
+
+.mx4-2-footrow {
+  order: 4;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 8px;
+  margin-top: 3px;
+  padding: 0 4px;
+}
+
+.mx4-2-inlabel {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1.2;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-2-bracketlabel {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  color: #6e675e;
+  text-align: right;
+}
+
+.mx4-2-note {
+  min-width: 0;
+  min-height: 4.5em;
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.mx4-2-note-text {
+  font-size: 0.93rem;
+  line-height: 1.42;
+  color: #23201c;
+}
+
+.mx4-2-dimtags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.mx4-2-dimtags .shape-tag {
+  font-size: 0.68rem;
+}
+
+/* 4.2 ledger */
+
+.mx4-2-ledger-top {
+  display: flex;
+  justify-content: flex-start;
+  min-height: 44px;
+  margin-bottom: 7px;
+}
+
+.mx4-2-ledger-top > div {
+  flex-wrap: wrap;
+  gap: 3px 7px;
+  font-size: 0.9rem;
+  line-height: 1.2;
+}
+
+.mx4-2-ledger-top button[role="switch"] {
+  position: relative;
+  flex: 0 0 auto;
+  width: 68px;
+  height: 44px;
+  border-radius: 999px;
+}
+
+.mx4-2-ledger-top button[role="switch"] > span {
+  top: 10px;
+  width: 20px;
+  height: 20px;
+  transform: translateX(4px);
+  translate: none;
+}
+
+.mx4-2-ledger-top button[role="switch"][aria-checked="true"] > span {
+  transform: translateX(40px);
+}
+
+.mx4-2-ledgerwrap {
+  position: relative;
+  min-width: 0;
+  padding: 13px 8px 8px;
+  border-radius: 7px 10px 8px 11px / 10px 7px 11px 8px;
+  background-color: #f8f2e5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    rgba(110, 103, 94, 0.085) 23px,
+    rgba(110, 103, 94, 0.085) 24px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+}
+
+.mx4-2-ledgerwrap::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 52px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.68);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(-1.6deg);
+  pointer-events: none;
+}
+
+.mx4-2-ledger {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+.mx4-2-ledger th,
+.mx4-2-ledger td {
+  padding: 4px 3px;
+  vertical-align: middle;
+  text-align: right;
+  border-bottom: 1px dashed rgba(110, 103, 94, 0.32);
+}
+
+.mx4-2-ledger tbody tr:last-child th,
+.mx4-2-ledger tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mx4-2-ledger th.mx4-2-rowhead {
+  width: 38%;
+}
+
+.mx4-2-ledger thead th.mx4-2-col-tiny {
+  width: 24%;
+}
+
+.mx4-2-ledger thead th.mx4-2-col-real {
+  width: 38%;
+}
+
+.mx4-2-ledger thead th {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #6e675e;
+  border-bottom: 1.4px solid rgba(110, 103, 94, 0.52);
+}
+
+.mx4-2-ledger thead th.mx4-2-rowhead {
+  text-align: left;
+}
+
+.mx4-2-ledger tbody th {
+  text-align: left;
+  font-weight: 400;
+}
+
+.mx4-2-rowlabel {
+  display: block;
+  font-size: 0.74rem;
+  line-height: 1.18;
+  color: #23201c;
+  text-align: left;
+}
+
+.mx4-2-rowsub {
+  display: block;
+  margin-top: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.7rem;
+  line-height: 1.12;
+  color: #6e675e;
+  text-align: left;
+}
+
+.mx4-2-ledger td.mx4-2-col {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.mx4-2-col.mx4-active {
+  color: #23201c;
+}
+
+.mx4-2-col.mx4-inactive {
+  color: #8a7d6b;
+}
+
+.mx4-2-ledger tr.mx4-strong .mx4-2-rowlabel {
+  font-weight: 700;
+}
+
+.mx4-2-ledger tr.mx4-strong td.mx4-2-col.mx4-active {
+  font-weight: 700;
+}
+
+.mx4-2-ledger tr[data-row="layers"] th {
+  position: relative;
+  padding-right: 32px;
+}
+
+.mx4-2-stamp-row {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  font-size: 0.76rem;
+  transform: translateY(-50%) rotate(-8deg);
+}
+
+.mx4-2-ledgercap {
+  margin-top: 6px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: #6e675e;
+  text-align: left;
+}
+
+.mx4-2-right .mx4-2-p2 {
+  margin-top: 1rem;
+}
+
+/* 4.2 inspection slip */
+
+.mx4-2-slip {
+  position: relative;
+  max-width: 520px;
+  margin-top: 15px;
+  min-width: 0;
+}
+
+.mx4-2-prompt-hand {
+  margin-bottom: 7px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.25;
+  color: #4d463f;
+}
+
+.mx4-2-inspection {
+  position: relative;
+  padding: 15px 13px 8px;
+  border-radius: 9px 12px 8px 10px / 11px 8px 12px 7px;
+  background-color: #f6f0e3;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 25px,
+    rgba(110, 103, 94, 0.09) 25px,
+    rgba(110, 103, 94, 0.09) 26px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.2deg);
+}
+
+.mx4-2-inspection::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 30px;
+  width: 54px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.68);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(2deg);
+  pointer-events: none;
+}
+
+.mx4-2-sliprule {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin-bottom: 5px;
+  overflow: visible;
+}
+
+.mx4-2-blankline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  line-height: 1.4;
+  color: #23201c;
+}
+
+.mx4-2-blankkey {
+  white-space: nowrap;
+}
+
+.mx4-2-blank {
+  display: inline-block;
+  min-width: 13ch;
+  max-width: 100%;
+  padding: 1px 6px 2px;
+  border-bottom: 1.6px solid #23201c;
+  font-weight: 600;
+  color: #2f5d8c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-2-blanktick {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.mx4-2-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.mx4-2-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 11px;
+  border: 1.6px solid #23201c;
+  border-radius: 7px 5px 9px 6px / 6px 9px 5px 8px;
+  background: #fffdf7;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.15;
+  color: #23201c;
+  text-align: left;
+}
+
+.mx4-2-option.mx4-picked {
+  background: #fff6d6;
+}
+
+.mx4-2-option.mx4-correct {
+  border-color: #2f6b45;
+  background: #e4f2e6;
+}
+
+.mx4-2-optiontick {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.mx4-2-inspection .mx4-live {
+  margin-top: 8px;
+  min-height: 2.7em;
+}
+
+/* 4.2 container queries */
+
+@container mx4 (max-width: 480px) {
+  .mx4-2-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .mx4-2-house {
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  .mx4-2-note {
+    min-height: 0;
+  }
+
+  .mx4-2-ledgerwrap {
+    max-width: 100%;
+  }
+
+  .mx4-2-ledger {
+    font-size: 0.8rem;
+  }
+
+  .mx4-2-ledger td.mx4-2-col {
+    font-size: 0.72rem;
+  }
+
+  .mx4-2-slip {
+    max-width: 100%;
+  }
+}
+
+@container mx4 (max-width: 350px) {
+  .mx4-2-house {
+    padding: 12px 12px 9px;
+  }
+
+  .mx4-2-ground .mx4-2-chain,
+  .mx4-2-first .mx4-2-chain {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .mx4-2-node {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 7px;
+    min-height: 44px;
+    padding: 5px 8px;
+  }
+
+  .mx4-2-node-top {
+    flex: 0 1 auto;
+  }
+
+  .mx4-2-cutaway {
+    flex: 1 1 130px;
+    min-width: 0;
+    margin-top: 0;
+  }
+
+  .mx4-2-expert-tag {
+    margin-top: 1px;
+  }
+
+  .mx4-2-ledger-top {
+    justify-content: center;
+  }
+
+  .mx4-2-ledger-top > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .mx4-2-ledger {
+    font-size: 0.74rem;
+  }
+
+  .mx4-2-ledger td.mx4-2-col {
+    font-size: 0.66rem;
+  }
+}
+
+@container mx4 (max-width: 280px) {
+  .mx4-2-house {
+    padding: 12px 9px 8px;
+  }
+
+  .mx4-2-roof {
+    gap: 2px 5px;
+    padding: 0 2px;
+  }
+
+  .mx4-2-outlabel {
+    font-size: 0.58rem;
+  }
+
+  .mx4-2-roofhatch {
+    width: 26px;
+    height: 13px;
+  }
+
+  .mx4-2-stamp-roof {
+    width: 32px;
+    height: 32px;
+    font-size: 0.88rem;
+  }
+
+  .mx4-2-node {
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .mx4-2-node-top {
+    width: 100%;
+    flex: 0 0 100%;
+  }
+
+  .mx4-2-cutaway {
+    flex: 0 0 100%;
+  }
+
+  .mx4-2-addlabel {
+    justify-content: flex-end;
+  }
+
+  .mx4-2-footrow {
+    padding: 0 2px;
+  }
+
+  .mx4-2-note {
+    padding: 0 2px;
+  }
+
+  .mx4-2-ledgerwrap {
+    padding: 13px 8px 9px;
+  }
+
+  .mx4-2-ledger {
+    display: block;
+    width: 100%;
+  }
+
+  .mx4-2-ledger thead {
+    display: block;
+  }
+
+  .mx4-2-ledger thead tr {
+    display: flex;
+    justify-content: flex-end;
+    border-bottom: 1.4px solid rgba(110, 103, 94, 0.52);
+  }
+
+  .mx4-2-ledger thead th.mx4-2-rowhead,
+  .mx4-2-ledger thead th.mx4-2-col.mx4-inactive {
+    display: none;
+  }
+
+  .mx4-2-ledger thead th.mx4-2-col.mx4-active {
+    display: block;
+    width: auto;
+    padding: 3px 2px;
+    border-bottom: 0;
+  }
+
+  .mx4-2-ledger tbody {
+    display: block;
+  }
+
+  .mx4-2-ledger tbody tr {
+    display: block;
+    position: relative;
+    padding: 5px 2px;
+    border-bottom: 1px dashed rgba(110, 103, 94, 0.32);
+  }
+
+  .mx4-2-ledger tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .mx4-2-ledger tbody th,
+  .mx4-2-ledger tbody td {
+    display: block;
+    width: 100%;
+    padding: 1px 0;
+    border-bottom: 0;
+    text-align: left;
+    white-space: normal;
+  }
+
+  .mx4-2-ledger tbody td.mx4-2-col.mx4-inactive {
+    display: none;
+  }
+
+  .mx4-2-ledger tbody td.mx4-2-col.mx4-active {
+    display: block;
+    font-size: 0.74rem;
+  }
+
+  .mx4-2-ledger tr[data-row="layers"] th {
+    padding-right: 32px;
+  }
+
+  .mx4-2-stamp-row {
+    top: 6px;
+    right: 2px;
+    transform: rotate(-8deg);
+  }
+
+  .mx4-2-options {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mx4-2-option {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   4.3 — Dry run · back staircase and odds board
+   ========================================================================== */
+
+.mx4-3-promptstrip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin: 6px 2px 0;
+  padding: 9px 11px 9px 12px;
+  min-width: 0;
+  border-radius: 7px 9px 6px 10px / 9px 6px 10px 7px;
+  background-color: #f8f2e5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 24px,
+    rgba(110, 103, 94, 0.08) 24px,
+    rgba(110, 103, 94, 0.08) 25px
+  );
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.2deg);
+}
+
+.mx4-3-promptstrip::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 18px;
+  width: 50px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.7);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+.mx4-3-prompttag {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx4-3-prompttext {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-3-promptnote {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx4-3-seatnote {
+  margin-left: auto;
+  font-size: 0.88rem;
+  color: #2f5d8c;
+  max-width: none;
+}
+
+.mx4-3-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+}
+
+.mx4-3-step,
+.mx4-3-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 92px;
+  min-height: 46px;
+  padding: 6px 18px;
+  border: 2px solid #23201c;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.mx4-3-step {
+  border-radius: 255px 14px 225px 16px / 14px 225px 16px 255px;
+  background: #f6d64a;
+}
+
+.mx4-3-step:disabled {
+  border-color: #8a7d6b;
+  background: #f4eee0;
+  color: #6e675e;
+  opacity: 0.8;
+}
+
+.mx4-3-reset {
+  border-radius: 8px 6px 10px 7px / 7px 10px 6px 8px;
+  background: #fffdf7;
+}
+
+.mx4-3-stagelabel {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: #2f5d8c;
+}
+
+.mx4-3-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.37fr) minmax(0, 0.93fr);
+  align-items: start;
+  gap: 16px 17px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.mx4-3-left,
+.mx4-3-right {
+  min-width: 0;
+}
+
+.mx4-3-leftflow {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mx4-3-staircol {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4.3 odds board */
+
+.mx4-3-odds {
+  position: relative;
+  min-width: 0;
+  padding: 11px 10px 9px;
+  border-radius: 8px 10px 7px 11px / 10px 7px 11px 8px;
+  background: rgba(244, 238, 224, 0.62);
+}
+
+.mx4-3-boardbg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.mx4-3-odds > :not(.mx4-3-boardbg) {
+  position: relative;
+  z-index: 1;
+}
+
+.mx4-3-odds-flap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+  padding: 10px;
+  border-radius: 6px 8px 5px 9px;
+  background-color: #f4eee0;
+  background-image: repeating-linear-gradient(
+    45deg,
+    rgba(138, 111, 77, 0.11) 0,
+    rgba(138, 111, 77, 0.11) 4px,
+    transparent 4px,
+    transparent 11px
+  );
+  box-shadow: 0 2px 0 rgba(35, 32, 28, 0.12);
+  transform: rotate(-0.5deg);
+}
+
+.mx4-3-odds-flaptitle {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.2;
+  color: #4d463f;
+  text-align: center;
+}
+
+.mx4-3-odds-body {
+  min-width: 0;
+}
+
+.mx4-3-odds-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.mx4-3-odds-title {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #4d463f;
+}
+
+.mx4-3-bars {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.mx4-3-bar {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px 5px;
+  border: 1.5px solid transparent;
+  border-radius: 6px 5px 8px 6px;
+  background: transparent;
+  text-align: left;
+}
+
+.mx4-3-bar.mx4-top {
+  background: rgba(246, 214, 74, 0.16);
+}
+
+.mx4-3-bar.mx4-selected {
+  border-color: #23201c;
+  background: rgba(246, 214, 74, 0.3);
+}
+
+.mx4-3-bar.mx4-top.mx4-selected {
+  background: rgba(246, 214, 74, 0.42);
+}
+
+.mx4-3-barhead {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mx4-3-bartok {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx4-3-top {
+  padding: 0 4px;
+  border: 1px solid #2f5d8c;
+  border-radius: 4px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.74rem;
+  line-height: 1.15;
+  color: #2f5d8c;
+}
+
+.mx4-3-barprob {
+  margin-left: auto;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #23201c;
+}
+
+.mx4-3-bartrack {
+  position: relative;
+  display: block;
+  height: 13px;
+  margin-top: 2px;
+  border-radius: 2px 4px 4px 2px;
+  background: rgba(110, 103, 94, 0.15);
+}
+
+.mx4-3-barfill {
+  display: block;
+  height: 100%;
+  min-width: 3px;
+  border-radius: 2px 4px 4px 2px;
+  background: #2f5d8c;
+}
+
+.mx4-3-bar.mx4-top .mx4-3-barfill {
+  background: #f6d64a;
+  box-shadow: inset 0 0 0 1.3px #23201c;
+}
+
+.mx4-3-star {
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  transform: translateY(-50%) rotate(8deg);
+  pointer-events: none;
+}
+
+/* 4.3 staircase and landings */
+
+.mx4-3-flight {
+  position: relative;
+  min-width: 0;
+  padding: 4px 4px 8px;
+}
+
+.mx4-3-doorsnote {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0 2px 6px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+  text-align: right;
+}
+
+.mx4-3-stairs-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0.62;
+  pointer-events: none;
+}
+
+.mx4-3-landings {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 7px 6px;
+  min-width: 0;
+}
+
+.mx4-3-landing {
+  position: relative;
+  min-width: 0;
+  padding: 5px 5px 6px;
+  border-radius: 8px 6px 9px 7px / 7px 9px 6px 8px;
+  background: rgba(251, 247, 238, 0.86);
+  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.08);
+}
+
+.mx4-3-seat {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: 2px 4px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 5px;
+  border: 1.6px solid #23201c;
+  border-radius: 7px 5px 9px 6px / 6px 9px 5px 8px;
+  background: #fffdf7;
+  text-align: left;
+  color: #23201c;
+}
+
+.mx4-3-seat.mx4-selected {
+  background: #f6d64a;
+}
+
+.mx4-3-seat.mx4-solved {
+  border-color: #2f6b45;
+}
+
+.mx4-3-seatnum {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: 1.2px solid #6e675e;
+  border-radius: 50%;
+  background: #fbf7ee;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-3-seattoken {
+  min-width: 0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx4-3-seattick {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  width: 1.25rem;
+  height: 1.25rem;
+  padding: 1px;
+  border-radius: 50%;
+  background: #fbf7ee;
+}
+
+.mx4-3-minitags {
+  display: none;
+}
+
+.mx4-3-doorrows {
+  display: grid;
+  gap: 3px;
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.mx4-3-floorrow {
+  position: relative;
+  min-width: 0;
+}
+
+.mx4-3-floorlab {
+  display: block;
+  margin-bottom: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.7rem;
+  line-height: 1.05;
+  color: #6e675e;
+}
+
+.mx4-3-floorrow.mx4-open .mx4-3-floorlab {
+  color: #23201c;
+}
+
+.mx4-3-doors {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 1.5px;
+  min-width: 0;
+}
+
+.mx4-3-door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 17px;
+  border: 1px solid #b9ae9e;
+  border-radius: 3px 3px 1px 1px;
+  background: #f4eee0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.52rem;
+  line-height: 1;
+  color: #9b9080;
+}
+
+.mx4-3-doors .mx4-3-door {
+  font-size: 0.52rem;
+}
+
+.mx4-3-door.mx4-open {
+  border-color: #23201c;
+  background: #f6d64a;
+  color: #23201c;
+  font-weight: 700;
+}
+
+.mx4-3-openinfo {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  margin-top: 1px;
+  min-height: 13px;
+}
+
+.mx4-3-miniarrow {
+  display: block;
+  flex: 0 0 auto;
+  width: 15px;
+  height: 9px;
+  overflow: visible;
+}
+
+.mx4-3-gatepair {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-3-circledpair {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 22px;
+  margin-top: 2px;
+  padding-right: 3px;
+}
+
+.mx4-3-paircircle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: block;
+  width: 52px;
+  height: 22px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.mx4-3-pairtag {
+  position: relative;
+  z-index: 1;
+  margin-right: 12px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.64rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx4-3-detail {
+  position: relative;
+  z-index: 1;
+  margin-top: 7px;
+  padding: 6px 8px;
+  border-radius: 6px 8px 5px 9px / 8px 5px 9px 6px;
+  background: rgba(244, 238, 224, 0.72);
+  min-width: 0;
+}
+
+.mx4-3-detail-line {
+  font-size: 0.87rem;
+  line-height: 1.4;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.mx4-3-detail-doors {
+  display: grid;
+  gap: 4px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.mx4-3-detail-floor {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 6px;
+  min-width: 0;
+}
+
+.mx4-3-detail-flab {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.mx4-3-detail-chips {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0;
+}
+
+.mx4-3-detail-chips .mx4-3-door {
+  height: 20px;
+  font-size: 0.6rem;
+}
+
+.mx4-3-detail-gates {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx4-3-checkprompt {
+  margin-top: 8px;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: #23201c;
+}
+
+.mx4-3-live {
+  margin-top: 4px;
+  min-height: 2.8em;
+}
+
+.mx4-3-ann,
+.mx4-3-fb {
+  display: block;
+}
+
+.mx4-3-ann {
+  color: #4d463f;
+}
+
+.mx4-3-fb {
+  color: #23201c;
+  font-weight: 600;
+}
+
+/* 4.3 route table sheet */
+
+.mx4-3-route {
+  position: relative;
+  min-width: 0;
+  margin-top: 10px;
+  padding: 14px 9px 9px;
+  border-radius: 7px 10px 8px 11px / 10px 7px 11px 8px;
+  background-color: #f8f2e5;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 23px,
+    rgba(110, 103, 94, 0.085) 23px,
+    rgba(110, 103, 94, 0.085) 24px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+}
+
+.mx4-3-route::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  right: 22px;
+  width: 52px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.68);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(1.8deg);
+  pointer-events: none;
+}
+
+.mx4-3-routehead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.mx4-3-routetitle {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  color: #4d463f;
+}
+
+.mx4-3-routerule {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 3px 0 4px;
+  overflow: visible;
+}
+
+.mx4-3-routetable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.68rem;
+  line-height: 1.25;
+}
+
+.mx4-3-routetable th,
+.mx4-3-routetable td {
+  padding: 4px 2px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px dashed rgba(110, 103, 94, 0.32);
+}
+
+.mx4-3-routetable thead th {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.12;
+  color: #6e675e;
+  border-bottom: 1.4px solid rgba(110, 103, 94, 0.5);
+}
+
+.mx4-3-routetable thead th:nth-child(1) {
+  width: 30%;
+}
+
+.mx4-3-routetable thead th:nth-child(2),
+.mx4-3-routetable thead th:nth-child(3) {
+  width: 35%;
+}
+
+.mx4-3-routetable tbody th {
+  font-weight: 400;
+}
+
+.mx4-3-routetable tbody tr:last-child th,
+.mx4-3-routetable tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.mx4-3-routetable tbody tr.mx4-selected th,
+.mx4-3-routetable tbody tr.mx4-selected td {
+  border-bottom: 2px solid #2f5d8c;
+}
+
+.mx4-3-routetable tbody tr.mx4-selected {
+  background: rgba(47, 93, 140, 0.06);
+}
+
+.mx4-3-rtoken {
+  display: inline-block;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #23201c;
+}
+
+.mx4-3-rseat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  margin-left: 3px;
+  border: 1px solid #8a7d6b;
+  border-radius: 50%;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #6e675e;
+  vertical-align: middle;
+}
+
+.mx4-3-celllab {
+  display: none;
+}
+
+.mx4-3-cellgates .mx4-3-celllab {
+  display: inline;
+  margin-right: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx4-3-cellpair {
+  display: block;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx4-3-cellgates {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 3px;
+  margin-top: 1px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.62rem;
+  line-height: 1.3;
+  color: #2f5d8c;
+  white-space: normal;
+}
+
+.mx4-3-cellvals {
+  white-space: nowrap;
+}
+
+.mx4-3-cellgates .mx4-3-celllab {
+  flex: 0 0 auto;
+}
+
+.mx4-3-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.mx4-3-stamps .shape-tag {
+  font-size: 0.66rem;
+}
+
+.mx4-3-stamp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 8px;
+  border: 1.8px solid #23201c;
+  border-radius: 6px 9px 7px 10px / 9px 6px 10px 7px;
+  background: rgba(251, 247, 238, 0.72);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  color: #23201c;
+  transform: rotate(-4deg);
+  white-space: nowrap;
+}
+
+/* 4.3 container queries */
+
+@container mx4 (max-width: 480px) {
+  .mx4-3-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+
+  .mx4-3-leftflow {
+    flex-direction: column;
+  }
+
+  .mx4-3-right > .mx4-3-p2 {
+    margin-top: 0;
+  }
+}
+
+@container mx4 (max-width: 350px) {
+  .mx4-3-landings {
+    gap: 6px 4px;
+  }
+
+  .mx4-3-landing {
+    padding: 4px 4px 5px;
+  }
+
+  .mx4-3-seat {
+    padding: 4px 4px;
+    gap: 2px 3px;
+  }
+
+  .mx4-3-seatnum {
+    width: 18px;
+    height: 18px;
+    font-size: 0.9rem;
+  }
+
+  .mx4-3-seattoken {
+    font-size: 0.66rem;
+  }
+
+  .mx4-3-doors {
+    gap: 1px;
+  }
+
+  .mx4-3-doors .mx4-3-door {
+    height: 16px;
+    font-size: 0.5rem;
+  }
+
+  .mx4-3-gatepair {
+    font-size: 0.58rem;
+  }
+
+  .mx4-3-openinfo {
+    gap: 1px;
+  }
+
+  .mx4-3-miniarrow {
+    width: 12px;
+  }
+
+  .mx4-3-detail-floor {
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    gap: 2px 4px;
+  }
+
+  .mx4-3-route {
+    padding: 13px 7px 8px;
+  }
+
+  .mx4-3-routetable th,
+  .mx4-3-routetable td {
+    padding: 4px 1px;
+  }
+
+  .mx4-3-stamps .shape-tag {
+    font-size: 0.62rem;
+  }
+}
+
+@container mx4 (max-width: 280px) {
+  .mx4-3-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .mx4-3-step,
+  .mx4-3-reset {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .mx4-3-stagelabel {
+    grid-column: 1 / -1;
+  }
+
+  .mx4-3-promptstrip {
+    padding: 9px 8px;
+  }
+
+  .mx4-3-seatnote {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .mx4-3-flight {
+    padding: 4px 2px 8px;
+  }
+
+  .mx4-3-stairs-bg {
+    opacity: 0.32;
+  }
+
+  .mx4-3-doorsnote {
+    text-align: left;
+    font-size: 0.8rem;
+  }
+
+  .mx4-3-landings {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .mx4-3-landing {
+    padding: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .mx4-3-doorrows {
+    display: none;
+  }
+
+  .mx4-3-seat {
+    min-height: 46px;
+    padding: 5px 7px;
+    gap: 3px 6px;
+  }
+
+  .mx4-3-seatnum {
+    width: 20px;
+    height: 20px;
+    font-size: 0.98rem;
+  }
+
+  .mx4-3-seattoken {
+    font-size: 0.76rem;
+  }
+
+  .mx4-3-seat.mx4-solved .mx4-3-minitags span {
+    padding: 0 3px;
+    border: 1.4px solid #6e675e;
+    border-radius: 50% / 46%;
+  }
+
+  .mx4-3-minitags {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    margin-top: 2px;
+    padding-top: 3px;
+    border-top: 1px dashed rgba(110, 103, 94, 0.4);
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.64rem;
+    line-height: 1.25;
+    color: #6e675e;
+  }
+
+  .mx4-3-detail {
+    padding: 6px 7px;
+  }
+
+  .mx4-3-detail-floor {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 2px 5px;
+  }
+
+  .mx4-3-detail-gates {
+    grid-column: 2;
+  }
+
+  .mx4-3-routetable {
+    display: block;
+    width: 100%;
+  }
+
+  .mx4-3-routetable thead {
+    display: none;
+  }
+
+  .mx4-3-routetable tbody {
+    display: block;
+  }
+
+  .mx4-3-routetable tbody tr {
+    display: block;
+    padding: 6px 2px;
+    border-bottom: 1px dashed rgba(110, 103, 94, 0.4);
+  }
+
+  .mx4-3-routetable tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .mx4-3-routetable tbody th,
+  .mx4-3-routetable tbody td {
+    display: block;
+    width: auto;
+    padding: 1px 0;
+    border-bottom: 0;
+  }
+
+  .mx4-3-routetable tbody th {
+    margin-bottom: 2px;
+  }
+
+  .mx4-3-routetable tbody tr.mx4-selected th,
+  .mx4-3-routetable tbody tr.mx4-selected td {
+    border-bottom: 0;
+  }
+
+  .mx4-3-routetable tbody tr.mx4-selected {
+    border-bottom: 2px solid #2f5d8c;
+    background: rgba(47, 93, 140, 0.07);
+  }
+
+  .mx4-3-celllab {
+    display: inline;
+    margin-right: 3px;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 0.74rem;
+    color: #6e675e;
+  }
+
+  .mx4-3-cellpair,
+  .mx4-3-cellgates {
+    display: inline;
+    margin-right: 8px;
+    white-space: normal;
+  }
+
+  .mx4-3-stamps {
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   Motion — only when the user has not asked for reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* 4.0 */
+  .mx4-0-stepbtn,
+  .mx4-0-basket,
+  .mx4-0-check-basket {
+    transition: background-color 160ms ease, box-shadow 160ms ease,
+      outline-color 160ms ease;
+  }
+
+  .mx4-0-stepbtn:hover:not(:disabled) {
+    background-color: #f8df6c;
+  }
+
+  .mx4-0-stepbtn:active {
+    transform: translateY(1px);
+  }
+
+  .mx4-0-basket:hover {
+    background-color: #fbf3dc;
+  }
+
+  .mx4-0-check-basket:hover {
+    background-color: #fbf3dc;
+  }
+
+  .mx4-0-flow-arrow {
+    transition: transform 220ms ease;
+  }
+
+  .mx4-0-slip.mx4-grouped .mx4-0-pairrow {
+    animation: mx4-0-slip-in 220ms ease-out both;
+  }
+
+  .mx4-0-slip:nth-child(2).mx4-grouped .mx4-0-pairrow {
+    animation-delay: 40ms;
+  }
+
+  .mx4-0-slip:nth-child(3).mx4-grouped .mx4-0-pairrow {
+    animation-delay: 80ms;
+  }
+
+  .mx4-0-slip:nth-child(4).mx4-grouped .mx4-0-pairrow {
+    animation-delay: 120ms;
+  }
+
+  .mx4-0-weightrow {
+    animation: mx4-0-weight-in 200ms ease-out both;
+  }
+
+  .mx4-0-slip:nth-child(2) .mx4-0-weightrow {
+    animation-delay: 30ms;
+  }
+
+  .mx4-0-slip:nth-child(3) .mx4-0-weightrow {
+    animation-delay: 60ms;
+  }
+
+  .mx4-0-slip:nth-child(4) .mx4-0-weightrow {
+    animation-delay: 90ms;
+  }
+
+  .mx4-0-backarrow {
+    animation: mx4-0-back-in 200ms ease-out both;
+  }
+
+  @keyframes mx4-0-slip-in {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mx4-0-weight-in {
+    from {
+      opacity: 0;
+      transform: translateX(-5px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mx4-0-back-in {
+    from {
+      opacity: 0.2;
+      transform: translateX(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* 4.1 */
+  .mx4-1-needle {
+    transition: transform 280ms cubic-bezier(0.22, 0.7, 0.25, 1);
+  }
+
+  .mx4-1-hbar {
+    transition: height 240ms ease;
+  }
+
+  .mx4-1-stop,
+  .mx4-1-tick {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .mx4-1-stop:hover,
+  .mx4-1-tick:hover {
+    background-color: #fff3c4;
+  }
+
+  .mx4-1-pullarrow {
+    transition: width 240ms ease;
+    animation: mx4-1-arrow-in 200ms ease-out both;
+  }
+
+  .mx4-1-pickmark {
+    animation: mx4-1-pick-in 160ms ease-out both;
+  }
+
+  @keyframes mx4-1-arrow-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes mx4-1-pick-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(4px) rotate(-6deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) rotate(-6deg);
+    }
+  }
+
+  /* 4.2 */
+  .mx4-2-node {
+    transition: background-color 150ms ease, box-shadow 150ms ease,
+      border-color 150ms ease;
+  }
+
+  .mx4-2-node:hover {
+    background-color: #fff9e3;
+  }
+
+  .mx4-2-option {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .mx4-2-option:hover {
+    background-color: #fff3c4;
+  }
+
+  .mx4-2-col.mx4-active {
+    animation: mx4-2-val-in 190ms ease-out both;
+  }
+
+  .mx4-2-stamp {
+    animation: mx4-2-stamp-in 180ms ease-out both;
+  }
+
+  .mx4-2-ledger-top button[role="switch"] {
+    transition: background-color 180ms ease;
+  }
+
+  @keyframes mx4-2-val-in {
+    from {
+      opacity: 0.35;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes mx4-2-stamp-in {
+    from {
+      opacity: 0.3;
+      transform: rotate(-8deg) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
+  }
+
+  /* 4.3 */
+  .mx4-3-seat {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .mx4-3-seat:hover {
+    background-color: #fff6d6;
+  }
+
+  .mx4-3-seat.mx4-selected:hover {
+    background-color: #f6d64a;
+  }
+
+  .mx4-3-door {
+    transition: background-color 180ms ease, border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .mx4-3-step,
+  .mx4-3-reset,
+  .mx4-3-bar {
+    transition: background-color 160ms ease, border-color 160ms ease;
+  }
+
+  .mx4-3-step:hover:not(:disabled) {
+    background-color: #f8df6c;
+  }
+
+  .mx4-3-reset:hover {
+    background-color: #f4eee0;
+  }
+
+  .mx4-3-bar:hover {
+    border-color: rgba(110, 103, 94, 0.5);
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-door.mx4-open {
+    animation: mx4-3-door-open 180ms ease-out both;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(2) {
+    animation-delay: 10ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(3) {
+    animation-delay: 20ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(4) {
+    animation-delay: 30ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(5) {
+    animation-delay: 40ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(6) {
+    animation-delay: 50ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(7) {
+    animation-delay: 60ms;
+  }
+
+  .mx4-3-floorrow.mx4-open .mx4-3-doors .mx4-3-door:nth-child(8) {
+    animation-delay: 70ms;
+  }
+
+  .mx4-3-openinfo {
+    animation: mx4-3-info-in 170ms ease-out both;
+  }
+
+  .mx4-3-odds-body {
+    animation: mx4-3-flap-lift 260ms ease-out both;
+  }
+
+  .mx4-3-barfill {
+    transform-origin: left center;
+    animation: mx4-3-bar-grow 180ms ease-out both;
+  }
+
+  .mx4-3-bars .mx4-3-bar:nth-child(2) .mx4-3-barfill {
+    animation-delay: 12ms;
+  }
+
+  .mx4-3-bars .mx4-3-bar:nth-child(3) .mx4-3-barfill {
+    animation-delay: 24ms;
+  }
+
+  .mx4-3-bars .mx4-3-bar:nth-child(4) .mx4-3-barfill {
+    animation-delay: 36ms;
+  }
+
+  .mx4-3-bars .mx4-3-bar:nth-child(5) .mx4-3-barfill {
+    animation-delay: 48ms;
+  }
+
+  .mx4-3-bars .mx4-3-bar:nth-child(6) .mx4-3-barfill {
+    animation-delay: 60ms;
+  }
+
+  @keyframes mx4-3-door-open {
+    from {
+      opacity: 0.35;
+      transform: translateY(3px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mx4-3-info-in {
+    from {
+      opacity: 0;
+      transform: translateX(4px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mx4-3-flap-lift {
+    from {
+      opacity: 0;
+      transform: translateY(7px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes mx4-3-bar-grow {
+    from {
+      opacity: 0.35;
+      transform: scaleX(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+}

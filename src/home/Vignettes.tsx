@@ -448,9 +448,105 @@ function CapstoneVig() {
 }
 
 /* =====================================================================
-   BUILDING LLM — cover vignettes for the build-bench series.
+   BUILDING LLM — cover vignettes for the boxed-set series.
    Base poses live in build.css; loops only run when motion is welcome.
    ===================================================================== */
+
+/**
+ * Small cover mark stamped on each volume and on its shelf label: a
+ * next-token tile (GPT-2), a harbor lighthouse (Llama 3), a blank read from
+ * both sides (BERT), and two of eight switchboard jacks (Mixtral).
+ */
+export function BuildMark({ kind }: { kind: BuildVignetteKind }) {
+  const shared = {
+    viewBox: "0 0 24 24",
+    className: "build-mark",
+    "aria-hidden": true,
+    focusable: "false" as const,
+  };
+
+  if (kind === "gpt2") {
+    return (
+      <svg {...shared}>
+        <rect x="2.6" y="6" width="12" height="12" rx="2.2" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M5.7 12h8.6M11.4 9l3 3-3 3"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+        <path d="m19 3.4.8 2.1 2.1.8-2.1.8-.8 2.1-.8-2.1-2.1-.8 2.1-.8Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
+  if (kind === "llama3") {
+    return (
+      <svg {...shared}>
+        <path d="M10.5 5.4h3l1.5 13H9Z" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M9.6 9.4h4.8M9.2 13.6h5.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M10.3 5.4V3.2h3.4v2.2M9.4 2.8h5.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
+        <path d="M9.2 4.4 5.6 2.9M14.8 4.4l3.6-1.5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+        <path
+          d="M2.4 20.6c1.9-1.5 3.3-1.5 5.1 0s3.3 1.5 5.1 0 3.3-1.5 5.1 0c1.3 1 2.6 1 3.9.2"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+      </svg>
+    );
+  }
+
+  if (kind === "bert") {
+    return (
+      <svg {...shared}>
+        <rect x="8.8" y="6.2" width="6.4" height="11.6" rx="1.7" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M1.8 12h5M4.4 9.3 7 12l-2.6 2.7M22.2 12h-5M19.6 9.3 17 12l2.6 2.7"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+
+  const rows = [4.8, 9.6, 14.4, 19.2];
+  const cols = [16.4, 20.8];
+  return (
+    <svg {...shared}>
+      <circle cx="3.5" cy="12" r="1.9" fill="currentColor" />
+      <path
+        d="M3.5 12C7.2 12 7.4 4.8 12 4.8h2.8M3.5 12C7.2 12 7.4 14.4 12 14.4h2.8"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      {rows.map((y) =>
+        cols.map((x) => {
+          const chosen = y === 4.8 && x === 16.4 ? true : y === 14.4 && x === 16.4;
+          return (
+            <circle
+              key={`${x}-${y}`}
+              cx={x}
+              cy={y}
+              r="1.7"
+              fill={chosen ? "currentColor" : "none"}
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+          );
+        })
+      )}
+    </svg>
+  );
+}
 
 /** Course 01 · GPT-2: prompt, a small stack of layers, and "mat" dropping into the next-token slot. */
 function Gpt2Vig() {
@@ -560,6 +656,11 @@ function Llama3Vig() {
   const coilY = [58, 72, 86, 100, 114];
   return (
     <svg viewBox="0 0 220 170" className="vig vig-llama3" aria-hidden="true" focusable="false">
+      {/* harbor prompt */}
+      <text x="20" y="22" className="font-hand" fontSize="12" fill="#6E675E">
+        the harbor at dawn was
+      </text>
+
       {/* rotary axis */}
       <path d="M166 38v100" fill="none" stroke="#6E675E" strokeWidth="1.4" strokeDasharray="3 5" opacity=".5" strokeLinecap="round" />
 

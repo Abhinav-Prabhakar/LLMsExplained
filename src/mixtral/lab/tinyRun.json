@@ -1,0 +1,440 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "hidden_size": 64,
+    "num_experts": 8,
+    "top_k": 2,
+    "params": 255296,
+    "active_params": 107840
+  },
+  "corpus": "the train pulled into the station.\nthe train pulled into the station and stopped.\nthe train pulled into the station on time.\nthe train pulled into the station at dawn.\nthe train pulled into the station with a long sigh.\nthe slow train pulled into the station.\nthe night train pulled into the station.\nthe train pulled into the station, and the doors opened.\nthe train pulled into the station and the conductor stepped out.\nthe train pulled into the station while the rain fell.\nthe train pulled into the station under a gray sky.\nthe train pulled into the station. the platform was quiet.\n\nMira waited on the platform with a red lantern.\nshe watched the rails shine in the rain.\nthe train pulled into the station, and she smiled.\nthe conductor called every stop in a clear voice.\nthe porter carried a heavy bag to the last car.\na boy waved from the window.\nthe train pulled into the station once more before noon.\n\nthe boat drifted toward the harbor.\nthe train went through the tunnel.\nthe train waited on the siding.\nthe train crossed the iron bridge.\nthe clouds hung low over the hills.\nthe station clock struck seven.\nthe train pulled into the station at last.\neveryone on the platform looked up.\nthe train pulled into the station, and the journey was over.\n",
+  "prompt": "the train pulled into the",
+  "loss_steps": [
+    [
+      0,
+      5.569694
+    ],
+    [
+      10,
+      4.91076
+    ],
+    [
+      20,
+      3.686994
+    ],
+    [
+      30,
+      2.602686
+    ],
+    [
+      40,
+      2.004594
+    ],
+    [
+      50,
+      1.640837
+    ],
+    [
+      60,
+      1.304167
+    ],
+    [
+      70,
+      1.102311
+    ],
+    [
+      80,
+      0.941455
+    ],
+    [
+      90,
+      0.824016
+    ],
+    [
+      100,
+      0.667647
+    ],
+    [
+      110,
+      0.600742
+    ],
+    [
+      120,
+      0.478581
+    ],
+    [
+      130,
+      0.419048
+    ],
+    [
+      140,
+      0.369003
+    ],
+    [
+      150,
+      0.289101
+    ],
+    [
+      160,
+      0.256187
+    ],
+    [
+      170,
+      0.267152
+    ],
+    [
+      175,
+      0.229744
+    ],
+    [
+      180,
+      0.238354
+    ],
+    [
+      190,
+      0.243399
+    ],
+    [
+      200,
+      0.210692
+    ],
+    [
+      210,
+      0.174249
+    ],
+    [
+      220,
+      0.184182
+    ],
+    [
+      230,
+      0.177155
+    ],
+    [
+      240,
+      0.191663
+    ],
+    [
+      250,
+      0.176459
+    ],
+    [
+      260,
+      0.172947
+    ],
+    [
+      270,
+      0.162121
+    ],
+    [
+      280,
+      0.143912
+    ],
+    [
+      290,
+      0.146338
+    ],
+    [
+      300,
+      0.141683
+    ],
+    [
+      310,
+      0.14111
+    ],
+    [
+      320,
+      0.138063
+    ],
+    [
+      330,
+      0.135949
+    ],
+    [
+      340,
+      0.129953
+    ],
+    [
+      350,
+      0.13058
+    ],
+    [
+      360,
+      0.119053
+    ],
+    [
+      370,
+      0.118577
+    ],
+    [
+      380,
+      0.115752
+    ],
+    [
+      390,
+      0.106428
+    ],
+    [
+      400,
+      0.105732
+    ],
+    [
+      410,
+      0.103254
+    ],
+    [
+      420,
+      0.101962
+    ],
+    [
+      430,
+      0.099559
+    ],
+    [
+      440,
+      0.104114
+    ],
+    [
+      450,
+      0.096632
+    ],
+    [
+      460,
+      0.088782
+    ],
+    [
+      470,
+      0.090597
+    ],
+    [
+      480,
+      0.089642
+    ],
+    [
+      490,
+      0.090898
+    ],
+    [
+      500,
+      0.09269
+    ],
+    [
+      510,
+      0.090489
+    ],
+    [
+      520,
+      0.087717
+    ],
+    [
+      525,
+      0.087506
+    ],
+    [
+      530,
+      0.090333
+    ],
+    [
+      540,
+      0.088541
+    ],
+    [
+      550,
+      0.083327
+    ],
+    [
+      560,
+      0.084185
+    ],
+    [
+      570,
+      0.085652
+    ],
+    [
+      580,
+      0.08518
+    ],
+    [
+      590,
+      0.085589
+    ],
+    [
+      600,
+      0.08409
+    ],
+    [
+      610,
+      0.079306
+    ],
+    [
+      620,
+      0.078672
+    ],
+    [
+      630,
+      0.080045
+    ],
+    [
+      640,
+      0.078791
+    ],
+    [
+      650,
+      0.078088
+    ],
+    [
+      660,
+      0.077117
+    ],
+    [
+      670,
+      0.076402
+    ],
+    [
+      680,
+      0.076455
+    ],
+    [
+      690,
+      0.076749
+    ],
+    [
+      700,
+      0.076482
+    ]
+  ],
+  "checkpoints": [
+    {
+      "step": 0,
+      "loss": 5.569694,
+      "sample": "the train pulled into the.aS�g·��f�·�t|�·4�3|�··�··�··�··�T�G��·�T����y·�·····",
+      "expert_load": [
+        487,
+        600,
+        278,
+        432,
+        566,
+        494,
+        844,
+        395
+      ]
+    },
+    {
+      "step": 70,
+      "loss": 1.102311,
+      "sample": "the train pulled into the station she sin sind sinte the station and sin an an s ",
+      "expert_load": [
+        374,
+        653,
+        612,
+        302,
+        590,
+        527,
+        476,
+        562
+      ]
+    },
+    {
+      "step": 175,
+      "loss": 0.229744,
+      "sample": "the train pulled into the station while the rain fell.\nthe tration clon.\nthe stat",
+      "expert_load": [
+        584,
+        559,
+        555,
+        489,
+        598,
+        481,
+        441,
+        389
+      ]
+    },
+    {
+      "step": 350,
+      "loss": 0.13058,
+      "sample": "the train pulled into the station with a long sigh.\nthe slow train pulled into th",
+      "expert_load": [
+        533,
+        548,
+        570,
+        488,
+        464,
+        526,
+        470,
+        497
+      ]
+    },
+    {
+      "step": 525,
+      "loss": 0.087506,
+      "sample": "the train pulled into the station and stopped.\nthe train pulled into the station ",
+      "expert_load": [
+        499,
+        519,
+        536,
+        532,
+        570,
+        471,
+        479,
+        490
+      ]
+    },
+    {
+      "step": 700,
+      "loss": 0.076482,
+      "sample": "the train pulled into the station at dawn.\nthe train pulled into the station with",
+      "expert_load": [
+        526,
+        518,
+        466,
+        580,
+        495,
+        500,
+        509,
+        502
+      ]
+    }
+  ],
+  "final_loss": 0.076482,
+  "expert_load": [
+    526,
+    518,
+    466,
+    580,
+    495,
+    500,
+    509,
+    502
+  ],
+  "next_token": {
+    "candidates": [
+      " station",
+      " harbor",
+      " tunnel",
+      " siding",
+      " bridge",
+      " clouds"
+    ],
+    "logits": [
+      -0.003594,
+      -51.218763,
+      -20.768986,
+      -22.277314,
+      -37.595256,
+      -21.47883
+    ],
+    "probs": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  }
+}

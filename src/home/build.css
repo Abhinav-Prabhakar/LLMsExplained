@@ -1,9 +1,10 @@
 /* =====================================================================
-   BUILDING LLM — workshop shelf
-   One live cloth-bound build (GPT-2) with a drafting plan, a ruled lesson
-   index, and three upcoming replicas standing on a shared bench board.
-   Loaded after home.css; reuses its .home-section, .book-cover, .book-card,
-   .status-stamp, .shelf-board and .shelf-cta primitives.
+   BUILDING LLM — the boxed set on the workshop bench
+   Four cloth-bound volumes (GPT-2, Llama 3, BERT, Mixtral) standing on a
+   wooden bench shelf, each with its own cloth, ribbon, cover mark, vignette,
+   ruled lesson index and start CTA. Loaded after home.css; reuses its
+   .home-section, .book-cover, .book-plate, .book-rule, .status-stamp and
+   .shelf-cta primitives.
    ===================================================================== */
 
 /* ---------- Section head ---------- */
@@ -27,149 +28,141 @@
   transform: rotate(2deg);
 }
 
-/* ---------- Featured build: stage ---------- */
+/* ---------- Boxed-set grid ---------- */
 
-.build-feature {
+.build-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 38px;
-  align-items: start;
+  gap: 50px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.build-feature-stage {
+.build-course {
+  --tilt: -0.8deg;
+  --tilt-hover: -0.15deg;
+  --sway-delay: 1.4s;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.build-course[data-course="gpt2"] {
+  --tilt: -0.85deg;
+  --tilt-hover: -0.15deg;
+  --sway-delay: 1.3s;
+}
+
+.build-course[data-course="llama3"] {
+  --tilt: 0.7deg;
+  --tilt-hover: 0.15deg;
+  --sway-delay: 2.1s;
+}
+
+.build-course[data-course="bert"] {
+  --tilt: -0.55deg;
+  --tilt-hover: -0.1deg;
+  --sway-delay: 1.7s;
+}
+
+.build-course[data-course="mixtral"] {
+  --tilt: 0.85deg;
+  --tilt-hover: 0.2deg;
+  --sway-delay: 2.5s;
+}
+
+/* ---------- Cover on its bench shelf ---------- */
+
+.build-stage {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-  max-width: 360px;
-  margin: 0 auto;
-  padding: 18px 12px 0;
+  min-width: 0;
 }
 
-/* Drafting sheet taped behind the cover */
-.build-plan {
-  position: absolute;
-  top: 14px;
-  right: 4px;
-  bottom: 20px;
-  left: 4px;
-  z-index: 0;
-  border: 1.5px solid rgba(35, 32, 28, 0.28);
-  border-radius: 2px;
-  background-color: #efe5cf;
-  background-image:
-    linear-gradient(rgba(47, 93, 140, 0.13) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(47, 93, 140, 0.13) 1px, transparent 1px),
-    radial-gradient(rgba(110, 103, 94, 0.16) 1px, transparent 1.2px);
-  background-size:
-    18px 18px,
-    18px 18px,
-    24px 24px;
-  box-shadow: 0 10px 18px -12px rgba(64, 48, 28, 0.4);
-  transform: rotate(-3deg);
-  pointer-events: none;
-}
-
-.build-plan::before {
-  content: "";
-  position: absolute;
-  top: 8px;
-  bottom: 8px;
-  left: 13px;
-  width: 1px;
-  background: rgba(200, 70, 47, 0.34);
-}
-
-.build-plan-tape {
-  position: absolute;
-  width: 46px;
-  height: 15px;
-  background: rgba(246, 214, 74, 0.86);
-  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.16);
-  clip-path: polygon(2% 0, 100% 5%, 98% 95%, 0 100%);
-}
-
-.build-plan-tape-a {
-  top: -7px;
-  left: 16px;
-  transform: rotate(-38deg);
-}
-
-.build-plan-tape-b {
-  right: 12px;
-  bottom: -7px;
-  transform: rotate(-36deg);
-}
-
-.build-feature-book {
+.build-book {
   position: relative;
   z-index: 1;
-  width: min(264px, 100%);
-  margin: 0 auto;
+  display: block;
+  width: min(220px, 100%);
   border-radius: 9px;
+  color: inherit;
+  text-decoration: none;
   touch-action: manipulation;
+  transform: rotate(var(--tilt, 0deg));
+  transform-origin: 50% 100%;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1.1);
 }
 
-.build-feature-book .book-card {
-  left: 9px;
-  right: 7px;
-  bottom: -11px;
-  height: 56px;
+.build-book-upcoming {
+  cursor: default;
 }
 
-.build-board-feature {
-  position: relative;
-  width: 100%;
-  margin-top: 8px;
-}
-
-.build-tool-pencil {
+.build-book-pages {
   position: absolute;
-  left: 4px;
-  bottom: 8px;
-  z-index: 2;
-  width: 106px;
-  height: auto;
-  filter: drop-shadow(0 2px 1px rgba(35, 32, 28, 0.2));
-  pointer-events: none;
-}
-
-/* Ribbon: wrapper handles ambient sway, inner ribbon handles hover */
-.build-ribbon-wrap {
-  position: absolute;
-  top: calc(100% - 9px);
-  right: 18px;
-  z-index: 3;
-  width: 20px;
-  height: 56px;
-  transform-origin: top center;
-  pointer-events: none;
-}
-
-.build-ribbon-wrap .book-ribbon,
-.build-ribbon-wrap .build-ribbon {
-  position: absolute;
-  inset: 0;
-  top: 0;
-  right: 0;
-  width: 100%;
-  height: 100%;
-  background-color: #f0c53c;
-  background-image: linear-gradient(
-    90deg,
-    rgba(0, 0, 0, 0.16),
-    transparent 42%,
-    rgba(255, 255, 255, 0.22) 72%,
-    rgba(0, 0, 0, 0.14)
+  left: 8px;
+  right: 6px;
+  bottom: -8px;
+  z-index: 0;
+  height: 22px;
+  border: 1.4px solid rgba(35, 32, 28, 0.42);
+  border-radius: 0 0 4px 4px;
+  background-color: #efe2c4;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 7px,
+    rgba(47, 93, 140, 0.3) 7px 8px
   );
-  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
-  transform-origin: top center;
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.3, 1.1);
+  background-position: 0 6px;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+  pointer-events: none;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.3, 1.1);
 }
 
-.build-feature-book:hover .build-ribbon {
-  transform: rotate(1.5deg) translateY(2px);
+/* Continuous wooden bench shelf: each segment bridges the 24px grid gap. */
+
+.build-plank {
+  position: relative;
+  z-index: 0;
+  align-self: stretch;
+  height: 15px;
+  margin-top: 8px;
+  border: 1.6px solid rgba(35, 32, 28, 0.58);
+  border-radius: 3px;
+  background-color: #cdb086;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0 38px,
+      rgba(92, 64, 28, 0.2) 38px 40px,
+      transparent 40px 82px
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.26), transparent 48%);
+  box-shadow:
+    0 10px 14px -10px rgba(64, 48, 28, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.build-plank-label {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  padding: 1px 7px 2px;
+  border: 1.2px solid rgba(35, 32, 28, 0.5);
+  border-radius: 2px;
+  background-color: #fbf7ee;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.16);
+  color: #4f483f;
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 0.96rem;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateY(-56%) rotate(-2deg);
+  pointer-events: none;
 }
 
 /* ---------- Cloth covers ---------- */
@@ -180,7 +173,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  padding: 16px 11px 13px 22px;
+  padding: 15px 11px 12px 23px;
   border-radius: 3px 9px 9px 3px;
   background-color: var(--cloth);
   background-image:
@@ -201,6 +194,7 @@
     4px 6px 0 rgba(35, 32, 28, 0.14),
     0 16px 26px -14px rgba(64, 48, 28, 0.5);
   color: #fbf7ee;
+  transition: box-shadow 220ms ease-out;
 }
 
 .build-cover .book-spine {
@@ -215,12 +209,46 @@
   z-index: 2;
 }
 
+/* Embossed cloth motifs: one per volume, so identity is never only colour. */
+
+.build-cover-motif {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.build-cover[data-course="gpt2"] .build-cover-motif {
+  background-image:
+    linear-gradient(rgba(251, 247, 238, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(251, 247, 238, 0.11) 1px, transparent 1px);
+  background-size: 21px 21px;
+}
+
+.build-cover[data-course="llama3"] .build-cover-motif {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0 9c5.5-5 11-5 16.5 0s11 5 16.5 0 7.5-3.6 11-1.2M0 20c5.5-5 11-5 16.5 0s11 5 16.5 0 7.5-3.6 11-1.2' fill='none' stroke='%23FBF7EE' stroke-opacity='.2' stroke-width='1.25'/%3E%3C/svg%3E");
+  background-size: 44px 22px;
+}
+
+.build-cover[data-course="bert"] .build-cover-motif {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(251, 247, 238, 0.115) 0 1.4px, transparent 1.4px 11px),
+    repeating-linear-gradient(-45deg, rgba(251, 247, 238, 0.115) 0 1.4px, transparent 1.4px 11px);
+}
+
+.build-cover[data-course="mixtral"] .build-cover-motif {
+  background-image: radial-gradient(circle, rgba(251, 247, 238, 0.24) 1.35px, transparent 1.7px);
+  background-position: 5px 4px;
+  background-size: 15px 15px;
+}
+
 /* Brass corner protectors */
+
 .build-corner {
   position: absolute;
   z-index: 3;
-  width: 13px;
-  height: 13px;
+  width: 12px;
+  height: 12px;
   background: linear-gradient(135deg, #f1dc9f, #c69a48 58%, #9a722c);
   filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.3));
   pointer-events: none;
@@ -251,37 +279,51 @@
 }
 
 .build-cover-band {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 0 6px;
   margin: 0;
   padding: 0 2px 5px 1px;
-  border-bottom: 1px dashed rgba(251, 247, 238, 0.26);
+  border-bottom: 1px dashed rgba(251, 247, 238, 0.28);
   line-height: 1;
-  color: rgba(251, 247, 238, 0.84);
+  color: rgba(251, 247, 238, 0.86);
 }
 
 .build-cover-series {
   font-family: var(--font-hand);
-  font-size: 0.82rem;
-  letter-spacing: 0.035em;
+  font-size: 0.8rem;
+  letter-spacing: 0.03em;
   white-space: nowrap;
+}
+
+.build-cover-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #fbf7ee;
+}
+
+.build-cover-id .build-mark {
+  width: 16px;
+  height: 16px;
 }
 
 .build-cover-no {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 1.06rem;
+  font-size: 1.04rem;
   line-height: 0.9;
-  color: #fbf7ee;
   white-space: nowrap;
 }
 
 .build-plate {
   position: relative;
-  margin-top: 9px;
+  z-index: 1;
+  margin-top: 8px;
   padding: 4px 4px 2px;
   border-radius: 2px;
   background-color: #fbf7ee;
@@ -292,10 +334,12 @@
 }
 
 .build-cover-title {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin: 9px 0 0;
+  margin: 8px 0 0;
   font-size: 1rem;
   line-height: 0.95;
   text-align: center;
@@ -308,10 +352,10 @@
   display: block;
   font-family: var(--font-hand);
   font-weight: 400;
-  font-size: 1rem;
+  font-size: 0.92rem;
   line-height: 1;
   letter-spacing: 0.015em;
-  color: rgba(251, 247, 238, 0.86);
+  color: rgba(251, 247, 238, 0.88);
 }
 
 .build-cover-model {
@@ -319,8 +363,8 @@
   margin-top: 1px;
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: clamp(1.72rem, 1.6vw + 1.15rem, 2.4rem);
-  line-height: 0.92;
+  font-size: 2.04rem;
+  line-height: 0.9;
   letter-spacing: 0.005em;
   white-space: nowrap;
 }
@@ -330,160 +374,178 @@
   margin-top: 2px;
   font-family: var(--font-hand);
   font-weight: 400;
-  font-size: 0.98rem;
+  font-size: 0.88rem;
   line-height: 1;
-  color: rgba(251, 247, 238, 0.82);
+  color: rgba(251, 247, 238, 0.86);
 }
 
 .build-cover-rule {
-  margin-top: 7px;
-  background: rgba(251, 247, 238, 0.4);
-}
-
-/* Hero cloth-bound edition */
-
-.build-cover-hero {
-  padding: 22px 16px 18px 30px;
-}
-
-.build-cover-hero .book-spine {
-  width: 14px;
-}
-
-.build-cover-hero::before {
-  left: 18px;
-  top: 10px;
-  bottom: 10px;
-}
-
-.build-cover-hero .build-corner {
-  width: 16px;
-  height: 16px;
-}
-
-.build-cover-hero .build-cover-band {
-  padding-bottom: 6px;
-  border-bottom-color: rgba(251, 247, 238, 0.3);
-}
-
-.build-cover-hero .build-cover-series {
-  font-size: 1.02rem;
-  letter-spacing: 0.04em;
-}
-
-.build-cover-hero .build-cover-no {
-  font-size: 1.28rem;
-}
-
-.build-cover-hero .build-plate {
-  margin-top: 11px;
-  padding: 5px 5px 3px;
-}
-
-.build-cover-hero .build-plate::before,
-.build-cover-hero .build-plate::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  width: 34px;
-  height: 11px;
-  background: rgba(246, 214, 74, 0.82);
-  box-shadow: 0 1px 0 rgba(35, 32, 28, 0.18);
-  clip-path: polygon(2% 8%, 100% 0, 97% 100%, 0 92%);
-  pointer-events: none;
-}
-
-.build-cover-hero .build-plate::before {
-  top: -4px;
-  left: -12px;
-  transform: rotate(-38deg);
-}
-
-.build-cover-hero .build-plate::after {
-  right: -12px;
-  bottom: -5px;
-  transform: rotate(-34deg);
-}
-
-.build-cover-hero .build-cover-title {
-  margin-top: 10px;
-}
-
-.build-cover-hero .build-cover-lead {
-  font-size: 1.42rem;
-}
-
-.build-cover-hero .build-cover-model {
-  margin-top: 2px;
-  font-size: clamp(2.4rem, 5vw + 1rem, 3.05rem);
-  line-height: 0.9;
-}
-
-.build-cover-hero .build-cover-tail {
-  margin-top: 3px;
-  font-size: 1.18rem;
-}
-
-.build-cover-hero .build-cover-rule {
-  width: 46px;
-  margin-top: 8px;
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  margin-top: 6px;
 }
 
 .build-cover-foot {
+  position: relative;
+  z-index: 1;
   display: block;
-  margin-top: 8px;
+  margin-top: 5px;
   font-family: var(--font-hand);
-  font-size: 0.86rem;
+  font-size: 0.7rem;
   line-height: 1;
   letter-spacing: 0.1em;
   text-align: center;
   text-transform: uppercase;
-  color: rgba(251, 247, 238, 0.68);
+  color: rgba(251, 247, 238, 0.72);
 }
 
-/* ---------- Featured build: copy + syllabus ---------- */
+/* Ribbons: unique bookmark colour per volume */
 
-.build-feature-info {
+.build-ribbon-wrap {
+  position: absolute;
+  top: calc(100% - 8px);
+  right: 18px;
+  z-index: 3;
+  width: 19px;
+  height: 46px;
+  transform-origin: top center;
+  pointer-events: none;
+}
+
+.build-ribbon {
+  position: absolute;
+  inset: 0;
+  background-color: var(--ribbon, #f0c53c);
+  background-image: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.18),
+    transparent 42%,
+    rgba(255, 255, 255, 0.22) 72%,
+    rgba(0, 0, 0, 0.14)
+  );
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  filter: drop-shadow(1px 1px 0 rgba(35, 32, 28, 0.16));
+  transform-origin: top center;
+  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.3, 1.1);
+}
+
+a.build-book:hover .build-cover,
+a.build-book:focus-visible .build-cover {
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+    3px 5px 0 var(--cloth-dark),
+    5px 8px 0 rgba(35, 32, 28, 0.14),
+    0 22px 30px -14px rgba(64, 48, 28, 0.55);
+}
+
+/* ---------- Shelf note: stamp, copy, CTA, ruled lesson index ---------- */
+
+.build-note {
   position: relative;
   min-width: 0;
-  max-width: 640px;
+  margin-top: 26px;
 }
 
 .build-kicker {
   display: flex;
   align-items: center;
-  gap: 12px;
-  min-height: 30px;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 32px;
+}
+
+.build-volume {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.build-seal {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border: 1.5px solid rgba(35, 32, 28, 0.55);
+  border-radius: 50%;
+  background-color: var(--cloth);
+  color: #fbf7ee;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    1.5px 2px 0 var(--cloth-dark);
+  transform: rotate(-4deg);
+}
+
+.build-seal .build-mark {
+  width: 19px;
+  height: 19px;
+}
+
+.build-volume-no {
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1.34rem;
+  line-height: 1;
+  color: #4f483f;
+  white-space: nowrap;
 }
 
 .build-kicker .status-stamp.build-stamp-live {
+  position: relative;
   display: inline-flex;
   align-items: center;
   width: auto;
   height: auto;
-  padding: 4px 12px 5px;
-  border: 1.9px solid #c8462f;
+  padding: 4px 11px 5px;
+  border: 1.8px solid #c8462f;
   border-radius: 4px;
   background-color: rgba(251, 247, 238, 0.55);
-  color: #c8462f;
+  color: #a43b27;
   font-family: var(--font-hand);
-  font-size: 1.04rem;
+  font-size: 1rem;
   line-height: 1;
   letter-spacing: 0.035em;
   transform: rotate(-2.5deg);
 }
 
-.build-kicker .build-stamp-live::after {
+.build-kicker .status-stamp.build-stamp-live::after {
+  content: "";
+  position: absolute;
   inset: 2.5px;
-  border: 1px solid rgba(200, 70, 47, 0.45);
+  border: 1px solid rgba(163, 59, 39, 0.45);
   border-radius: 2px;
 }
 
-.build-feature-title {
-  margin: 10px 0 0;
+.build-kicker .status-stamp.build-stamp-upcoming {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  padding: 4px 11px 5px;
+  border: 1.8px solid currentColor;
+  border-radius: 4px;
+  background-color: rgba(251, 247, 238, 0.55);
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1;
+  letter-spacing: 0.035em;
+  transform: rotate(-2deg);
+}
+
+.build-kicker .status-stamp.build-stamp-upcoming.status-stamp-soon {
+  color: #6f6659;
+}
+
+.build-kicker .status-stamp.build-stamp-upcoming.status-stamp-next {
+  color: #2f5d8c;
+}
+
+.build-course-title {
+  margin: 7px 0 0;
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: clamp(2.2rem, 4.2vw, 3.25rem);
+  font-size: clamp(1.85rem, 1.5vw + 1.3rem, 2.2rem);
   line-height: 0.98;
   color: #23201c;
   text-wrap: balance;
@@ -493,86 +555,113 @@
   white-space: nowrap;
 }
 
-.build-feature-blurb {
-  margin: 13px 0 0;
-  max-width: 46ch;
-  font-size: 1.08rem;
-  line-height: 1.55;
-  color: #4f483f;
-}
-
-.build-feature-meta {
-  margin: 14px 0 0;
+.build-course-blurb {
+  margin: 8px 0 0;
+  max-width: 38ch;
   font-family: var(--font-hand);
   font-size: 1.12rem;
-  line-height: 1.25;
-  color: #6e675e;
+  line-height: 1.3;
+  color: #3f392f;
+}
+
+.build-course-meta {
+  margin: 10px 0 0;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.3;
+  color: #5a534a;
+}
+
+.build-meta-fact {
+  white-space: nowrap;
 }
 
 .build-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px 18px;
-  margin-top: 18px;
+  gap: 10px 16px;
+  margin-top: 13px;
 }
 
 .shelf-cta.build-cta {
   margin-top: 0;
-  padding: 10px 22px 11px;
-  font-size: 1.3rem;
+  min-height: 46px;
+  padding: 8px 18px 9px;
+  font-size: 1.18rem;
 }
 
-/* Ruled blueprint index (no box) */
-
-.build-syllabus {
-  margin-top: 30px;
-  padding-top: 14px;
-  border-top: 1.7px dashed rgba(35, 32, 28, 0.34);
+.build-cta-soon {
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding: 8px 15px 9px;
+  border: 1.7px dashed rgba(35, 32, 28, 0.42);
+  border-radius: 6px;
+  background-color: rgba(251, 247, 238, 0.42);
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1;
+  color: #625a4e;
 }
 
-.build-syllabus-label {
+.build-index-soon {
+  margin: 18px 0 0;
+  padding-top: 12px;
+  border-top: 1.7px dashed rgba(35, 32, 28, 0.26);
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  line-height: 1.3;
+  color: #5a534a;
+}
+
+.build-index {
+  margin-top: 18px;
+  padding-top: 12px;
+  border-top: 1.7px dashed rgba(35, 32, 28, 0.32);
+}
+
+.build-index-label {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 2px 14px;
-  margin: 0 0 6px;
+  gap: 2px 12px;
+  margin: 0 0 5px;
   font-family: var(--font-hand);
-  font-size: 1.04rem;
+  font-size: 0.98rem;
   line-height: 1.15;
-  color: #6e675e;
+  color: #5a534a;
 }
 
-.build-syllabus-label span:first-child {
+.build-index-label span:first-child {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 1.32rem;
+  font-size: 1.26rem;
   line-height: 1;
   color: #23201c;
 }
 
-.build-syllabus-list {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
+.build-index-list {
   margin: 0;
-  padding: 0 0 0 11px;
+  padding: 0 0 0 10px;
   border-left: 1.4px solid rgba(200, 70, 47, 0.42);
   list-style: none;
 }
 
-.build-syllabus-list li {
+.build-index-list li {
   min-width: 0;
 }
 
 .build-lesson {
   display: grid;
-  grid-template-columns: auto auto minmax(10px, 1fr) auto;
-  align-items: baseline;
-  gap: 8px;
+  grid-template-columns: auto auto minmax(8px, 1fr) auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 44px;
   margin: 0 -6px;
-  padding: 8px 6px 7px;
-  border-bottom: 1.4px dashed rgba(110, 103, 94, 0.3);
+  padding: 6px;
+  border-bottom: 1.4px dashed rgba(110, 103, 94, 0.28);
   border-radius: 5px;
   color: #23201c;
   text-decoration: none;
@@ -582,29 +671,28 @@
     transform 160ms ease-out;
 }
 
-.build-syllabus-list li:last-child .build-lesson {
+.build-index-list li:last-child .build-lesson {
   border-bottom-color: transparent;
 }
 
 .build-lesson:hover,
 .build-lesson:focus-visible {
   background-color: rgba(246, 214, 74, 0.46);
-  transform: translateX(2px);
 }
 
 .build-lesson-num {
   font-family: var(--font-title);
   font-weight: 600;
-  font-size: 1.34rem;
+  font-size: 1.24rem;
   line-height: 0.9;
-  color: #6e675e;
+  color: #5a534a;
   font-variant-numeric: tabular-nums;
 }
 
 .build-lesson-tab {
   min-width: 0;
   font-family: var(--font-hand);
-  font-size: 1.13rem;
+  font-size: 1.1rem;
   line-height: 1.05;
   white-space: nowrap;
 }
@@ -614,14 +702,13 @@
   height: 0;
   min-width: 8px;
   border-bottom: 1.6px dotted rgba(110, 103, 94, 0.45);
-  transform: translateY(3px);
+  transform: translateY(1px);
 }
 
 .build-lesson-arrow {
-  align-self: center;
-  width: 17px;
+  width: 16px;
   height: auto;
-  color: #6e675e;
+  color: #5a534a;
   opacity: 0.55;
   transition:
     transform 160ms ease-out,
@@ -633,169 +720,15 @@
 .build-lesson:focus-visible .build-lesson-arrow {
   color: #23201c;
   opacity: 1;
-  transform: translateX(2px);
 }
 
-/* ---------- Next on the bench ---------- */
+/* ---------- Cover marks ---------- */
 
-.build-bench {
-  max-width: 840px;
-  margin: 54px auto 0;
-  padding-top: 26px;
-  border-top: 1.6px dashed rgba(35, 32, 28, 0.26);
-}
-
-.build-bench-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: center;
-  gap: 4px 16px;
-  margin-bottom: 22px;
-  text-align: center;
-}
-
-.build-next-title {
-  margin: 0;
-  font-family: var(--font-title);
-  font-weight: 600;
-  font-size: clamp(1.65rem, 2.2vw + 1rem, 2.1rem);
-  line-height: 1;
-  color: #23201c;
-}
-
-.build-next-note {
-  margin: 0;
-  font-family: var(--font-hand);
-  font-size: 1.14rem;
-  line-height: 1.2;
-  color: #6e675e;
-}
-
-.build-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.build-item {
-  display: grid;
-  grid-template-columns: 132px minmax(0, 1fr);
-  align-items: center;
-  gap: 0 18px;
-  min-width: 0;
-  margin-bottom: 22px;
-  padding-bottom: 22px;
-  border-bottom: 1.5px dashed rgba(110, 103, 94, 0.28);
-}
-
-.build-item:last-child {
-  margin-bottom: 0;
-  padding-bottom: 0;
-  border-bottom: 0;
-}
-
-.build-stand {
-  position: relative;
-  width: 100%;
-  min-width: 0;
-}
-
-.build-upcoming-book {
-  border-radius: 8px;
-}
-
-.build-upcoming-book .book-card {
-  left: 7px;
-  right: 6px;
-  bottom: -8px;
-  height: 40px;
-}
-
-.build-upcoming-book .build-cover {
-  padding: 13px 9px 11px 19px;
-}
-
-.build-upcoming-book .build-corner {
-  width: 10px;
-  height: 10px;
-  top: 3px;
-  right: 3px;
-  bottom: 3px;
-  left: 3px;
-}
-
-.build-upcoming-book .build-corner-tl {
-  top: 3px;
-  left: 3px;
-  right: auto;
-  bottom: auto;
-}
-
-.build-upcoming-book .build-corner-tr {
-  top: 3px;
-  right: 3px;
-  left: auto;
-  bottom: auto;
-}
-
-.build-upcoming-book .build-corner-bl {
-  bottom: 3px;
-  left: 3px;
-  top: auto;
-  right: auto;
-}
-
-.build-upcoming-book .build-corner-br {
-  right: 3px;
-  bottom: 3px;
-  top: auto;
-  left: auto;
-}
-
-.build-upcoming-book .book-spine {
-  width: 9px;
-}
-
-.build-upcoming-book .build-cover::before {
-  left: 12px;
-}
-
-.build-upcoming-book .build-plate {
-  margin-top: 8px;
-  padding: 3px 3px 2px;
-}
-
-.build-upcoming-book .build-cover-title {
-  margin-top: 8px;
-}
-
-.build-upcoming-book .build-cover-rule {
-  margin-top: 6px;
-}
-
-.build-blurb {
-  margin: 0;
-  font-family: var(--font-hand);
-  font-size: 1.12rem;
-  line-height: 1.28;
-  color: #3f392f;
-}
-
-.build-caption {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  min-width: 0;
-}
-
-.build-caption .status-stamp {
-  align-self: flex-start;
-  font-size: 0.96rem;
+.build-mark {
+  display: block;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
 }
 
 /* ---------- Focus + touch ---------- */
@@ -805,36 +738,35 @@
   outline-offset: 4px;
 }
 
-.build-feature-book:focus-visible {
+.build-section a.build-book:focus-visible {
   outline-offset: 6px;
 }
 
-.build-lesson:focus-visible {
+.build-section a.build-cta:focus-visible {
+  outline-offset: 3px;
+}
+
+.build-section a.build-lesson:focus-visible {
   outline-offset: 1px;
 }
 
 /* ---------- Responsive ---------- */
 
 @media (max-width: 359px) {
-  .build-item {
-    grid-template-columns: 118px minmax(0, 1fr);
-    gap: 0 14px;
+  .build-cover {
+    padding: 13px 9px 11px 20px;
   }
 
-  .build-upcoming-book .build-cover {
-    padding: 11px 7px 10px 15px;
+  .build-cover .book-spine {
+    width: 10px;
   }
 
-  .build-upcoming-book .book-spine {
-    width: 8px;
-  }
-
-  .build-upcoming-book .build-cover::before {
-    left: 10px;
+  .build-cover::before {
+    left: 12px;
   }
 
   .build-cover-series {
-    font-size: 0.7rem;
+    font-size: 0.74rem;
     letter-spacing: 0.015em;
   }
 
@@ -842,117 +774,35 @@
     font-size: 0.96rem;
   }
 
-  .build-upcoming-book .build-cover-lead {
-    font-size: 0.9rem;
-  }
-
-  .build-upcoming-book .build-cover-model {
-    font-size: 1.54rem;
-  }
-
-  .build-blurb {
-    font-size: 1.05rem;
-  }
-}
-
-@media (min-width: 560px) {
-  .build-syllabus-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    column-gap: 24px;
-  }
-
-  .build-syllabus-list li:nth-last-child(2) .build-lesson {
-    border-bottom-color: transparent;
+  .build-cover-model {
+    font-size: 1.86rem;
   }
 }
 
 @media (min-width: 640px) {
-  .build-upcoming-book .build-cover {
-    padding: 16px 11px 13px 22px;
-  }
-
-  .build-upcoming-book .build-corner {
-    width: 12px;
-    height: 12px;
-  }
-
-  .build-upcoming-book .book-spine {
-    width: 11px;
-  }
-
-  .build-upcoming-book .build-cover::before {
-    left: 14px;
-  }
-
-  .build-upcoming-book .build-plate {
-    padding: 4px 4px 2px;
-  }
-
-  .build-upcoming-book .build-cover-title {
-    margin-top: 9px;
-  }
-
-  .build-upcoming-book .build-cover-lead {
-    font-size: 1.04rem;
-  }
-
-  .build-upcoming-book .build-cover-model {
-    font-size: clamp(1.72rem, 1.6vw + 1.15rem, 2.4rem);
-  }
-
   .build-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 52px 24px;
   }
 
-  .build-item {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    margin-bottom: 0;
-    padding: 0 14px;
-    border-bottom: 0;
-  }
-
-  .build-stand {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-
-  .build-upcoming-book {
-    display: flex;
-    flex: 1;
-    flex-direction: column;
-  }
-
-  .build-upcoming-book .build-cover {
-    flex: 1;
-  }
-
-  .build-board-cell {
-    margin: 6px -14px 0;
+  .build-plank {
+    margin-right: -12px;
+    margin-left: -12px;
     border-right: 0;
     border-left: 0;
     border-radius: 0;
   }
 
-  .build-item:first-child .build-board-cell {
+  .build-course:nth-child(odd) .build-plank {
     margin-left: 0;
-    border-left: 1.6px solid rgba(35, 32, 28, 0.55);
-    border-radius: 2px 0 0 2px;
+    border-left: 1.6px solid rgba(35, 32, 28, 0.58);
+    border-radius: 3px 0 0 3px;
   }
 
-  .build-item:last-child .build-board-cell {
+  .build-course:nth-child(even) .build-plank {
     margin-right: 0;
-    border-right: 1.6px solid rgba(35, 32, 28, 0.55);
-    border-radius: 0 2px 2px 0;
-  }
-
-  .build-caption {
-    flex: 0 0 auto;
-    min-height: 8rem;
-    margin-top: 14px;
+    border-right: 1.6px solid rgba(35, 32, 28, 0.58);
+    border-radius: 0 3px 3px 0;
   }
 }
 
@@ -962,33 +812,137 @@
   }
 }
 
-@media (min-width: 780px) {
-  .build-feature {
-    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-    gap: 30px 44px;
-    align-items: center;
+@media (min-width: 1060px) {
+  .build-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0 24px;
   }
 
-  .build-feature-stage {
-    margin: 0;
+  .build-course:nth-child(odd) .build-plank,
+  .build-course:nth-child(even) .build-plank {
+    margin-right: -12px;
+    margin-left: -12px;
+    border-right: 0;
+    border-left: 0;
+    border-radius: 0;
   }
 
-  .build-feature-book {
-    width: min(274px, 100%);
+  .build-course:first-child .build-plank {
+    margin-left: 0;
+    border-left: 1.6px solid rgba(35, 32, 28, 0.58);
+    border-radius: 3px 0 0 3px;
   }
 
-  .build-ribbon-wrap {
-    right: 22px;
+  .build-course:last-child .build-plank {
+    margin-right: 0;
+    border-right: 1.6px solid rgba(35, 32, 28, 0.58);
+    border-radius: 0 3px 3px 0;
+  }
+
+  .build-note {
+    margin-top: 28px;
   }
 }
 
-@media (min-width: 1060px) {
-  .build-feature {
-    gap: 36px 60px;
+/* Static reduced-motion pose: hover never moves; colour cues remain. */
+
+@media (prefers-reduced-motion: reduce) {
+  .build-section .shelf-cta.build-cta:hover {
+    transform: none;
   }
 
-  .build-bench {
-    margin-top: 62px;
+  .build-section .shelf-cta.build-cta:hover .shelf-cta-arrow {
+    transform: none;
+  }
+
+  .build-section .build-lesson:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   MOTION — entrances, hover lifts and loops only when motion is welcome
+   ===================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .build-course {
+    animation: build-rise 480ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+  }
+
+  .build-course:nth-child(2) {
+    animation-delay: 70ms;
+  }
+
+  .build-course:nth-child(3) {
+    animation-delay: 140ms;
+  }
+
+  .build-course:nth-child(4) {
+    animation-delay: 210ms;
+  }
+
+  .build-ribbon-wrap {
+    animation:
+      build-ribbon-drop 820ms cubic-bezier(0.2, 0.85, 0.3, 1.05) 260ms both,
+      build-ribbon-sway 6.2s ease-in-out var(--sway-delay, 1.6s) infinite;
+  }
+
+  a.build-book:hover,
+  a.build-book:focus-visible {
+    transform: translateY(-6px) rotate(var(--tilt-hover, -0.15deg));
+  }
+
+  a.build-book:hover .build-book-pages,
+  a.build-book:focus-visible .build-book-pages {
+    transform: translateY(2px);
+  }
+
+  a.build-book:hover .build-ribbon,
+  a.build-book:focus-visible .build-ribbon {
+    transform: rotate(2deg) translateY(2px);
+  }
+
+  .build-lesson:hover,
+  .build-lesson:focus-visible {
+    transform: translateX(2px);
+  }
+
+  .build-lesson:hover .build-lesson-arrow,
+  .build-lesson:focus-visible .build-lesson-arrow {
+    transform: translateX(2px);
+  }
+
+  @keyframes build-rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes build-ribbon-drop {
+    0% {
+      transform: translateY(-40px) rotate(0deg);
+    }
+    70% {
+      transform: translateY(3px) rotate(1.2deg);
+    }
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+  }
+
+  @keyframes build-ribbon-sway {
+    0%,
+    100% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
   }
 }
 
@@ -1104,58 +1058,6 @@
    ===================================================================== */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* section entrances */
-  .build-feature-stage {
-    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 60ms both;
-  }
-
-  .build-feature-info {
-    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 150ms both;
-  }
-
-  .build-bench {
-    animation: build-rise 520ms cubic-bezier(0.2, 0.7, 0.25, 1) 220ms both;
-  }
-
-  .build-ribbon-wrap {
-    animation:
-      build-ribbon-drop 900ms cubic-bezier(0.2, 0.85, 0.3, 1.05) 300ms both,
-      build-ribbon-sway 5.8s ease-in-out 1.7s infinite;
-  }
-
-  @keyframes build-rise {
-    from {
-      opacity: 0;
-      transform: translateY(12px);
-    }
-    to {
-      opacity: 1;
-      transform: none;
-    }
-  }
-
-  @keyframes build-ribbon-drop {
-    0% {
-      transform: translateY(-46px) rotate(0deg);
-    }
-    70% {
-      transform: translateY(4px) rotate(1.4deg);
-    }
-    100% {
-      transform: translateY(0) rotate(0deg);
-    }
-  }
-
-  @keyframes build-ribbon-sway {
-    0%,
-    100% {
-      transform: rotate(0deg);
-    }
-    50% {
-      transform: rotate(2.2deg);
-    }
-  }
-
   /* -------------------------------------------------------------------
      Course 01 · GPT-2 vignette (5.6s loop)
      ------------------------------------------------------------------- */

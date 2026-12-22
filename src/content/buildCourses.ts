@@ -1,19 +1,34 @@
-// The Building LLM series catalogue: replicate popular models from scratch.
-// Course 01 (GPT-2) pulls its title, blurb, counts and link from the course
-// metadata so the landing page can never drift from the course itself.
+// The Building LLM series catalogue: four boxed-set volumes that replicate
+// popular models from scratch. Each entry pulls its title, blurb, counts, href
+// and lesson index from the course metadata so the workshop shelf can never
+// drift from the courses themselves.
 
-import { GPT2_COURSE } from "./gpt2";
+import { GPT2_COURSE, GPT2_LESSONS } from "./gpt2";
+import { LLAMA3_COURSE, LLAMA3_LESSONS } from "./llama3";
+import { BERT_COURSE, BERT_LESSONS } from "./bert";
+import { MIXTRAL_COURSE, MIXTRAL_LESSONS } from "./mixtral";
 
 export type BuildVignetteKind = "gpt2" | "llama3" | "bert" | "mixture";
 
 export type BuildCourseStatus = "live" | "upcoming";
 
+export type BuildCourseId = "gpt2" | "llama3" | "bert" | "mixtral";
+
+export interface BuildLesson {
+  /** 1-based, matching the route. */
+  num: number;
+  /** Short lesson label for the ruled index. */
+  tab: string;
+  /** Full lesson title for the accessible label. */
+  title: string;
+}
+
 export interface BuildCourse {
-  id: string;
+  id: BuildCourseId;
   /** Two-digit course number inside the Building LLM series, e.g. "01". */
   no: string;
   title: string;
-  /** Cover lockup: "Re-building" / model name / optional tail ("from scratch"). */
+  /** Cover lockup: "Re-building" / model name / tail ("from scratch"). */
   cover: { lead: string; model: string; tail?: string };
   /** One short line: accurate, concrete, hand-written length. */
   blurb: string;
@@ -23,15 +38,34 @@ export interface BuildCourse {
   /** Book cloth: base and shade. */
   cloth: string;
   clothDark: string;
+  /** Bookmark ribbon colour. */
+  ribbon: string;
   vignette: BuildVignetteKind;
-  /** Hash target for live courses. */
-  href?: string;
+  /** Course facts: lessons, chapters, stack. */
+  meta: string;
+  /** Hash target for the course's first lesson, first chapter. */
+  href: string;
+  /** Six lessons in order; each links to #<id>/<lesson>/0. */
+  lessons: BuildLesson[];
+}
+
+type CourseSource = {
+  lessons: number;
+  chapters: number;
+};
+
+function metaOf(course: CourseSource): string {
+  return `${course.lessons} lessons · ${course.chapters} chapters · Python + NumPy`;
+}
+
+function lessonsOf(lessons: readonly BuildLesson[]): BuildLesson[] {
+  return lessons.map(({ num, tab, title }) => ({ num, tab, title }));
 }
 
 export const BUILD_SERIES = {
   id: "build",
   title: "Building LLM",
-  tagline: "Replicate popular models from scratch. First build: GPT-2.",
+  tagline: "Four models re-built from scratch. Six lessons each, Python + NumPy.",
 } as const;
 
 export const BUILD_COURSES: BuildCourse[] = [
@@ -42,50 +76,61 @@ export const BUILD_COURSES: BuildCourse[] = [
     cover: { lead: "Re-building", model: "GPT-2", tail: "from scratch" },
     blurb: GPT2_COURSE.blurb,
     status: "live",
-    stamp: "new build",
+    stamp: "live",
     cloth: "#2B5F5A",
     clothDark: "#1A4541",
+    ribbon: "#F0C53C",
     vignette: "gpt2",
+    meta: metaOf(GPT2_COURSE),
     href: GPT2_COURSE.href,
+    lessons: lessonsOf(GPT2_LESSONS),
   },
   {
-    id: "llama3",
-    no: "02",
-    title: "Re-building Llama 3",
-    cover: { lead: "Re-building", model: "Llama 3" },
-    blurb: "RoPE, RMSNorm, SwiGLU and grouped-query attention, 32 layers deep.",
-    status: "upcoming",
-    stamp: "up next",
+    id: LLAMA3_COURSE.id,
+    no: LLAMA3_COURSE.seriesNo,
+    title: LLAMA3_COURSE.title,
+    cover: { lead: "Re-building", model: "Llama 3", tail: "from scratch" },
+    blurb: LLAMA3_COURSE.blurb,
+    status: "live",
+    stamp: "live",
     cloth: "#3E4B86",
     clothDark: "#2B3564",
+    ribbon: "#F2E6C8",
     vignette: "llama3",
+    meta: metaOf(LLAMA3_COURSE),
+    href: LLAMA3_COURSE.href,
+    lessons: lessonsOf(LLAMA3_LESSONS),
   },
   {
-    id: "bert",
-    no: "03",
-    title: "Re-building BERT",
-    cover: { lead: "Re-building", model: "BERT" },
-    blurb: "A two-way encoder that fills in the blanks.",
-    status: "upcoming",
-    stamp: "in the bindery",
+    id: BERT_COURSE.id,
+    no: BERT_COURSE.seriesNo,
+    title: BERT_COURSE.title,
+    cover: { lead: "Re-building", model: "BERT", tail: "from scratch" },
+    blurb: BERT_COURSE.blurb,
+    status: "live",
+    stamp: "live",
     cloth: "#7A5236",
     clothDark: "#573922",
+    ribbon: "#BFE3C6",
     vignette: "bert",
+    meta: metaOf(BERT_COURSE),
+    href: BERT_COURSE.href,
+    lessons: lessonsOf(BERT_LESSONS),
   },
   {
-    id: "mixtral",
-    no: "04",
-    title: "Re-building Mixtral",
-    cover: { lead: "Re-building", model: "Mixtral" },
-    blurb: "Eight experts per layer, and each token picks two.",
-    status: "upcoming",
-    stamp: "in the bindery",
+    id: MIXTRAL_COURSE.id,
+    no: MIXTRAL_COURSE.seriesNo,
+    title: MIXTRAL_COURSE.title,
+    cover: { lead: "Re-building", model: "Mixtral", tail: "from scratch" },
+    blurb: MIXTRAL_COURSE.blurb,
+    status: "live",
+    stamp: "live",
     cloth: "#5F682F",
     clothDark: "#434A1E",
+    ribbon: "#E9A57C",
     vignette: "mixture",
+    meta: metaOf(MIXTRAL_COURSE),
+    href: MIXTRAL_COURSE.href,
+    lessons: lessonsOf(MIXTRAL_LESSONS),
   },
 ];
-
-export const BUILD_LIVE = BUILD_COURSES[0];
-export const BUILD_UPCOMING = BUILD_COURSES.slice(1);
-export const BUILD_LIVE_META = `${GPT2_COURSE.lessons} lessons · ${GPT2_COURSE.chapters} chapters · Python + NumPy`;

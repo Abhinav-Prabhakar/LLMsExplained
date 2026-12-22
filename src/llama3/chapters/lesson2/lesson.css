@@ -1,0 +1,3698 @@
+/* ==========================================================================
+   Llama 3 · Lesson 2 — Numbers that behave
+   Every class and keyframe is scoped with .ll2- / ll2-.
+   Layout uses container queries on .ll2-root (container-name: ll2) for the
+   design widths 608 / 480 / 350 / 280 px.
+   Every animation and transition lives inside
+   @media (prefers-reduced-motion: no-preference).
+   ========================================================================== */
+
+.ll2-root {
+  container-type: inline-size;
+  container-name: ll2;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.ll2-root *,
+.ll2-root *::before,
+.ll2-root *::after {
+  box-sizing: border-box;
+}
+
+.ll2-root button:focus-visible,
+.ll2-root [tabindex]:focus-visible,
+.ll2-root input:focus-visible {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 3px;
+}
+
+/* ---------- Shared helpers ---------- */
+
+.ll2-prose {
+  max-width: 62ch;
+  margin-top: 1.2rem;
+}
+
+.ll2-subhead {
+  margin: 0 0 0.45rem;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.ll2-prose p {
+  margin: 0 0 0.85rem;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.06rem;
+  line-height: 1.6;
+  color: #2c2822;
+}
+
+.ll2-prose p:last-child {
+  margin-bottom: 0;
+}
+
+.ll2-prose .ll2-bridge {
+  color: #23201c;
+  font-weight: 700;
+}
+
+.ll2-root .py-inline {
+  font-size: 0.84em;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ll2-tick {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 17px;
+  height: 17px;
+  vertical-align: -3px;
+}
+
+.ll2-squiggle {
+  display: inline-block;
+  width: 22px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.ll2-stamped {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px 2px;
+  border: 1.5px solid #2f6b45;
+  border-radius: 4px 3px 5px 3px;
+  background: rgba(223, 240, 226, 0.85);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #275a3a;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  box-shadow: 1px 1px 0 rgba(47, 107, 69, 0.18);
+}
+
+.ll2-stamped .ll2-tick {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
+}
+
+.ll2-tape {
+  display: inline-block;
+  padding: 2px 10px 3px;
+  background: rgba(246, 214, 74, 0.55);
+  border-left: 1px dashed rgba(110, 103, 94, 0.45);
+  border-right: 1px dashed rgba(110, 103, 94, 0.45);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.15;
+  color: #4d463f;
+  white-space: nowrap;
+  transform: rotate(-1.5deg);
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.08);
+}
+
+.ll2-footer-stamp {
+  margin: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-stage {
+  position: relative;
+  min-width: 0;
+  margin-top: 1.35rem;
+}
+
+.ll2-check {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 1.35rem;
+  min-width: 0;
+}
+
+.ll2-check-prompt {
+  margin: 0;
+  max-width: 62ch;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #2c2822;
+}
+
+.ll2-showme {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 6px;
+  border: 0;
+  background: transparent;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1rem;
+  color: #2f5d8c;
+  text-decoration: underline;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.ll2-showme:hover {
+  color: #1e3f61;
+}
+
+.ll2-status {
+  margin: 0;
+  max-width: 62ch;
+  min-height: 1.5em;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.5;
+  color: #4d463f;
+}
+
+.ll2-status.ll2-nudge {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.16rem;
+  line-height: 1.35;
+  color: #4d463f;
+}
+
+.ll2-status.ll2-reveal {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: #275a3a;
+}
+
+.ll2-status:focus-visible {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 3px;
+}
+
+.ll2-code {
+  margin-top: 1.6rem;
+  min-width: 0;
+}
+
+.ll2-code .code-slip {
+  max-width: 100%;
+}
+
+.ll2-code .code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+.ll2-shapes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin-top: 12px;
+}
+
+.ll2-shapes .shape-tag {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.ll2-points {
+  display: grid;
+  gap: 0.5rem;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ll2-points li {
+  position: relative;
+  padding-left: 18px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #2c2822;
+}
+
+.ll2-points li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: #6e675e;
+}
+
+.ll2-points .py-inline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* ==========================================================================
+   2.0 — Embedding · ticket rack
+   ========================================================================== */
+
+.ll2-ticket .ll2-tabs-wrap {
+  min-width: 0;
+}
+
+.ll2-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 560px;
+}
+
+.ll2-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 4px 8px 4px 12px;
+  border: 2px solid rgba(35, 32, 28, 0.72);
+  border-radius: 6px 4px 8px 5px;
+  background: #f6efe0;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.12rem;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-tab:hover {
+  background: #f9f2e2;
+}
+
+.ll2-tab.ll2-active {
+  background: #fdf3d0;
+  border-color: #23201c;
+  box-shadow: inset 0 0 0 1.5px #23201c, 2px 2px 0 rgba(35, 32, 28, 0.12);
+  transform: translateY(-1px);
+}
+
+.ll2-punch {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.5px solid #6e675e;
+  background: #fbf7ee;
+}
+
+.ll2-tab-word {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ll2-tab-id {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: #6e675e;
+}
+
+.ll2-standin {
+  margin: 5px 0 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-rack-art {
+  position: relative;
+  margin-top: 12px;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.ll2-rail {
+  position: relative;
+  min-width: 0;
+}
+
+.ll2-rail + .ll2-rail {
+  margin-top: 10px;
+}
+
+.ll2-rail-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  min-width: 0;
+}
+
+.ll2-rail-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.15rem;
+  line-height: 1.15;
+  white-space: normal;
+}
+
+.ll2-rail-label-in {
+  color: #2f5d8c;
+}
+
+.ll2-rail-label-out {
+  color: #c8462f;
+}
+
+.ll2-arrow-dash {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 16px;
+}
+
+.ll2-equation {
+  padding: 1px 8px 2px;
+  border: 1px dashed rgba(47, 93, 140, 0.6);
+  border-radius: 5px;
+  background: rgba(226, 236, 246, 0.55);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #1e3f61;
+  white-space: nowrap;
+}
+
+.ll2-rod {
+  position: relative;
+  margin-top: 2px;
+  padding-bottom: 34px;
+  min-width: 0;
+}
+
+.ll2-rod-svg {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+
+.ll2-stub-fan {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 1px;
+  padding-left: 6px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: #4d463f;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ll2-stub {
+  display: inline-block;
+  padding: 2px 6px 3px;
+  border: 1.5px solid rgba(35, 32, 28, 0.55);
+  border-top: 0;
+  border-radius: 0 0 4px 4px;
+  background: #f6efe0;
+  transform-origin: top center;
+}
+
+.ll2-stub-active {
+  padding: 3px 8px 4px;
+  border-color: #23201c;
+  background: #fdf3d0;
+  color: #23201c;
+  font-weight: 700;
+  transform: translateY(7px) scale(1.22);
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+  z-index: 1;
+}
+
+.ll2-stub-next1 {
+  transform: translateY(2px) rotate(-2deg);
+}
+
+.ll2-stub-next2 {
+  transform: translateY(1px) rotate(2deg);
+}
+
+.ll2-stub-tail {
+  margin-left: auto;
+}
+
+.ll2-tail-mini {
+  display: none;
+}
+
+.ll2-tickets-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(64px, 0.46fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 8px;
+  max-width: 560px;
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.ll2-ticket-card {
+  position: relative;
+  min-width: 0;
+  min-height: 112px;
+  padding: 14px 13px 12px;
+  border: 1.5px solid rgba(35, 32, 28, 0.72);
+  border-radius: 8px 6px 9px 7px;
+  background: #f7f0e1;
+  box-shadow: 3px 4px 0 rgba(35, 32, 28, 0.1);
+  transform: rotate(-1deg);
+}
+
+.ll2-ticket-out {
+  background: #f3ead7;
+  transform: rotate(0.8deg);
+}
+
+.ll2-hook {
+  position: absolute;
+  top: -11px;
+  left: 16px;
+  width: 14px;
+  height: 14px;
+  border: 2.5px solid #9a7b3f;
+  border-right-color: rgba(154, 123, 63, 0.25);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.ll2-ticket-title {
+  margin: 0 0 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.08rem;
+  line-height: 1.15;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.ll2-ticket-sub {
+  margin: 0 0 8px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.ll2-preview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px 8px;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(35, 32, 28, 0.045);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.45;
+  color: #1e3f61;
+}
+
+.ll2-preview-num {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.ll2-ticket-out .ll2-preview {
+  color: #8e2f1e;
+}
+
+.ll2-out-stamp {
+  display: inline-block;
+  margin-top: 7px;
+  padding: 1px 8px 2px;
+  border: 1.8px solid #c8462f;
+  border-radius: 4px;
+  background: rgba(251, 247, 238, 0.72);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #c8462f;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+}
+
+.ll2-out-stamp.ll2-tied {
+  border-color: #2f5d8c;
+  color: #2f5d8c;
+}
+
+.ll2-between {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding-top: 18px;
+  text-align: center;
+}
+
+.ll2-bow {
+  display: block;
+  width: 96px;
+  max-width: 100%;
+  height: auto;
+  transform-origin: 50% 55%;
+}
+
+.ll2-between-note {
+  max-width: 12ch;
+  font-size: 1rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.ll2-switch-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-top: 14px;
+  max-width: 560px;
+  min-width: 0;
+}
+
+.ll2-share-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.ll2-share-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.14rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.ll2-share-toggle button[role="switch"] {
+  position: relative;
+  height: 44px;
+  width: 64px;
+  transition: none;
+}
+
+.ll2-share-toggle button[role="switch"] > span {
+  top: 50%;
+  left: 3px;
+  translate: none;
+  transform: translateY(-50%);
+  transition: none;
+}
+
+.ll2-share-toggle button[role="switch"][aria-checked="true"] > span {
+  transform: translate(34px, -50%);
+}
+
+.ll2-share-toggle button[role="switch"]::after {
+  content: "";
+  position: absolute;
+  inset: -6px -4px;
+}
+
+.ll2-switch-row .ll2-bridge {
+  margin: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.25;
+  color: #4d463f;
+}
+
+.ll2-ledger {
+  position: relative;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px 8px;
+  max-width: 560px;
+  margin-top: 16px;
+  padding: 10px 6px 8px 0;
+  border-top: 1.5px dashed rgba(35, 32, 28, 0.42);
+  border-bottom: 1.5px dashed rgba(35, 32, 28, 0.42);
+  min-width: 0;
+}
+
+.ll2-ledger-arrow {
+  width: 32px;
+  height: 22px;
+  margin-top: 2px;
+}
+
+.ll2-ledger-lines {
+  min-width: 0;
+}
+
+.ll2-ledger-lines p {
+  margin: 0 0 4px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.93rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.48;
+  color: #2c2822;
+  overflow-wrap: anywhere;
+}
+
+.ll2-ledger-lines p:last-child {
+  margin-bottom: 0;
+}
+
+.ll2-underline {
+  text-decoration: underline;
+  text-decoration-color: #6e675e;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.ll2-lmterm {
+  color: #c8462f;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.ll2-ledger .ll2-tape {
+  position: absolute;
+  top: -10px;
+  right: 4px;
+}
+
+.ll2-ledger .ll2-footer-stamp {
+  grid-column: 2;
+  margin-top: 2px;
+  text-align: right;
+}
+
+.ll2-stubs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.ll2-stub-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 20px 10px;
+  border: 1.5px solid rgba(35, 32, 28, 0.72);
+  border-bottom-width: 2.5px;
+  border-radius: 4px 4px 8px 8px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.12rem;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-stub-lm {
+  background: #f6f0e3;
+}
+
+.ll2-stub-btn:hover {
+  background: #fdf6e5;
+}
+
+.ll2-stub-btn.ll2-miss {
+  border-color: #6e675e;
+}
+
+.ll2-stub-btn.ll2-solved {
+  border-color: #2f6b45;
+  background: #eef6ee;
+}
+
+.ll2-stub-squiggle {
+  position: absolute;
+  top: -9px;
+  right: -6px;
+  width: 24px;
+  height: 17px;
+}
+
+.ll2-stub-btn .ll2-stamped {
+  position: absolute;
+  top: -13px;
+  right: -8px;
+  background: #fbf7ee;
+}
+
+/* ---------- 2.0 responsive ---------- */
+
+@container ll2 (max-width: 480px) {
+  .ll2-tickets-row {
+    grid-template-columns: minmax(0, 1fr) minmax(48px, 0.34fr) minmax(0, 1fr);
+    gap: 6px;
+  }
+
+  .ll2-ticket-card {
+    padding: 12px 10px 10px;
+  }
+
+  .ll2-ticket-title {
+    font-size: 1rem;
+  }
+
+  .ll2-between-note {
+    font-size: 0.94rem;
+  }
+
+  .ll2-bow {
+    width: 74px;
+  }
+
+  .ll2-stub-prev2 {
+    display: none;
+  }
+
+  .ll2-stub-fan {
+    gap: 6px;
+  }
+}
+
+@container ll2 (max-width: 350px) {
+  .ll2-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ll2-tab {
+    justify-content: flex-start;
+    padding-left: 14px;
+  }
+
+  .ll2-rod {
+    padding-bottom: 4px;
+  }
+
+  .ll2-stub-fan {
+    display: none;
+  }
+
+  .ll2-tail-mini {
+    display: inline-block;
+    position: absolute;
+    right: 2px;
+    top: 14px;
+    padding: 1px 6px 2px;
+    border: 1.5px solid rgba(35, 32, 28, 0.55);
+    border-radius: 3px;
+    background: #f6efe0;
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    color: #4d463f;
+    white-space: nowrap;
+  }
+
+  .ll2-tickets-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin-top: 12px;
+  }
+
+  .ll2-ticket-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 2px;
+    width: 100%;
+    min-height: 0;
+    padding: 11px 12px 10px;
+    transform: rotate(-0.4deg);
+  }
+
+  .ll2-ticket-out {
+    transform: rotate(0.4deg);
+  }
+
+  .ll2-ticket-title {
+    grid-column: 1;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .ll2-ticket-sub {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;
+  }
+
+  .ll2-preview {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: center;
+    font-size: 11px;
+  }
+
+  .ll2-out-stamp {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: start;
+    margin-top: 4px;
+    font-size: 0.82rem;
+  }
+
+  .ll2-between {
+    padding-top: 0;
+    gap: 2px;
+  }
+
+  .ll2-bow {
+    width: 78px;
+  }
+
+  .ll2-between-note {
+    max-width: none;
+  }
+
+  .ll2-switch-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .ll2-share-toggle {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ll2-ledger {
+    padding-right: 0;
+  }
+
+  .ll2-ledger-lines p {
+    font-size: 14px;
+  }
+
+  .ll2-ledger .ll2-tape {
+    top: -11px;
+    right: 0;
+    font-size: 0.88rem;
+  }
+
+  .ll2-ledger .ll2-footer-stamp {
+    font-size: 0.88rem;
+  }
+
+  .ll2-stubs {
+    width: 100%;
+  }
+
+  .ll2-stub-btn {
+    flex: 1 1 120px;
+  }
+}
+
+@container ll2 (max-width: 280px) {
+  .ll2-prose p {
+    font-size: 1rem;
+  }
+
+  .ll2-subhead {
+    font-size: 1.55rem;
+  }
+
+  .ll2-tab {
+    padding: 4px 6px 4px 10px;
+    gap: 5px;
+    font-size: 1.02rem;
+  }
+
+  .ll2-rail-label {
+    font-size: 1.25rem;
+  }
+
+  .ll2-arrow-dash {
+    width: 26px;
+  }
+
+  .ll2-ticket-card {
+    display: block;
+  }
+
+  .ll2-ticket-title {
+    font-size: 1rem;
+  }
+
+  .ll2-ticket-sub {
+    margin-bottom: 6px;
+  }
+
+  .ll2-preview {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px 4px;
+    margin-top: 4px;
+    font-size: 11px;
+  }
+
+  .ll2-out-stamp {
+    margin-top: 6px;
+  }
+
+  .ll2-switch-row .ll2-bridge {
+    font-size: 0.96rem;
+  }
+
+  .ll2-ledger {
+    grid-template-columns: 26px minmax(0, 1fr);
+  }
+
+  .ll2-ledger-arrow {
+    width: 24px;
+  }
+
+  .ll2-ledger-lines p {
+    font-size: 13px;
+  }
+
+  .ll2-showme {
+    font-size: 0.96rem;
+  }
+
+  .ll2-status {
+    font-size: 1.06rem;
+  }
+
+  .ll2-points li {
+    font-size: 0.9rem;
+  }
+}
+
+/* ==========================================================================
+   2.1 — RMSNorm · compressor faceplate + trace sheet
+   ========================================================================== */
+
+.ll2-norm .ll2-face {
+  position: relative;
+  width: calc(100% - 32px);
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 20px 18px 14px;
+  border: 2px solid #23201c;
+  border-radius: 10px 8px 12px 9px;
+  background: #f1e9d9;
+  box-shadow: 3px 4px 0 rgba(35, 32, 28, 0.12);
+}
+
+.ll2-ear {
+  position: absolute;
+  top: 18px;
+  display: block;
+  width: 20px;
+  height: 62px;
+  border: 2px solid #23201c;
+  border-radius: 4px;
+  background: #e4d8c0;
+  z-index: 0;
+}
+
+.ll2-ear-left {
+  left: -20px;
+  border-right: 0;
+  border-radius: 6px 0 0 6px;
+}
+
+.ll2-ear-right {
+  right: -20px;
+  border-left: 0;
+  border-radius: 0 6px 6px 0;
+}
+
+.ll2-screw {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border: 1.5px solid #6e675e;
+  border-radius: 50%;
+  background: #d8ccb2;
+}
+
+.ll2-face > .ll2-tape {
+  position: absolute;
+  top: -11px;
+  left: 22px;
+  z-index: 2;
+}
+
+.ll2-face-body {
+  position: relative;
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) 112px;
+  gap: 10px 14px;
+  align-items: start;
+  min-width: 0;
+}
+
+.ll2-meter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.ll2-meter-label {
+  margin: 0 0 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+  color: #4d463f;
+}
+
+.ll2-meter-svg {
+  display: block;
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ll2-meter-tick {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  fill: #4d463f;
+}
+
+.ll2-meter-ghost {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 11px;
+  fill: #6e675e;
+}
+
+.ll2-needle {
+  transform-box: view-box;
+}
+
+.ll2-meter-stamp {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: -8px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.08rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.ll2-meter-arrow {
+  width: 24px;
+  height: 19px;
+  flex: 0 0 auto;
+  transform: rotate(4deg);
+}
+
+.ll2-mid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ll2-rocker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.ll2-mode-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px 6px 9px;
+  border: 2px solid #23201c;
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-mode-btn.ll2-active {
+  background: #fdf3d0;
+  box-shadow: inset 0 0 0 1.5px #23201c, 1px 2px 0 rgba(35, 32, 28, 0.12);
+}
+
+.ll2-mode-long {
+  display: inline;
+}
+
+.ll2-mode-short {
+  display: none;
+}
+
+.ll2-mode-underline {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  bottom: 2px;
+  width: 82%;
+  height: 6px;
+  pointer-events: none;
+}
+
+.ll2-strike {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-end;
+  align-items: center;
+  margin-top: -4px;
+  padding: 3px 6px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.ll2-strike svg {
+  position: absolute;
+  left: -3px;
+  top: 50%;
+  display: block;
+  width: calc(100% + 6px);
+  height: 16px;
+  margin-top: -8px;
+  pointer-events: none;
+}
+
+.ll2-dial {
+  margin-top: 2px;
+  min-width: 0;
+}
+
+.ll2-dial-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ll2-dial-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.06rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.ll2-dial-value {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e3f61;
+  white-space: nowrap;
+}
+
+.ll2-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ll2-knob {
+  position: relative;
+  flex: 0 0 auto;
+  width: 96px;
+  min-width: 0;
+}
+
+.ll2-knob-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.ll2-dial-tick {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  fill: #4d463f;
+}
+
+.ll2-knob-pointer {
+  transform-box: view-box;
+}
+
+.ll2-gamma-range {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.ll2-knob:focus-within .ll2-knob-svg {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 2px;
+  border-radius: 50%;
+}
+
+.ll2-dial-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ll2-dial-note {
+  max-width: 14ch;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #4d463f;
+}
+
+.ll2-dial-real {
+  margin: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-readouts {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ll2-chip {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  padding: 2px 0 3px;
+  border-bottom: 1.5px dashed rgba(35, 32, 28, 0.35);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ll2-chip-k {
+  color: #6e675e;
+}
+
+.ll2-chip-v {
+  color: #23201c;
+  font-weight: 700;
+}
+
+.ll2-mean-note {
+  display: block;
+  max-width: 15ch;
+  margin-top: 2px;
+  font-size: 0.96rem;
+  line-height: 1.15;
+  color: #4d463f;
+  transform: rotate(-2deg);
+}
+
+.ll2-face > .ll2-footer-stamp {
+  margin: 8px 4px 0;
+  text-align: right;
+  transform: rotate(-1deg);
+}
+
+.ll2-trace-sheet {
+  max-width: 560px;
+  margin: 14px auto 0;
+  min-width: 0;
+}
+
+.ll2-trace-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-bottom: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-trace {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.ll2-trace-out {
+}
+
+.ll2-probe-ring {
+}
+
+.ll2-tp-row {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(44px, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.ll2-tp-btn {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 3px;
+  border: 1.5px solid rgba(35, 32, 28, 0.65);
+  border-radius: 4px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ll2-tp-btn:hover {
+  background: #fdf6e5;
+}
+
+.ll2-tp-btn.ll2-active {
+  border-color: #2f5d8c;
+  background: #e2ecf6;
+  color: #1e3f61;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px #2f5d8c;
+}
+
+.ll2-tp-readout {
+  margin: 6px 0 0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.4;
+  color: #23201c;
+}
+
+.ll2-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.ll2-tile {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 84px;
+  min-height: 52px;
+  padding: 8px 14px;
+  border: 2px solid #23201c;
+  border-radius: 4px;
+  background: linear-gradient(#f1e9d9, #e4d8c0);
+  color: #23201c;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 1.06rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ll2-tile:hover {
+  background: linear-gradient(#f6efe0, #e9deca);
+}
+
+.ll2-tile-num {
+  display: inline-block;
+}
+
+.ll2-tile.ll2-solved {
+  border-color: #2f6b45;
+  background: linear-gradient(#e7f2e7, #cfe4d2);
+}
+
+.ll2-tile.ll2-miss {
+  outline: 2px dashed #6e675e;
+  outline-offset: 2px;
+}
+
+.ll2-tile-squiggle {
+  position: absolute;
+  top: -10px;
+  right: -8px;
+  width: 24px;
+  height: 17px;
+}
+
+.ll2-tile .ll2-stamped {
+  position: absolute;
+  top: -13px;
+  right: -8px;
+  background: #fbf7ee;
+}
+
+/* ---------- 2.1 responsive ---------- */
+
+@container ll2 (max-width: 480px) {
+  .ll2-face {
+    padding: 18px 14px 12px;
+  }
+
+  .ll2-norm .ll2-face {
+    width: calc(100% - 40px);
+  }
+
+  .ll2-face-body {
+    grid-template-columns: 190px minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .ll2-meter {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .ll2-mid {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .ll2-meter-svg {
+    width: 184px;
+  }
+
+  .ll2-readouts {
+    grid-column: 2;
+    grid-row: 2;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+  }
+
+  .ll2-chip {
+    flex: 1 1 0;
+    min-width: 0;
+    gap: 4px;
+    font-size: 0.7rem;
+  }
+
+  .ll2-mean-note {
+    flex-basis: 100%;
+    max-width: none;
+    margin-top: 0;
+  }
+
+  .ll2-trace-sheet {
+    max-width: 100%;
+  }
+
+  .ll2-tp-row {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 3px;
+  }
+
+  .ll2-tp-btn {
+    font-size: 0.68rem;
+  }
+}
+
+@container ll2 (max-width: 350px) {
+  .ll2-ear {
+    display: none;
+  }
+
+  .ll2-norm .ll2-face {
+    width: 100%;
+    padding: 18px 10px 12px;
+  }
+
+  .ll2-face-body {
+    grid-template-columns: minmax(0, 170px) minmax(0, 1fr);
+    grid-template-areas:
+      "meter rocker"
+      "dial readouts"
+      "dial strike";
+    gap: 8px 10px;
+  }
+
+  .ll2-mid {
+    display: contents;
+  }
+
+  .ll2-meter {
+    grid-area: meter;
+  }
+
+  .ll2-meter-svg {
+    width: 100%;
+  }
+
+  .ll2-rocker {
+    grid-area: rocker;
+    grid-template-columns: 1fr;
+    align-self: start;
+  }
+
+  .ll2-strike {
+    grid-area: strike;
+    justify-self: start;
+    align-self: start;
+    margin-top: -2px;
+  }
+
+  .ll2-dial {
+    grid-area: dial;
+    align-self: start;
+    margin-top: 0;
+  }
+
+  .ll2-dial-row {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .ll2-knob {
+    width: 104px;
+  }
+
+  .ll2-dial-notes {
+    flex-basis: 100%;
+    align-items: center;
+    text-align: center;
+  }
+
+  .ll2-dial-note {
+    max-width: none;
+  }
+
+  .ll2-readouts {
+    grid-area: readouts;
+    flex-direction: column;
+    align-items: stretch;
+    align-self: center;
+    gap: 4px;
+  }
+
+  .ll2-chip {
+    flex: none;
+  }
+
+  .ll2-mean-note {
+    flex-basis: auto;
+    text-align: left;
+  }
+
+  .ll2-tp-row {
+    grid-template-columns: repeat(4, minmax(60px, 1fr));
+    gap: 6px;
+  }
+
+  .ll2-tp-btn {
+    font-size: 0.78rem;
+  }
+
+  .ll2-tp-readout {
+    font-size: 13px;
+  }
+}
+
+@container ll2 (max-width: 280px) {
+  .ll2-face-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .ll2-meter {
+    align-self: center;
+    width: 240px;
+    max-width: 100%;
+  }
+
+  .ll2-meter-svg {
+    width: 220px;
+    max-width: 100%;
+  }
+
+  .ll2-meter-label {
+    font-size: 0.88rem;
+  }
+
+  .ll2-rocker {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    order: 2;
+  }
+
+  .ll2-mode-btn {
+    min-height: 44px;
+    padding: 4px 4px 8px;
+    font-size: 0.98rem;
+  }
+
+  .ll2-mode-long {
+    display: none;
+  }
+
+  .ll2-mode-short {
+    display: inline;
+  }
+
+  .ll2-strike {
+    order: 3;
+    align-self: flex-end;
+  }
+
+  .ll2-dial {
+    order: 4;
+    align-self: stretch;
+  }
+
+  .ll2-readouts {
+    order: 5;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 4px;
+  }
+
+  .ll2-chip {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    padding: 2px 2px 3px;
+    font-size: 12px;
+    white-space: normal;
+  }
+
+  .ll2-mean-note {
+    flex-basis: 100%;
+    font-size: 0.9rem;
+  }
+
+  .ll2-face > .ll2-tape {
+    left: 8px;
+    font-size: 0.84rem;
+  }
+
+  .ll2-face > .ll2-footer-stamp {
+    font-size: 0.84rem;
+  }
+
+  .ll2-trace-legend {
+    font-size: 0.85rem;
+  }
+
+  .ll2-tp-row {
+    grid-template-columns: repeat(4, minmax(62px, 1fr));
+  }
+
+  .ll2-tp-readout {
+    font-size: 12px;
+  }
+
+  .ll2-tiles {
+    gap: 8px;
+  }
+
+  .ll2-tile {
+    flex: 1 1 60px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 8px 8px;
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   2.2 — RoPE · radio-room listening desk
+   ========================================================================== */
+
+.ll2-desk {
+  max-width: 608px;
+  margin-left: auto;
+  margin-right: auto;
+  min-width: 0;
+}
+
+.ll2-top-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 74px 64px;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ll2-rope .ll2-formula {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 6px 11px 7px;
+  border-left: 2px dashed rgba(110, 103, 94, 0.35);
+  border-right: 2px dashed rgba(110, 103, 94, 0.35);
+  border-radius: 3px;
+  background: #f6efe0;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.4deg);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.ll2-formula-main {
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.ll2-formula-sub {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-formula-theta {
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #2f5d8c;
+}
+
+.ll2-rosette-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+}
+
+.ll2-rosette {
+  display: block;
+  flex: 0 0 auto;
+  width: 62px;
+  height: 62px;
+}
+
+.ll2-rosette-spoke {
+  transform-origin: 40px 40px;
+  transform-box: view-box;
+}
+
+.ll2-rosette-label {
+  max-width: none;
+  font-size: 0.88rem;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.ll2-brake {
+  display: block;
+  justify-self: end;
+  width: 58px;
+  height: auto;
+  opacity: 0.82;
+}
+
+.ll2-platters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1fr);
+  align-items: start;
+  gap: 4px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.ll2-plat-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.ll2-plat-head {
+  width: 100%;
+  margin-bottom: 2px;
+  text-align: center;
+}
+
+.ll2-plat-title {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.18rem;
+  line-height: 1.1;
+}
+
+.ll2-plat-q .ll2-plat-title {
+  color: #2f5d8c;
+}
+
+.ll2-plat-k .ll2-plat-title {
+  color: #c8462f;
+}
+
+.ll2-plat-disc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 180px;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.ll2-plat-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ll2-t45 {
+  display: none;
+}
+
+.ll2-spoke {
+  transform-origin: 100px 100px;
+  transform-box: view-box;
+}
+
+.ll2-deg-label {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  fill: #4d463f;
+}
+
+.ll2-spoke-label {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 8px;
+  fill: #6e675e;
+  pointer-events: none;
+}
+
+.ll2-spoke-label.ll2-i0 {
+  fill: #2f5d8c;
+  font-weight: 700;
+}
+
+.ll2-plat-k .ll2-spoke-label.ll2-i0 {
+  fill: #c8462f;
+}
+
+.ll2-spindle-label {
+  margin-top: 2px;
+  padding: 0 4px;
+  background: #fbf7ee;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.ll2-rad-note {
+  margin-top: 2px;
+  max-width: 16ch;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  text-align: center;
+}
+
+.ll2-link-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-width: 0;
+  padding-top: 42px;
+}
+
+.ll2-linkage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ll2-gap-svg {
+  display: block;
+  width: 100%;
+  height: 14px;
+  overflow: visible;
+}
+
+.ll2-gap-label {
+  padding: 0 5px 1px;
+  border-radius: 3px;
+  background: #f6efe0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #4d463f;
+  white-space: nowrap;
+  transform: rotate(-2deg);
+}
+
+.ll2-bracket-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  max-width: 400px;
+  margin: 2px auto 0;
+  min-width: 0;
+}
+
+.ll2-bracket {
+  display: block;
+  flex: 0 1 200px;
+  width: 200px;
+  max-width: 55%;
+  height: 14px;
+}
+
+.ll2-bracket-row .margin-note {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.ll2-seat-controls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.ll2-seat-ctl {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ll2-seat-stamp {
+  padding: 1px 7px 2px;
+  border-bottom: 1.5px dashed rgba(47, 93, 140, 0.55);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #1e3f61;
+  white-space: nowrap;
+}
+
+.ll2-seat-ctl:nth-child(2) .ll2-seat-stamp {
+  border-bottom-color: rgba(200, 70, 47, 0.55);
+  color: #a43b27;
+}
+
+.ll2-seat-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+
+.ll2-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 2px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-step-btn:disabled {
+  opacity: 0.38;
+  box-shadow: none;
+}
+
+.ll2-slider-wrap {
+  min-width: 0;
+}
+
+.ll2-slider-wrap label,
+.ll2-slider-wrap output {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.1;
+}
+
+.ll2-slider-wrap > div:last-child {
+  font-size: 0.78rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.ll2-slider-wrap input[type="range"] {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  margin: 0;
+  accent-color: #2f5d8c;
+}
+
+.ll2-theta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.ll2-theta-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 5px 16px 10px;
+  border: 2px solid #23201c;
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.08);
+}
+
+.ll2-theta-btn.ll2-active {
+  border-color: #2f5d8c;
+  background: #e2ecf6;
+  color: #1e3f61;
+  font-weight: 700;
+}
+
+.ll2-theta-eq {
+  white-space: pre;
+}
+
+.ll2-theta-under {
+  position: absolute;
+  left: 8%;
+  bottom: 1px;
+  width: 84%;
+  height: 6px;
+  pointer-events: none;
+}
+
+.ll2-readout-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 10px;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.ll2-readout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 8px;
+  min-width: 0;
+  padding: 5px 2px;
+  border-top: 1.5px dashed rgba(35, 32, 28, 0.4);
+  border-bottom: 1.5px dashed rgba(35, 32, 28, 0.4);
+}
+
+.ll2-ro-item {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.ll2-ro-gap {
+  color: #23201c;
+  font-weight: 600;
+}
+
+.ll2-ro-dot {
+  color: #1e3f61;
+  font-weight: 700;
+}
+
+.ll2-ro-ang {
+  color: #4d463f;
+}
+
+.ll2-ro-sep {
+  color: #9a7b3f;
+  font-size: 0.9rem;
+}
+
+.ll2-ro-side {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.ll2-ro-arrow {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 15px;
+}
+
+.ll2-same-gap-note {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.ll2-desk-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 12px;
+  margin-top: 8px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: #6e675e;
+}
+
+.ll2-desk-foot .ll2-footer-stamp {
+  font-size: 0.92rem;
+}
+
+.ll2-pins {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 2px;
+}
+
+.ll2-pin {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 88px;
+  min-height: 48px;
+  padding: 7px 14px 8px;
+  border: 2px solid #23201c;
+  border-radius: 20px 20px 8px 8px;
+  background: linear-gradient(#f6efe0, #e8dcc2);
+  color: #23201c;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.ll2-pin-head {
+  display: block;
+  width: 18px;
+  height: 18px;
+  border: 2px solid #6e675e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fffdf7, #d9cfb8 58%, #9a7b3f);
+}
+
+.ll2-pin-label {
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.ll2-pin.ll2-miss {
+  outline: 2.5px dashed #6e675e;
+  outline-offset: 2px;
+}
+
+.ll2-pin.ll2-solved {
+  border-color: #2f6b45;
+  background: linear-gradient(#e7f2e7, #cfe4d2);
+}
+
+.ll2-pin .ll2-stamped {
+  position: absolute;
+  top: -14px;
+  right: -8px;
+  background: #fbf7ee;
+}
+
+/* ---------- 2.2 responsive ---------- */
+
+@container ll2 (max-width: 480px) {
+  .ll2-top-line {
+    grid-template-columns: minmax(0, 1fr) 60px 52px;
+    gap: 6px;
+  }
+
+  .ll2-formula-main {
+    font-size: 0.84rem;
+  }
+
+  .ll2-formula-sub {
+    font-size: 0.88rem;
+  }
+
+  .ll2-rosette {
+    width: 52px;
+    height: 52px;
+  }
+
+  .ll2-brake {
+    width: 48px;
+  }
+
+  .ll2-plat-disc {
+    width: 155px;
+  }
+
+  .ll2-platters {
+    grid-template-columns: minmax(0, 1fr) 62px minmax(0, 1fr);
+  }
+
+  .ll2-link-col {
+    padding-top: 38px;
+  }
+
+  .ll2-gap-label {
+    font-size: 0.9rem;
+  }
+
+  .ll2-ro-ang {
+    flex-basis: 100%;
+  }
+
+  .ll2-ro-side {
+    margin-left: 0;
+  }
+}
+
+@container ll2 (max-width: 350px) {
+  .ll2-top-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px 8px;
+  }
+
+  .ll2-rope .ll2-formula {
+    flex: 1 1 100%;
+  }
+
+  .ll2-rosette-wrap {
+    justify-content: flex-start;
+  }
+
+  .ll2-brake {
+    margin-left: auto;
+  }
+
+  .ll2-platters {
+    grid-template-columns: minmax(0, 1fr) 46px minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ll2-plat-disc {
+    width: 136px;
+  }
+
+  .ll2-plat-title {
+    font-size: 1.05rem;
+  }
+
+  .ll2-t30 {
+    display: none;
+  }
+
+  .ll2-t45 {
+    display: inline;
+  }
+
+  .ll2-link-col {
+    padding-top: 34px;
+  }
+
+  .ll2-gap-svg {
+    height: 12px;
+  }
+
+  .ll2-gap-label {
+    padding: 0 2px;
+    font-size: 0.84rem;
+  }
+
+  .ll2-seat-controls {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .ll2-seat-ctl {
+    align-items: stretch;
+  }
+
+  .ll2-seat-stamp {
+    align-self: flex-start;
+  }
+
+  .ll2-theta-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 5px 6px 10px;
+    font-size: 0.8rem;
+  }
+
+  .ll2-readout {
+    width: 100%;
+  }
+
+  .ll2-ro-item {
+    font-size: 0.82rem;
+  }
+
+  .ll2-ro-ang {
+    white-space: normal;
+    font-size: 13px;
+  }
+
+  .ll2-bracket-row {
+    margin-top: 4px;
+  }
+
+  .ll2-pins {
+    gap: 10px;
+  }
+}
+
+@container ll2 (max-width: 280px) {
+  .ll2-formula-main {
+    font-size: 12px;
+  }
+
+  .ll2-formula-sub {
+    font-size: 0.85rem;
+  }
+
+  .ll2-formula-theta {
+    font-size: 0.78rem;
+  }
+
+  .ll2-platters {
+    grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .ll2-plat-disc {
+    width: 116px;
+  }
+
+  .ll2-plat-title {
+    font-size: 0.98rem;
+  }
+
+  .ll2-deg-90,
+  .ll2-deg-270 {
+    display: none;
+  }
+
+  .ll2-spoke-label {
+    font-size: 6.5px;
+  }
+
+  .ll2-deg-label {
+    font-size: 7.5px;
+  }
+
+  .ll2-spindle-label {
+    font-size: 0.68rem;
+  }
+
+  .ll2-rad-note {
+    font-size: 0.86rem;
+    max-width: 12ch;
+  }
+
+  .ll2-link-col {
+    padding-top: 54px;
+  }
+
+  .ll2-gap-svg {
+    display: none;
+  }
+
+  .ll2-gap-label {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.64rem;
+    padding: 1px 2px;
+    border-left: 1.5px dashed rgba(154, 123, 63, 0.7);
+    border-right: 1.5px dashed rgba(154, 123, 63, 0.7);
+    border-radius: 0;
+  }
+
+  .ll2-bracket-row {
+    font-size: 0.9rem;
+  }
+
+  .ll2-bracket-row .margin-note {
+    font-size: 0.9rem;
+  }
+
+  .ll2-seat-row {
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    gap: 4px;
+  }
+
+  .ll2-slider-wrap label,
+  .ll2-slider-wrap output {
+    font-size: 0.86rem;
+  }
+
+  .ll2-slider-wrap > div:last-child {
+    font-size: 0.7rem;
+  }
+
+  .ll2-theta-eq {
+    display: none;
+  }
+
+  .ll2-theta-btn {
+    font-size: 0.78rem;
+    padding: 5px 4px 9px;
+  }
+
+  .ll2-readout {
+    padding: 4px 0;
+    gap: 2px 6px;
+  }
+
+  .ll2-ro-gap,
+  .ll2-ro-dot {
+    font-size: 14px;
+  }
+
+  .ll2-ro-ang {
+    font-size: 12px;
+  }
+
+  .ll2-ro-sep {
+    font-size: 0.8rem;
+  }
+
+  .ll2-ro-side {
+    flex-basis: 100%;
+  }
+
+  .ll2-same-gap-note {
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .ll2-desk-foot {
+    font-size: 0.88rem;
+  }
+
+  .ll2-pin {
+    flex: 1 1 74px;
+    min-width: 0;
+    padding: 6px 8px 8px;
+    font-size: 0.78rem;
+  }
+}
+
+/* ==========================================================================
+   2.3 — Residual · breakwater rope + controls
+   ========================================================================== */
+
+.ll2-residual .ll2-stage {
+  max-width: 608px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.ll2-res-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 236px);
+  align-items: start;
+  gap: 18px;
+  min-width: 0;
+}
+
+.ll2-rope-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding-left: 46px;
+}
+
+.ll2-rope-arrow-note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  margin: 0 0 2px -2px;
+  min-width: 0;
+}
+
+.ll2-rope-arrow-note .margin-note {
+  max-width: none;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.ll2-rope-arrow-svg {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 34px;
+}
+
+.ll2-anchor-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: -46px;
+  padding: 2px 0;
+}
+
+.ll2-anchor-gutter {
+  display: flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  z-index: 2;
+}
+
+.ll2-anchor-ring {
+  display: block;
+  width: 38px;
+  height: 38px;
+}
+
+.ll2-anchor-tag {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 7px;
+  min-width: 0;
+}
+
+.ll2-anchor-text {
+  padding: 2px 6px 3px;
+  border: 1.5px solid rgba(35, 32, 28, 0.42);
+  border-radius: 3px;
+  background: #f6efe0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.25;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.ll2-detached {
+  display: inline-block;
+  padding: 1px 6px 2px;
+  border: 1.8px solid #c8462f;
+  border-radius: 3px;
+  background: rgba(251, 247, 238, 0.72);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: #a43b27;
+  transform: rotate(-2deg);
+}
+
+.ll2-x0-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.1;
+  color: #2f6b45;
+}
+
+.ll2-anchor-row.ll2-ghost .ll2-anchor-gutter,
+.ll2-anchor-row.ll2-ghost .ll2-anchor-text {
+  opacity: 0.42;
+}
+
+.ll2-replace-note {
+  margin: 2px 0 2px -40px;
+  max-width: 30ch;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: #4d463f;
+  transform: rotate(-1deg);
+}
+
+.ll2-rope-seg {
+  position: relative;
+  flex: 0 0 auto;
+  height: 30px;
+  margin-left: -46px;
+  padding-left: 46px;
+  min-width: 0;
+}
+
+.ll2-rope-piece {
+  position: absolute;
+  left: 15px;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(58deg, #23201c 0 3px, #464038 3px 5px);
+  box-shadow: 1px 0 0 rgba(35, 32, 28, 0.25);
+}
+
+.ll2-rope-piece.ll2-upper {
+  bottom: auto;
+  height: 44%;
+}
+
+.ll2-rope-piece.ll2-lower {
+  top: auto;
+  height: 44%;
+}
+
+.ll2-rope-piece.ll2-ghost {
+  opacity: 0.3;
+}
+
+.ll2-rope-seg.ll2-ghost {
+  opacity: 0.3;
+}
+
+.ll2-cut-mark {
+  position: absolute;
+  left: 4px;
+  top: 50%;
+  display: block;
+  width: 32px;
+  height: 20px;
+  margin-top: -10px;
+  background: #fbf7ee;
+  z-index: 2;
+}
+
+.ll2-cut-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ll2-station-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 48px;
+  margin-left: -46px;
+  padding: 2px 0;
+}
+
+.ll2-station-row.ll2-ghost {
+  opacity: 0.38;
+}
+
+.ll2-carabiner-wrap {
+  display: flex;
+  flex: 0 0 46px;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  z-index: 2;
+}
+
+.ll2-carabiner {
+  display: block;
+  width: 34px;
+  height: 45px;
+  overflow: visible;
+}
+
+.ll2-station-row:not(.ll2-clipped) .ll2-carabiner {
+  opacity: 0.72;
+}
+
+.ll2-station-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ll2-station-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1.1;
+  color: #4d463f;
+}
+
+.ll2-woven-tag {
+  position: relative;
+  display: inline-block;
+  align-self: flex-start;
+  max-width: 100%;
+  padding: 3px 8px 4px;
+  border: 1.5px solid;
+  border-radius: 3px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-woven-tag::before {
+  content: "";
+  position: absolute;
+  left: -8px;
+  top: 50%;
+  width: 7px;
+  border-top: 1.5px dashed #9a7b3f;
+}
+
+.ll2-tag-blue {
+  border-color: #2f5d8c;
+  background: #e2ecf6;
+  color: #1e3f61;
+}
+
+.ll2-tag-red {
+  border-color: #c8462f;
+  background: #f8e2dc;
+  color: #8e2f1e;
+}
+
+.ll2-flag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-left: -42px;
+  padding-top: 4px;
+}
+
+.ll2-knot {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 22px;
+}
+
+.ll2-flag-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ll2-finish {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.2;
+  color: #23201c;
+}
+
+.ll2-finish-flag {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+}
+
+.ll2-foot-flag {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.ll2-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ll2-mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.ll2-mode-choice {
+  min-height: 44px;
+  padding: 4px 6px;
+  border: 2px solid #23201c;
+  border-radius: 6px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.ll2-mode-choice.ll2-active {
+  background: #fdf3d0;
+  box-shadow: inset 0 0 0 1.5px #23201c, 1px 2px 0 rgba(35, 32, 28, 0.12);
+}
+
+.ll2-depth {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  min-width: 0;
+}
+
+.ll2-depth-btns {
+  display: flex;
+  flex: 1 1 100%;
+  gap: 6px;
+}
+
+.ll2-depth-btn {
+  flex: 1 1 0;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1.5px solid rgba(35, 32, 28, 0.7);
+  border-radius: 5px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ll2-depth-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.ll2-depth .ll2-ticks {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ll2-step-tick {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1.5px solid rgba(35, 32, 28, 0.7);
+  border-radius: 50%;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ll2-step-tick.ll2-active {
+  border-color: #23201c;
+  background: #23201c;
+  color: #fbf7ee;
+}
+
+.ll2-stepcount {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  color: #4d463f;
+  white-space: nowrap;
+}
+
+.ll2-dial-readout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.ll2-meter-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.ll2-health-dial {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 140px;
+  max-width: 100%;
+}
+
+.ll2-health-svg {
+  display: block;
+  width: 140px;
+  max-width: 100%;
+  height: auto;
+}
+
+.ll2-health-tick {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 9px;
+  fill: #4d463f;
+}
+
+.ll2-health-ghost {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 10px;
+  fill: #6e675e;
+}
+
+.ll2-health-stamp {
+  margin: -8px 0 0;
+  padding: 1px 7px 2px;
+  border-bottom: 1.5px dashed rgba(35, 32, 28, 0.45);
+  background: rgba(251, 247, 238, 0.7);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.ll2-health-caption {
+  margin: 4px 0 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+  text-align: center;
+}
+
+.ll2-res-readout {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+}
+
+.ll2-norm-readout {
+  margin: 0 0 2px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+  color: #23201c;
+}
+
+.ll2-residual .ll2-formula {
+  display: block;
+  margin: 0;
+  padding: 3px 6px 4px;
+  border-radius: 3px;
+  background: #f6efe0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #1e3f61;
+  overflow-wrap: anywhere;
+}
+
+.ll2-controls > .ll2-footer-stamp {
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+.ll2-loop-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.ll2-gear-loop {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 46px;
+  margin-top: 4px;
+}
+
+.ll2-strips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ll2-strip {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 52px;
+  padding: 6px 11px 7px;
+  border: 2px solid #23201c;
+  border-radius: 3px;
+  background:
+    repeating-linear-gradient(90deg, rgba(110, 103, 94, 0.12) 0 1px, transparent 1px 4px),
+    #e8dcc2;
+  color: #23201c;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.ll2-strip-num {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.ll2-strip-expr {
+  max-width: 100%;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ll2-strip.ll2-miss {
+  outline: 2.5px dashed #6e675e;
+  outline-offset: 2px;
+}
+
+.ll2-strip.ll2-solved {
+  border-color: #2f6b45;
+  background:
+    repeating-linear-gradient(90deg, rgba(47, 107, 69, 0.14) 0 1px, transparent 1px 4px),
+    #d5e8d8;
+}
+
+.ll2-strip .ll2-stamped {
+  position: absolute;
+  top: -13px;
+  right: -6px;
+  background: #fbf7ee;
+}
+
+/* ---------- 2.3 responsive ---------- */
+
+@container ll2 (max-width: 480px) {
+  .ll2-res-grid {
+    grid-template-columns: minmax(0, 250px) minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .ll2-rope-panel {
+    padding-left: 42px;
+  }
+
+  .ll2-rope-seg {
+    margin-left: -42px;
+    padding-left: 42px;
+    height: 26px;
+  }
+
+  .ll2-rope-piece {
+    left: 13px;
+  }
+
+  .ll2-anchor-row,
+  .ll2-station-row {
+    margin-left: -42px;
+  }
+
+  .ll2-anchor-gutter,
+  .ll2-carabiner-wrap {
+    flex-basis: 42px;
+    width: 42px;
+  }
+
+  .ll2-replace-note {
+    margin-left: -38px;
+  }
+
+  .ll2-flag-row {
+    margin-left: -38px;
+  }
+
+  .ll2-woven-tag {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ll2-health-dial,
+  .ll2-health-svg {
+    width: 120px;
+  }
+
+  .ll2-mode-choice {
+    font-size: 0.9rem;
+    padding: 4px 3px;
+  }
+
+  .ll2-residual .ll2-formula {
+    font-size: 0.72rem;
+  }
+}
+
+@container ll2 (max-width: 350px) {
+  .ll2-res-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .ll2-rope-panel {
+    padding-left: 54px;
+  }
+
+  .ll2-rope-arrow-note {
+    margin-left: 0;
+  }
+
+  .ll2-rope-arrow-note .margin-note {
+    font-size: 0.94rem;
+  }
+
+  .ll2-anchor-row,
+  .ll2-station-row,
+  .ll2-rope-seg {
+    margin-left: -54px;
+  }
+
+  .ll2-rope-seg {
+    padding-left: 54px;
+    height: 16px;
+  }
+
+  .ll2-rope-piece {
+    left: 31px;
+    width: 10px;
+  }
+
+  .ll2-anchor-gutter,
+  .ll2-carabiner-wrap {
+    flex-basis: 54px;
+    width: 54px;
+  }
+
+  .ll2-anchor-ring {
+    width: 32px;
+    height: 32px;
+  }
+
+  .ll2-carabiner {
+    width: 30px;
+    height: 40px;
+  }
+
+  .ll2-station-row {
+    min-height: 40px;
+    padding: 1px 0;
+  }
+
+  .ll2-station-label {
+    font-size: 0.9rem;
+  }
+
+  .ll2-woven-tag {
+    font-size: 0.72rem;
+    padding: 2px 6px 3px;
+  }
+
+  .ll2-replace-note {
+    margin-left: -46px;
+  }
+
+  .ll2-flag-row {
+    margin-left: -48px;
+    padding-top: 2px;
+  }
+
+  .ll2-controls {
+    gap: 8px;
+  }
+
+  .ll2-mode-switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ll2-mode-choice {
+    font-size: 0.96rem;
+    padding: 4px 6px;
+  }
+
+  .ll2-depth {
+    flex-wrap: nowrap;
+  }
+
+  .ll2-depth-btns {
+    flex: 0 0 auto;
+  }
+
+  .ll2-depth-btn {
+    flex: 0 0 auto;
+    min-width: 44px;
+    padding: 0 8px;
+  }
+
+  .ll2-stepcount {
+    margin-left: auto;
+  }
+
+  .ll2-dial-readout {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 14px;
+  }
+
+  .ll2-res-readout {
+    display: contents;
+  }
+
+  .ll2-norm-readout {
+    align-self: center;
+    margin: 0;
+    font-size: 0.88rem;
+  }
+
+  .ll2-residual .ll2-formula {
+    flex: 1 1 100%;
+    font-size: 0.76rem;
+  }
+
+  .ll2-loop-row {
+    gap: 8px;
+  }
+}
+
+@container ll2 (max-width: 280px) {
+  .ll2-prose p {
+    font-size: 1rem;
+  }
+
+  .ll2-residual .ll2-subhead {
+    font-size: 1.55rem;
+  }
+
+  .ll2-rope-panel {
+    padding-left: 46px;
+  }
+
+  .ll2-anchor-row,
+  .ll2-station-row,
+  .ll2-rope-seg {
+    margin-left: -46px;
+  }
+
+  .ll2-rope-seg {
+    padding-left: 46px;
+  }
+
+  .ll2-rope-piece {
+    left: 21px;
+  }
+
+  .ll2-anchor-gutter,
+  .ll2-carabiner-wrap {
+    flex-basis: 46px;
+    width: 46px;
+  }
+
+  .ll2-anchor-tag {
+    max-width: 200px;
+  }
+
+  .ll2-anchor-text {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .ll2-replace-note {
+    margin-left: -40px;
+    font-size: 0.92rem;
+  }
+
+  .ll2-station-body {
+    max-width: 205px;
+  }
+
+  .ll2-woven-tag {
+    width: 100%;
+    font-size: 12px;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .ll2-flag-row {
+    margin-left: -40px;
+  }
+
+  .ll2-foot-flag {
+    font-size: 0.84rem;
+  }
+
+  .ll2-mode-switch {
+    grid-template-columns: 1fr;
+  }
+
+  .ll2-mode-choice {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .ll2-depth {
+    flex-wrap: wrap;
+  }
+
+  .ll2-depth-btns {
+    flex: 1 1 100%;
+  }
+
+  .ll2-depth-btn {
+    flex: 1 1 0;
+  }
+
+  .ll2-dial-readout {
+    flex-direction: column;
+    flex-wrap: nowrap;
+  }
+
+  .ll2-health-dial,
+  .ll2-health-svg {
+    width: 130px;
+  }
+
+  .ll2-res-readout {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+  }
+
+  .ll2-residual .ll2-formula {
+    width: 100%;
+    font-size: 12px;
+  }
+
+  .ll2-loop-row {
+    gap: 6px;
+  }
+
+  .ll2-gear-loop {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 40px;
+  }
+
+  .ll2-strips {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ll2-strip {
+    width: 100%;
+  }
+
+  .ll2-strip-expr {
+    font-size: 0.78rem;
+  }
+
+  .ll2-strip .ll2-stamped {
+    font-size: 0.78rem;
+  }
+
+  .ll2-check-prompt {
+    font-size: 0.96rem;
+  }
+
+  .ll2-status {
+    font-size: 1.06rem;
+  }
+}
+
+/* ---------- Small shared prose adjustments ---------- */
+
+@container ll2 (max-width: 350px) {
+  .ll2-prose p {
+    font-size: 1.02rem;
+  }
+
+  .ll2-points li {
+    font-size: 0.92rem;
+  }
+}
+
+/* ==========================================================================
+   Motion — everything below is gated on prefers-reduced-motion: no-preference
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .ll2-tab {
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  }
+
+  .ll2-stub-btn {
+    transition: background-color 140ms ease, transform 140ms ease;
+  }
+
+  .ll2-ticket-card {
+    animation: ll2-ticket-in 180ms ease-out both;
+  }
+
+  .ll2-bow {
+    animation: ll2-bow-in 160ms ease-out both;
+  }
+
+  .ll2-mode-btn {
+    transition: background-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .ll2-needle {
+    transition: transform 180ms ease-out;
+  }
+
+  .ll2-knob-pointer {
+    transition: transform 180ms ease-out;
+  }
+
+  .ll2-trace-out {
+    transition: d 180ms ease-out;
+  }
+
+  .ll2-probe-ring {
+    transition: transform 120ms ease-out;
+  }
+
+  .ll2-tp-btn {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ll2-tile {
+    transition: background-color 140ms ease, border-color 140ms ease, transform 140ms ease;
+  }
+
+  .ll2-spoke {
+    transition: transform 160ms ease-out;
+  }
+
+  .ll2-spoke-thin {
+    transition: transform 160ms ease-out;
+  }
+
+  .ll2-rope[data-move="theta"] .ll2-spoke-thin {
+    transition-duration: 200ms;
+  }
+
+  .ll2-rosette-spoke {
+    transition: transform 200ms ease-out;
+  }
+
+  .ll2-theta-btn {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ll2-pin {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ll2-anchor-row {
+    transition: opacity 160ms ease;
+  }
+
+  .ll2-rope-piece,
+  .ll2-rope-seg {
+    transition: opacity 160ms ease;
+  }
+
+  .ll2-share-toggle button[role="switch"] {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  .ll2-share-toggle button[role="switch"] > span {
+    transition: transform 160ms ease-out;
+  }
+
+  .ll2-station-row {
+    transition: opacity 160ms ease;
+  }
+
+  .ll2-mode-choice {
+    transition: background-color 140ms ease, box-shadow 140ms ease;
+  }
+
+  .ll2-depth-btn {
+    transition: background-color 140ms ease;
+  }
+
+  .ll2-step-tick {
+    transition: background-color 140ms ease, color 140ms ease;
+  }
+
+  .ll2-health-needle {
+    transition: transform 200ms ease-out;
+  }
+
+  .ll2-strip {
+    transition: background-color 140ms ease, border-color 140ms ease;
+  }
+
+  @keyframes ll2-ticket-in {
+    from {
+      opacity: 0;
+      translate: 0 -10px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes ll2-bow-in {
+    from {
+      opacity: 0;
+      transform: scale(0.86);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}
+
+
+
+

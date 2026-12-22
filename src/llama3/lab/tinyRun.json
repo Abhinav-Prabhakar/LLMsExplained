@@ -1,0 +1,368 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "hidden_size": 176,
+    "rope_theta": 500000,
+    "params": 125248
+  },
+  "corpus": "the harbor at dawn was quiet.\nthe harbor at dawn was quiet and gray.\nthe harbor at dawn was quiet.\nthe boats slept under a pale sky.\nthe harbor at dawn was quiet.\nthe water was still and the wind was low.\nthe harbor at dawn was quiet.\nthe gulls woke slowly over the cold bay.\nthe harbor at dawn was quiet.\nthe harbor at dawn was calm.\nthe harbor at dawn was quiet.\nthe lanterns went out one by one.\nthe harbor at dawn was quiet.\nthe harbor at dawn was still.\nthe harbor at dawn was quiet.\na bell rang far away across the water.\nthe harbor at dawn was quiet.\nthe harbor at dawn was empty.\nthe harbor at dawn was quiet.\nthe old pier waited in the mist.\nthe harbor at dawn was quiet.\nthe harbor at dawn was bright.\nthe harbor at dawn was quiet.\nthe town was asleep and the road was bare.\nthe harbor at dawn was quiet.\nthe harbor at dawn was loud with gulls.\nthe harbor at dawn was quiet.\nthe harbor at dawn was quiet, and the boats slept.\nthe harbor at dawn was quiet.\nthe tide came in without a sound.\nthe harbor at dawn was quiet.\nthe harbor at dawn was quiet.\n",
+  "prompt": "the harbor at dawn was",
+  "loss_steps": [
+    [
+      0,
+      5.505625
+    ],
+    [
+      10,
+      4.86757
+    ],
+    [
+      20,
+      3.759428
+    ],
+    [
+      30,
+      2.636779
+    ],
+    [
+      40,
+      1.818115
+    ],
+    [
+      50,
+      1.215996
+    ],
+    [
+      60,
+      0.829993
+    ],
+    [
+      70,
+      0.621362
+    ],
+    [
+      80,
+      0.459204
+    ],
+    [
+      90,
+      0.334672
+    ],
+    [
+      100,
+      0.251663
+    ],
+    [
+      110,
+      0.219602
+    ],
+    [
+      120,
+      0.185939
+    ],
+    [
+      130,
+      0.170966
+    ],
+    [
+      140,
+      0.165976
+    ],
+    [
+      150,
+      0.131077
+    ],
+    [
+      160,
+      0.142902
+    ],
+    [
+      170,
+      0.132898
+    ],
+    [
+      175,
+      0.12538
+    ],
+    [
+      180,
+      0.132109
+    ],
+    [
+      190,
+      0.12483
+    ],
+    [
+      200,
+      0.122823
+    ],
+    [
+      210,
+      0.10928
+    ],
+    [
+      220,
+      0.118354
+    ],
+    [
+      230,
+      0.112221
+    ],
+    [
+      240,
+      0.112479
+    ],
+    [
+      250,
+      0.111074
+    ],
+    [
+      260,
+      0.109484
+    ],
+    [
+      270,
+      0.101197
+    ],
+    [
+      280,
+      0.103531
+    ],
+    [
+      290,
+      0.103456
+    ],
+    [
+      300,
+      0.099694
+    ],
+    [
+      310,
+      0.090168
+    ],
+    [
+      320,
+      0.093347
+    ],
+    [
+      330,
+      0.091176
+    ],
+    [
+      340,
+      0.092895
+    ],
+    [
+      350,
+      0.092473
+    ],
+    [
+      360,
+      0.091501
+    ],
+    [
+      370,
+      0.086309
+    ],
+    [
+      380,
+      0.085963
+    ],
+    [
+      390,
+      0.085664
+    ],
+    [
+      400,
+      0.084815
+    ],
+    [
+      410,
+      0.085933
+    ],
+    [
+      420,
+      0.085787
+    ],
+    [
+      430,
+      0.088496
+    ],
+    [
+      440,
+      0.085499
+    ],
+    [
+      450,
+      0.081224
+    ],
+    [
+      460,
+      0.081548
+    ],
+    [
+      470,
+      0.082498
+    ],
+    [
+      480,
+      0.082753
+    ],
+    [
+      490,
+      0.084064
+    ],
+    [
+      500,
+      0.089289
+    ],
+    [
+      510,
+      0.085651
+    ],
+    [
+      520,
+      0.082409
+    ],
+    [
+      525,
+      0.082009
+    ],
+    [
+      530,
+      0.080993
+    ],
+    [
+      540,
+      0.079173
+    ],
+    [
+      550,
+      0.076126
+    ],
+    [
+      560,
+      0.077188
+    ],
+    [
+      570,
+      0.079519
+    ],
+    [
+      580,
+      0.079286
+    ],
+    [
+      590,
+      0.079427
+    ],
+    [
+      600,
+      0.07919
+    ],
+    [
+      610,
+      0.076137
+    ],
+    [
+      620,
+      0.074633
+    ],
+    [
+      630,
+      0.076422
+    ],
+    [
+      640,
+      0.077054
+    ],
+    [
+      650,
+      0.075836
+    ],
+    [
+      660,
+      0.075526
+    ],
+    [
+      670,
+      0.075544
+    ],
+    [
+      680,
+      0.074072
+    ],
+    [
+      690,
+      0.072484
+    ],
+    [
+      700,
+      0.070651
+    ]
+  ],
+  "checkpoints": [
+    {
+      "step": 0,
+      "loss": 5.505625,
+      "sample": "the harbor at dawn was·9k�\"0·9u·^T�·�c$��· ��W·�a·�·Wz8�G�·_��··:·13�·�A·GN������j3Ԩ���·�0�·j"
+    },
+    {
+      "step": 70,
+      "loss": 0.621362,
+      "sample": "the harbor at dawn was quiet.\nthe harbor at dawn was quiet.\nthe s waterinter awnd as was the w"
+    },
+    {
+      "step": 175,
+      "loss": 0.12538,
+      "sample": "the harbor at dawn was quiet.\nthe harbor at dawn was loud with gulls.\nthe harbor at dawn was q"
+    },
+    {
+      "step": 350,
+      "loss": 0.092473,
+      "sample": "the harbor at dawn was quiet.\nthe harbor at dawn was quiet, and the boats slept.\nthe harbor at"
+    },
+    {
+      "step": 525,
+      "loss": 0.082009,
+      "sample": "the harbor at dawn was quiet.\nthe harbor at dawn was empty.\nthe harbor at dawn was quiet.\nthe "
+    },
+    {
+      "step": 700,
+      "loss": 0.070651,
+      "sample": "the harbor at dawn was quiet.\nthe harbor at dawn was quiet, and the boats slept.\nthe harbor at"
+    }
+  ],
+  "final_loss": 0.070651,
+  "next_token": {
+    "candidates": [
+      " quiet",
+      " calm",
+      " still",
+      " empty",
+      " bright",
+      " loud"
+    ],
+    "logits": [
+      -0.231555,
+      -3.428829,
+      -3.053528,
+      -3.171252,
+      -3.323115,
+      -3.305797
+    ],
+    "probs": [
+      0.803278,
+      0.032833,
+      0.047786,
+      0.042479,
+      0.036494,
+      0.037131
+    ]
+  }
+}

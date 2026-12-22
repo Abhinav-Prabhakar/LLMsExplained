@@ -1,0 +1,3897 @@
+/* ==========================================================================
+   Lesson 2 — One row, three stamps
+   All selectors and keyframes are scoped with the .b2- / b2- prefix.
+   Layouts target 608 / 480 / 350 / 280 px container widths. Motion is
+   authored only inside prefers-reduced-motion: no-preference.
+   ========================================================================== */
+
+.b2-sum,
+.b2-ln,
+.b2-mask,
+.b2-pad {
+  container-type: inline-size;
+  container-name: b2;
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+
+.b2-sum *,
+.b2-sum *::before,
+.b2-sum *::after,
+.b2-ln *,
+.b2-ln *::before,
+.b2-ln *::after,
+.b2-mask *,
+.b2-mask *::before,
+.b2-mask *::after,
+.b2-pad *,
+.b2-pad *::before,
+.b2-pad *::after {
+  box-sizing: border-box;
+}
+
+.b2-sum button,
+.b2-ln button,
+.b2-mask button,
+.b2-pad button {
+  font-family: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.b2-sum button:focus-visible,
+.b2-ln button:focus-visible,
+.b2-mask button:focus-visible,
+.b2-pad button:focus-visible {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 3px;
+  border-radius: 5px;
+}
+
+/* ---------- Shared Lesson 2 helpers ---------- */
+
+.b2-prose {
+  max-width: 62ch;
+  margin-top: 1.45rem;
+}
+
+.b2-prose p {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.04rem;
+  line-height: 1.62;
+  color: #2c2822;
+}
+
+.b2-sum .py-inline,
+.b2-ln .py-inline,
+.b2-mask .py-inline,
+.b2-pad .py-inline {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.b2-code {
+  margin-top: 1.4rem;
+  min-width: 0;
+}
+
+.b2-points {
+  margin: 0.85rem 0 0;
+  padding: 0 0 0 1.05rem;
+  list-style: none;
+  color: #2c2822;
+  font-size: 0.98rem;
+  line-height: 1.55;
+}
+
+.b2-points li {
+  position: relative;
+  margin: 0.38rem 0;
+  padding-left: 0.1rem;
+}
+
+.b2-points li::before {
+  content: "";
+  position: absolute;
+  left: -0.95rem;
+  top: 0.58em;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 50%;
+  background: #6e675e;
+}
+
+.b2-points code {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.84em;
+  padding: 0.05em 0.28em;
+  border-radius: 4px;
+  background: rgba(35, 32, 28, 0.07);
+  color: #1e3f61;
+  overflow-wrap: anywhere;
+}
+
+.b2-check {
+  margin-top: 1.35rem;
+  padding: 0;
+  min-width: 0;
+}
+
+.b2-check-prompt {
+  margin: 0 0 0.6rem;
+  max-width: 62ch;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.02rem;
+  line-height: 1.55;
+  color: #23201c;
+}
+
+.b2-check-status {
+  margin-top: 0.55rem;
+  min-height: 1.2rem;
+  max-width: 62ch;
+}
+
+.b2-feedback {
+  margin: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.52;
+}
+
+.b2-feedback-nudge {
+  color: #514a41;
+}
+
+.b2-feedback-good {
+  color: #275a3a;
+}
+
+.b2-reveal-line {
+  margin: 0.32rem 0 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.52;
+  color: #2c2822;
+}
+
+.b2-stamped {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.24rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1;
+  color: #275a3a;
+  white-space: nowrap;
+}
+
+.b2-tick {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  flex: none;
+}
+
+.b2-squiggle {
+  display: block;
+  width: 1.9rem;
+  height: 0.82rem;
+  flex: none;
+  pointer-events: none;
+}
+
+.b2-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  margin-top: 0.35rem;
+  padding: 0.35rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: #2f5d8c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+}
+
+.b2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.45rem 1.15rem;
+  border: 1.5px solid #23201c;
+  border-radius: 9px 6px 10px 7px / 7px 10px 6px 9px;
+  background: #f6d64a;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.12rem;
+  line-height: 1.1;
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.16);
+  cursor: pointer;
+}
+
+.b2-red-under {
+  padding-bottom: 1px;
+  background-image: linear-gradient(to right, #c8462f, #c8462f);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+}
+
+/* ==========================================================================
+   2.0 — Sum · Three lookup tables, added.
+   ========================================================================== */
+
+.b2-sum {
+  padding-top: 0.25rem;
+}
+
+.b2-sum-bench {
+  position: relative;
+  min-width: 0;
+}
+
+.b2-sum-strip-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+  padding-right: 2px;
+}
+
+.b2-sum-strip-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.25;
+  color: #6e675e;
+  min-width: 0;
+}
+
+.b2-sum-tapeflag {
+  flex: none;
+  display: inline-block;
+  padding: 0.04rem 0.5rem 0.1rem;
+  background: rgba(246, 214, 74, 0.58);
+  border-left: 1px dashed rgba(35, 32, 28, 0.28);
+  border-right: 1px dashed rgba(35, 32, 28, 0.28);
+  transform: rotate(2deg);
+}
+
+.b2-sum-tapeflag .b2-sum-tapeflag-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #a43b27;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.b2-sum-slots-wrap {
+  position: relative;
+  padding: 5px 5px 4px;
+  margin-bottom: 0.55rem;
+  min-width: 0;
+}
+
+.b2-sum-strip-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-sum-slots {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  align-items: stretch;
+}
+
+.b2-sum-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 44px;
+  min-height: 52px;
+  padding: 0.22rem 0.15rem 0.26rem;
+  border: 1.5px solid transparent;
+  border-radius: 5px 4px 6px 3px;
+  background: transparent;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  color: #23201c;
+  cursor: pointer;
+}
+
+.b2-sum-slot-num {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.b2-sum-slot-token {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.12;
+}
+
+.b2-sum-slot-seg {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.25rem;
+  padding: 1px 4px 0;
+  border: 1px solid rgba(110, 103, 94, 0.65);
+  border-radius: 999px;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.72rem;
+  line-height: 1.05;
+  color: #23201c;
+}
+
+.b2-sum-slot.is-active {
+  border-color: #23201c;
+  background: rgba(246, 214, 74, 0.58);
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.14);
+}
+
+.b2-sum-padnote {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin: -0.1rem 0 0.42rem 0.25rem;
+  min-width: 0;
+}
+
+.b2-sum-padnote-arrow {
+  width: 44px;
+  height: 20px;
+  flex: none;
+  transform: rotate(-6deg);
+  overflow: visible;
+}
+
+.b2-sum-padnote .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1.15;
+  color: #6e675e;
+  max-width: none;
+}
+
+.b2-sum-work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.9fr);
+  column-gap: 0.5rem;
+  row-gap: 0.5rem;
+  align-items: start;
+  padding: 0 2px;
+  min-width: 0;
+}
+
+.b2-sum-pads {
+  grid-column: 1 / 4;
+  grid-row: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0 0.25rem;
+  min-width: 0;
+}
+
+.b2-sum-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.b2-sum-pad-svg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  overflow: visible;
+}
+
+.b2-sum-pad-curl {
+  position: absolute;
+  right: 8%;
+  bottom: 1.45rem;
+  width: 26px;
+  height: 18px;
+  overflow: visible;
+  opacity: 0.85;
+}
+
+.b2-sum-pad-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26rem;
+  max-width: 100%;
+  margin-top: 0.05rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.12;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-sum-mark {
+  display: inline-block;
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: none;
+  overflow: visible;
+}
+
+.b2-sum-strips {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.34rem;
+  padding-left: 17px;
+  min-width: 0;
+}
+
+.b2-sum-brace {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 14px;
+  height: calc(100% - 6px);
+  display: block;
+  overflow: visible;
+}
+
+.b2-sum-strip {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 0.26rem 0.4rem;
+  border: 1.5px solid rgba(35, 32, 28, 0.72);
+  border-radius: 4px 3px 5px 2px;
+  background: #fffdf8;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.b2-sum-strip-pad {
+  display: none;
+  align-items: center;
+  gap: 0.2rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-sum-strip-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-sum-strip-label .b2-sum-mark {
+  width: 0.95rem;
+  height: 0.95rem;
+}
+
+.b2-sum-cells {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  min-width: 0;
+}
+
+.b2-sum-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 31px;
+  border-bottom: 1px solid rgba(110, 103, 94, 0.22);
+  background: rgba(236, 227, 208, 0.44);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.88rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #23201c;
+}
+
+.b2-sum-cardbox {
+  grid-column: 4;
+  grid-row: 1 / span 2;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.b2-sum-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.34rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.55rem 0.42rem 0.45rem;
+  background: rgba(246, 214, 74, 0.28);
+  border-radius: 4px;
+}
+
+.b2-sum-card-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-sum-card-title {
+  position: relative;
+  z-index: 1;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.05;
+  color: #23201c;
+}
+
+.b2-sum-sumnums {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.b2-sum-sumnum {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 29px;
+  border: 1px solid rgba(35, 32, 28, 0.25);
+  border-radius: 2px;
+  background: rgba(255, 253, 248, 0.76);
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #23201c;
+}
+
+.b2-sum-sumnum::after {
+  content: "";
+  position: absolute;
+  top: 1.5px;
+  left: 50%;
+  width: 8px;
+  height: 4px;
+  border-top: 1.2px solid rgba(110, 103, 94, 0.55);
+  border-radius: 50% 50% 0 0;
+  transform: translateX(-50%) rotate(-7deg);
+  pointer-events: none;
+}
+
+.b2-sum-handnote {
+  display: block;
+  margin-top: 0.3rem;
+  text-align: center;
+}
+
+.b2-sum-handnote .b2-sum-handnote-text {
+  display: inline-block;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  max-width: none;
+  text-decoration: underline double rgba(110, 103, 94, 0.7);
+  text-underline-offset: 3px;
+  transform: rotate(-2deg);
+}
+
+.b2-sum-readout {
+  margin: 0.65rem 0 0;
+  text-align: center;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: #23201c;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-sum-field {
+  white-space: nowrap;
+}
+
+.b2-sum-flabel {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  color: #6e675e;
+}
+
+.b2-sum-dot {
+  color: #6e675e;
+}
+
+/* 2.0 check: the proof slip */
+
+.b2-sum-check {
+  position: relative;
+}
+
+.b2-proof {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+  padding: 0.52rem 0.55rem 0.65rem;
+  border: 1.5px solid rgba(110, 103, 94, 0.48);
+  border-radius: 8px 5px 9px 6px / 6px 9px 5px 8px;
+  background: rgba(246, 240, 227, 0.68);
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.07);
+  transform: rotate(-0.25deg);
+}
+
+.b2-proof-opt {
+  position: relative;
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.b2-proof-imprint-svg {
+  display: block;
+  width: 100%;
+  max-width: 108px;
+  height: 46px;
+  overflow: visible;
+}
+
+.b2-proof-imprint-text {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 16px;
+  letter-spacing: 0.01em;
+}
+
+.b2-proof-btn {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.32rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border: 1.5px solid #23201c;
+  border-radius: 8px 5px 9px 6px / 6px 9px 5px 8px;
+  background: #fffdf8;
+  color: #23201c;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+  cursor: pointer;
+}
+
+.b2-proof-btn.is-pressed {
+  background: rgba(246, 214, 74, 0.42);
+  box-shadow: inset 0 0 0 1px rgba(35, 32, 28, 0.22), 1px 2px 0 rgba(35, 32, 28, 0.12);
+}
+
+.b2-proof-btn-label {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.93rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.b2-proof-btn-mark {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1.05;
+  color: #6e675e;
+}
+
+.b2-proof-squig {
+  position: absolute;
+  left: 50%;
+  bottom: -0.48rem;
+  width: 1.65rem;
+  height: 0.68rem;
+  transform: translateX(-50%) rotate(-6deg);
+}
+
+.b2-proof > .b2-stamped {
+  position: absolute;
+  top: -0.72rem;
+  right: 0.6rem;
+  z-index: 3;
+  padding: 0 0.28rem;
+  border-radius: 2px;
+  background: #fbf7ee;
+  transform: rotate(-4deg);
+}
+
+/* 2.0 container queries */
+
+@container (max-width: 480px) {
+  .b2-sum-work {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    column-gap: 0.45rem;
+    row-gap: 0.4rem;
+  }
+
+  .b2-sum-pads,
+  .b2-sum-strips {
+    display: contents;
+  }
+
+  .b2-sum-brace,
+  .b2-sum-pad-curl,
+  .b2-sum-strip-pad {
+    display: none;
+  }
+
+  .b2-sum-pad {
+    min-width: 0;
+  }
+
+  .b2-sum-pad-e {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .b2-sum-pad-p {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .b2-sum-pad-s {
+    grid-column: 3;
+    grid-row: 1;
+  }
+
+  .b2-sum-pad-svg {
+    max-width: 110px;
+    max-height: 52px;
+  }
+
+  .b2-sum-pad-name {
+    font-size: 0.82rem;
+    gap: 0.18rem;
+  }
+
+  .b2-sum-pad-name .b2-sum-mark {
+    width: 0.88rem;
+    height: 0.88rem;
+  }
+
+  .b2-sum-strip {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.22rem;
+    padding: 0.28rem 0.35rem 0.3rem;
+    min-width: 0;
+  }
+
+  .b2-sum-strip-e {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .b2-sum-strip-p {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .b2-sum-strip-s {
+    grid-column: 3;
+    grid-row: 2;
+  }
+
+  .b2-sum-strip-label {
+    font-size: 0.86rem;
+  }
+
+  .b2-sum-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .b2-sum-cell {
+    height: 22px;
+    font-size: 0.78rem;
+    background: rgba(236, 227, 208, 0.4);
+    border: 1px solid rgba(110, 103, 94, 0.12);
+    border-radius: 1px;
+  }
+
+  .b2-sum-cardbox {
+    grid-column: 4;
+    grid-row: 1 / span 2;
+    align-self: start;
+  }
+
+  .b2-sum-card {
+    padding: 0.42rem 0.3rem 0.36rem;
+    gap: 0.24rem;
+  }
+
+  .b2-sum-card-title {
+    font-size: 0.86rem;
+  }
+
+  .b2-sum-sumnums {
+    gap: 2px 3px;
+  }
+
+  .b2-sum-sumnum {
+    height: 22px;
+    font-size: 0.78rem;
+  }
+
+  .b2-sum-handnote {
+    margin-top: 0.2rem;
+  }
+
+  .b2-sum-handnote .b2-sum-handnote-text {
+    font-size: 0.82rem;
+  }
+
+  .b2-sum-readout {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0 0.12rem;
+    font-size: 0.94rem;
+  }
+}
+
+@container (max-width: 350px) {
+  .b2-sum-strip-head {
+    gap: 0.3rem;
+  }
+
+  .b2-sum-strip-label {
+    font-size: 0.92rem;
+  }
+
+  .b2-sum-tapeflag .b2-sum-tapeflag-note {
+    font-size: 0.88rem;
+  }
+
+  .b2-sum-slots {
+    gap: 4px;
+  }
+
+  .b2-sum-slot {
+    min-height: 50px;
+    padding: 0.18rem 0.08rem;
+  }
+
+  .b2-sum-slot-num {
+    font-size: 0.7rem;
+  }
+
+  .b2-sum-slot-token {
+    font-size: 0.82rem;
+  }
+
+  .b2-sum-slot-seg {
+    display: none;
+  }
+
+  .b2-sum-padnote {
+    margin-left: 0.1rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .b2-sum-padnote-arrow {
+    width: 32px;
+    height: 16px;
+  }
+
+  .b2-sum-padnote .margin-note {
+    font-size: 0.88rem;
+  }
+
+  .b2-sum-work {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    padding: 0;
+  }
+
+  .b2-sum-pads {
+    display: none;
+  }
+
+  .b2-sum-strips {
+    display: flex;
+    flex-direction: column;
+    gap: 0.42rem;
+    width: 100%;
+    padding-left: 0;
+  }
+
+  .b2-sum-strip {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.32rem;
+    padding: 0.3rem 0.4rem;
+  }
+
+  .b2-sum-strip-pad {
+    display: inline-flex;
+    font-size: 0.8rem;
+    gap: 0.16rem;
+  }
+
+  .b2-sum-strip-pad .b2-sum-mark {
+    width: 0.82rem;
+    height: 0.82rem;
+  }
+
+  .b2-sum-strip-label {
+    font-size: 0.84rem;
+    gap: 0.16rem;
+  }
+
+  .b2-sum-strip-label .b2-sum-mark {
+    width: 0.82rem;
+    height: 0.82rem;
+  }
+
+  .b2-sum-cells {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2px;
+  }
+
+  .b2-sum-cell {
+    height: 20px;
+    font-size: 0.74rem;
+  }
+
+  .b2-sum-cardbox {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    width: 100%;
+  }
+
+  .b2-sum-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    padding: 0.32rem 0.42rem;
+  }
+
+  .b2-sum-card-title {
+    font-size: 0.88rem;
+  }
+
+  .b2-sum-sumnums {
+    gap: 2px 3px;
+  }
+
+  .b2-sum-sumnum {
+    height: 20px;
+    font-size: 0.74rem;
+  }
+
+  .b2-sum-handnote {
+    margin-top: 0;
+    text-align: right;
+  }
+
+  .b2-sum-handnote .b2-sum-handnote-text {
+    font-size: 0.78rem;
+  }
+
+  .b2-sum-readout {
+    justify-content: flex-start;
+    text-align: left;
+    font-size: 0.9rem;
+    line-height: 1.5;
+  }
+}
+
+@container (max-width: 280px) {
+  .b2-sum-strip-head {
+    flex-wrap: wrap;
+    margin-bottom: 0.35rem;
+  }
+
+  .b2-sum-strip-label {
+    flex: 1 1 150px;
+    white-space: normal;
+  }
+
+  .b2-sum-tapeflag {
+    transform: rotate(-1.2deg);
+  }
+
+  .b2-sum-slots-wrap {
+    padding: 0;
+    margin-bottom: 0.5rem;
+  }
+
+  .b2-sum-strip-outline {
+    display: none;
+  }
+
+  .b2-sum-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .b2-sum-slot {
+    min-width: 44px;
+    min-height: 48px;
+    padding: 0.18rem 0.1rem;
+    border-color: rgba(35, 32, 28, 0.65);
+    background: #fffdf8;
+    box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.08);
+  }
+
+  .b2-sum-slot.is-active {
+    border-color: #23201c;
+    background: rgba(246, 214, 74, 0.62);
+  }
+
+  .b2-sum-slot-num {
+    font-size: 0.68rem;
+  }
+
+  .b2-sum-slot-token {
+    font-size: 0.8rem;
+  }
+
+  .b2-sum-padnote {
+    margin: 0 0 0.3rem 0;
+    align-items: flex-start;
+  }
+
+  .b2-sum-padnote-arrow {
+    display: none;
+  }
+
+  .b2-sum-strip {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.22rem 0.35rem;
+    padding: 0.34rem 0.42rem;
+  }
+
+  .b2-sum-strip-pad {
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .b2-sum-strip-label {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: start;
+    align-self: center;
+  }
+
+  .b2-sum-cells {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+  }
+
+  .b2-sum-cell {
+    height: 24px;
+    font-size: 0.8rem;
+  }
+
+  .b2-sum-card {
+    grid-template-columns: 1fr;
+    gap: 0.24rem;
+    padding: 0.36rem 0.42rem 0.4rem;
+  }
+
+  .b2-sum-card-title {
+    text-align: left;
+  }
+
+  .b2-sum-sumnums {
+    width: 100%;
+  }
+
+  .b2-sum-sumnum {
+    height: 24px;
+    font-size: 0.8rem;
+  }
+
+  .b2-sum-handnote {
+    text-align: right;
+    padding-right: 0.15rem;
+  }
+
+  .b2-sum-readout {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+    margin-top: 0.55rem;
+  }
+
+  .b2-sum-dot {
+    display: none;
+  }
+
+  .b2-proof {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.42rem;
+    padding: 0.5rem 0.5rem 0.55rem;
+  }
+
+  .b2-proof-opt {
+    flex: none;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .b2-proof-imprint-svg {
+    width: 84px;
+    max-width: 84px;
+    height: 38px;
+    flex: none;
+  }
+
+  .b2-proof-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+    width: auto;
+  }
+
+  .b2-proof-squig {
+    left: auto;
+    right: 0.3rem;
+    bottom: -0.42rem;
+    transform: rotate(-6deg);
+  }
+
+  .b2-proof > .b2-stamped {
+    top: -0.7rem;
+    right: 0.35rem;
+  }
+
+  .b2-check-prompt {
+    font-size: 0.98rem;
+  }
+}
+
+/* ==========================================================================
+   2.1 — LayerNorm · Post-norm first, then out.
+   ========================================================================== */
+
+.b2-ln {
+  padding-top: 0.2rem;
+}
+
+.b2-ln-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 0.95rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.b2-ln-press-col {
+  min-width: 0;
+}
+
+.b2-ln-rail {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.9rem 0 0.3rem;
+  padding-top: 34px;
+  min-width: 0;
+}
+
+.b2-ln-rail-line {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  top: 14px;
+  height: 5px;
+  border: 1.4px solid #6e5a22;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #f1d67f, #cfa844);
+}
+
+.b2-ln-bar {
+  position: absolute;
+  top: 5px;
+  left: 75%;
+  z-index: 1;
+  width: 56px;
+  height: 22px;
+  transform: translateX(-50%);
+  border: 1.5px solid #6e5a22;
+  border-radius: 5px 5px 3px 3px;
+  background: linear-gradient(180deg, #f5dd8d, #d4ac45 55%, #b58c2e);
+  box-shadow: 0 2px 0 rgba(35, 32, 28, 0.2);
+  pointer-events: none;
+}
+
+.b2-ln-bar::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -5px;
+  width: 20px;
+  height: 6px;
+  border: 1.4px solid #6e5a22;
+  border-radius: 3px 3px 0 0;
+  background: #e6c368;
+  transform: translateX(-50%);
+}
+
+.b2-ln[data-clamp="before"] .b2-ln-bar {
+  left: 25%;
+}
+
+.b2-ln-pretag {
+  position: absolute;
+  left: 4px;
+  top: -13px;
+  z-index: 2;
+  padding: 0 3px;
+  border-radius: 2px;
+  background: rgba(246, 240, 227, 0.9);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: #a43b27;
+  transform: rotate(-3deg);
+}
+
+.b2-ln-stop {
+  position: relative;
+  z-index: 2;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.32rem 0.35rem;
+  border: 1.5px solid #23201c;
+  border-radius: 6px 4px 7px 5px;
+  background: #fffdf8;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+}
+
+.b2-ln-stop[aria-pressed="true"] {
+  background: rgba(246, 214, 74, 0.56);
+  box-shadow: inset 0 0 0 1px rgba(35, 32, 28, 0.18), 1px 2px 0 rgba(35, 32, 28, 0.14);
+}
+
+.b2-ln-press-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.b2-ln-press-svg {
+  display: block;
+  width: 100%;
+  max-width: 335px;
+  margin: 0 auto;
+  height: auto;
+  overflow: visible;
+}
+
+.b2-ln-note-frame {
+  position: absolute;
+  right: 2px;
+  top: 0;
+  display: inline-block;
+  padding: 0.04rem 0.42rem 0.08rem;
+  background: rgba(246, 214, 74, 0.55);
+  border-left: 1px dashed rgba(35, 32, 28, 0.28);
+  border-right: 1px dashed rgba(35, 32, 28, 0.28);
+  transform: rotate(2.5deg);
+}
+
+.b2-ln-note-frame .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  color: #23201c;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.b2-ln-formula {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.28rem 0.36rem;
+  margin-top: 0.32rem;
+  min-width: 0;
+}
+
+.b2-ln-clamp-icon {
+  display: none;
+  width: 28px;
+  height: 20px;
+  flex: none;
+  overflow: visible;
+}
+
+.b2-ln-formula-main {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1.18;
+  color: #23201c;
+}
+
+.b2-ln-formula-tag {
+  display: inline-block;
+  padding: 0 0.3rem;
+  border: 1px solid rgba(110, 103, 94, 0.4);
+  border-radius: 3px;
+  background: rgba(236, 227, 208, 0.72);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.b2-ln-readout {
+  margin: 0.22rem 0 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.96rem;
+  line-height: 1.4;
+  color: #2c2822;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-ln-cardwrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.22rem;
+  margin-top: 0.52rem;
+  min-width: 0;
+}
+
+.b2-ln-card-arrow {
+  display: block;
+  width: 34px;
+  height: 20px;
+  flex: none;
+  margin-top: 0.1rem;
+  margin-left: 2px;
+  overflow: visible;
+  transform: rotate(-7deg);
+}
+
+.b2-ln-card {
+  position: relative;
+  max-width: 240px;
+  padding: 0.3rem 0.45rem 0.34rem;
+  border: 1px solid rgba(35, 32, 28, 0.55);
+  border-radius: 3px;
+  background: #f6f0e3;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.09);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.22;
+  color: #23201c;
+  transform: rotate(-1deg);
+}
+
+.b2-ln-card::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  width: 34px;
+  height: 11px;
+  background: rgba(246, 214, 74, 0.62);
+  border-left: 1px dashed rgba(35, 32, 28, 0.25);
+  border-right: 1px dashed rgba(35, 32, 28, 0.25);
+  transform: translateX(-50%) rotate(1.5deg);
+}
+
+.b2-ln-chart-col {
+  position: relative;
+  min-width: 0;
+  padding-top: 0.8rem;
+}
+
+.b2-ln-chart-sheet {
+  position: relative;
+  margin-right: 2px;
+  padding: 0.75rem 0.45rem 0.3rem;
+  border: 1px solid rgba(35, 32, 28, 0.38);
+  border-radius: 2px;
+  background: #fff9e8;
+  box-shadow: 2px 4px 0 rgba(35, 32, 28, 0.09);
+  transform: rotate(-0.35deg);
+}
+
+.b2-ln-chart-sheet::before,
+.b2-ln-chart-sheet::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 42px;
+  height: 14px;
+  background: rgba(246, 214, 74, 0.58);
+  border-left: 1px dashed rgba(35, 32, 28, 0.22);
+  border-right: 1px dashed rgba(35, 32, 28, 0.22);
+  pointer-events: none;
+}
+
+.b2-ln-chart-sheet::before {
+  left: 1px;
+  transform: rotate(-34deg);
+}
+
+.b2-ln-chart-sheet::after {
+  right: 1px;
+  transform: rotate(34deg);
+}
+
+.b2-ln-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.b2-ln-axis-text {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 8.5px;
+  fill: #6e675e;
+}
+
+.b2-ln-series {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.b2-ln-series.is-on {
+  opacity: 1;
+}
+
+.b2-ln-lbl {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 7.4px;
+  fill: #23201c;
+  pointer-events: none;
+}
+
+.b2-ln-lbl-prekey {
+  fill: #2f5d8c;
+}
+
+.b2-ln-lbl-end {
+  display: none;
+}
+
+.b2-ln-series-post .b2-ln-lbl-key,
+.b2-ln-series-post .b2-ln-lbl-end,
+.b2-ln-series-pre .b2-ln-lbl-end {
+  display: none;
+}
+
+.b2-ln-eps {
+  display: block;
+  margin-top: 0.22rem;
+  text-align: right;
+  min-width: 0;
+}
+
+.b2-ln-eps .margin-note {
+  display: inline-block;
+  padding: 0.02rem 0.36rem 0.06rem;
+  background: rgba(246, 214, 74, 0.46);
+  border-left: 1px dashed rgba(35, 32, 28, 0.25);
+  border-right: 1px dashed rgba(35, 32, 28, 0.25);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: #6e675e;
+  max-width: none;
+  transform: rotate(-1.5deg);
+}
+
+/* 2.1 check: bookplates */
+
+.b2-ln-bookplates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 500px;
+  margin-bottom: 0.25rem;
+}
+
+.b2-ln-bp {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 72px;
+  padding: 0.5rem 1.55rem 0.5rem 1.7rem;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #fffaf0;
+  color: #23201c;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.4deg);
+}
+
+.b2-ln-bp-two {
+  transform: rotate(0.4deg);
+}
+
+.b2-ln-bp.is-pressed {
+  background: rgba(246, 214, 74, 0.34);
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.13);
+}
+
+.b2-ln-bp-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-ln-bp-punch {
+  position: absolute;
+  left: 0.55rem;
+  top: 0.55rem;
+  width: 16px;
+  height: 16px;
+  display: block;
+  pointer-events: none;
+}
+
+.b2-ln-bp-text {
+  position: relative;
+  z-index: 1;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1.18;
+  color: #23201c;
+}
+
+.b2-ln-bp-squig {
+  position: absolute;
+  right: -0.1rem;
+  top: -0.55rem;
+  width: 1.65rem;
+  height: 0.68rem;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+
+.b2-ln-bp > .b2-stamped {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.28rem;
+  z-index: 2;
+  padding: 0 0.24rem;
+  border-radius: 2px;
+  background: rgba(251, 247, 238, 0.94);
+  font-size: 0.88rem;
+  transform: rotate(-4deg);
+}
+
+/* 2.1 container queries */
+
+@container (max-width: 480px) {
+  .b2-ln-scene {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .b2-ln-press-svg {
+    max-width: 300px;
+  }
+
+  .b2-ln-rail {
+    max-width: 360px;
+  }
+
+  .b2-ln-chart-col {
+    padding-top: 0;
+    width: 100%;
+  }
+
+  .b2-ln-chart-sheet {
+    width: calc(100% - 2px);
+    max-width: 460px;
+    margin-inline: auto;
+  }
+}
+
+@container (max-width: 350px) {
+  .b2-ln-rail {
+    margin-top: 0.8rem;
+    padding-top: 30px;
+  }
+
+  .b2-ln-press-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .b2-ln-press-svg {
+    width: 55%;
+    max-width: none;
+    flex: none;
+  }
+
+  .b2-ln-note-frame {
+    position: static;
+    flex: 1 1 auto;
+    margin-inline: 2px;
+    transform: rotate(-1.6deg);
+  }
+
+  .b2-ln-note-frame .margin-note {
+    white-space: normal;
+  }
+
+  .b2-ln-formula-main {
+    font-size: 14px;
+  }
+
+  .b2-ln-series-post .b2-ln-lbl-all,
+  .b2-ln-series-post .b2-ln-lbl-end,
+  .b2-ln-series-pre .b2-ln-lbl-end {
+    display: none;
+  }
+
+  .b2-ln-series-post .b2-ln-lbl-key,
+  .b2-ln-series-pre .b2-ln-lbl-prekey {
+    display: inline;
+  }
+
+  .b2-ln-chart-sheet {
+    padding: 0.62rem 0.36rem 0.24rem;
+    transform: none;
+  }
+
+  .b2-ln-card {
+    max-width: none;
+    font-size: 0.9rem;
+  }
+
+  .b2-ln-eps {
+    text-align: left;
+  }
+
+  .b2-ln-bp {
+    min-height: 68px;
+    padding: 0.45rem 1.3rem 0.45rem 1.55rem;
+  }
+
+  .b2-ln-bp-text {
+    font-size: 1rem;
+  }
+}
+
+@container (max-width: 280px) {
+  .b2-ln-rail {
+    margin-top: 0.7rem;
+    padding-top: 26px;
+    gap: 0.35rem;
+  }
+
+  .b2-ln-bar {
+    width: 48px;
+    height: 19px;
+    top: 4px;
+  }
+
+  .b2-ln-stop {
+    min-height: 44px;
+    padding: 0.28rem 0.15rem;
+    font-size: 0.92rem;
+  }
+
+  .b2-ln-press-wrap {
+    display: block;
+    margin-top: 0.15rem;
+  }
+
+  .b2-ln-press-svg {
+    display: none;
+  }
+
+  .b2-ln-note-frame {
+    display: inline-block;
+    margin-bottom: 0.1rem;
+    transform: rotate(-1.2deg);
+  }
+
+  .b2-ln-clamp-icon {
+    display: block;
+    width: 24px;
+    height: 18px;
+  }
+
+  .b2-ln-formula {
+    gap: 0.22rem 0.3rem;
+    margin-top: 0.28rem;
+  }
+
+  .b2-ln-formula-main {
+    font-size: 14px;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+
+  .b2-ln-formula-tag {
+    font-size: 0.8rem;
+    padding: 0 0.22rem;
+  }
+
+  .b2-ln-readout {
+    margin-top: 0.22rem;
+    font-size: 0.94rem;
+  }
+
+  .b2-ln-cardwrap {
+    margin-top: 0.45rem;
+    gap: 0.15rem;
+  }
+
+  .b2-ln-card-arrow {
+    width: 26px;
+    height: 17px;
+  }
+
+  .b2-ln-card {
+    font-size: 0.88rem;
+    line-height: 1.2;
+  }
+
+  .b2-ln-chart-sheet {
+    padding: 0.45rem 0.18rem 0.12rem;
+    transform: none;
+  }
+
+  .b2-ln-chart-sheet::before,
+  .b2-ln-chart-sheet::after {
+    width: 30px;
+    height: 11px;
+    top: -5px;
+  }
+
+  .b2-ln-series-post .b2-ln-lbl-all,
+  .b2-ln-series-post .b2-ln-lbl-key,
+  .b2-ln-series-pre .b2-ln-lbl-prekey {
+    display: none;
+  }
+
+  .b2-ln-series-post .b2-ln-lbl-end,
+  .b2-ln-series-pre .b2-ln-lbl-end {
+    display: inline;
+  }
+
+  .b2-ln-lbl {
+    font-size: 8px;
+  }
+
+  .b2-ln-eps .margin-note {
+    font-size: 0.84rem;
+    white-space: normal;
+  }
+
+  .b2-ln-bookplates {
+    grid-template-columns: 1fr;
+    gap: 0.45rem;
+  }
+
+  .b2-ln-bp {
+    width: 100%;
+    min-height: 64px;
+    padding: 0.42rem 1.2rem 0.42rem 1.5rem;
+  }
+
+  .b2-ln-bp-squig {
+    top: -0.45rem;
+    right: 0.1rem;
+  }
+
+  .b2-ln-bp > .b2-stamped {
+    right: 0.35rem;
+    bottom: 0.22rem;
+  }
+}
+
+/* ==========================================================================
+   2.2 — 80/10/10 · Hide, swap, or leave alone.
+   ========================================================================== */
+
+.b2-mk-stripar {
+  position: relative;
+  min-width: 0;
+}
+
+.b2-mk-bracketrow {
+  position: relative;
+  height: 36px;
+  min-width: 0;
+}
+
+.b2-mk-chosen-top {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  z-index: 1;
+  transform: translateX(-50%);
+}
+
+.b2-mk-chosen-top .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  color: #6e675e;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.b2-mk-bracket {
+  position: absolute;
+  left: 41.2%;
+  top: 22px;
+  width: 17.6%;
+  height: 11px;
+  overflow: visible;
+}
+
+.b2-mk-stripwrap {
+  position: relative;
+  padding: 38px 6px 46px;
+  min-width: 0;
+}
+
+.b2-mk-strip-outline {
+  position: absolute;
+  top: 38px;
+  bottom: 46px;
+  left: 3px;
+  right: 3px;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-mk-strip {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.b2-mk-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 54px;
+}
+
+.b2-mk-plain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  height: 54px;
+  min-width: 0;
+  padding: 2px 1px;
+  background: rgba(255, 253, 248, 0.6);
+  border-right: 1px dashed rgba(110, 103, 94, 0.17);
+}
+
+.b2-mk-slotnum {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.66rem;
+  line-height: 1;
+  color: #6e675e;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-mk-word {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  font-weight: 600;
+  color: #23201c;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.b2-mk-cell-target {
+  z-index: 2;
+}
+
+.b2-mk-tag {
+  position: absolute;
+  left: 50%;
+  top: -38px;
+  width: 36px;
+  height: 36px;
+  z-index: 2;
+  transform: translateX(-50%);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.b2-mk-tagtext {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 8.6px;
+  fill: #23201c;
+}
+
+.b2-mk-target {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  width: 100%;
+  min-width: 44px;
+  min-height: 48px;
+  height: 54px;
+  padding: 2px 1px;
+  border: 1.5px solid #23201c;
+  border-radius: 6px 4px 7px 5px;
+  background: #fffdf8;
+  color: #23201c;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.14);
+  cursor: pointer;
+}
+
+.b2-mk-state {
+  display: block;
+  max-width: 100%;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.64rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.b2-mk-state-0 {
+  color: #23201c;
+}
+
+.b2-mk-state-1,
+.b2-mk-state-2 {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  color: #2c2822;
+}
+
+.b2-mk-lbl {
+  position: absolute;
+  top: calc(100% + 3px);
+  left: 50%;
+  z-index: 2;
+  max-width: 110px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  color: #6e675e;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.b2-mk-stripnotes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.18rem 0.65rem;
+  margin-top: 0.15rem;
+  padding-inline: 1px;
+  min-width: 0;
+}
+
+.b2-mk-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.b2-mk-note .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  max-width: none;
+  white-space: normal;
+}
+
+.b2-mk-chosen-small {
+  display: none;
+}
+
+.b2-mk-arrownote-svg {
+  width: 30px;
+  height: 16px;
+  flex: none;
+  overflow: visible;
+}
+
+.b2-mk-never {
+  margin-left: auto;
+}
+
+.b2-mk-lower {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  margin-top: 0.38rem;
+  min-width: 0;
+}
+
+.b2-mk-left,
+.b2-mk-right {
+  min-width: 0;
+}
+
+.b2-mk-borrowed {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15rem 0.5rem;
+  max-width: 100%;
+  margin: 0.2rem 0 0.55rem;
+  padding: 0.25rem 0.55rem 0.28rem;
+  border: 1px solid rgba(35, 32, 28, 0.42);
+  border-radius: 3px;
+  background: #f6f0e3;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.08);
+  transform: rotate(-0.5deg);
+}
+
+.b2-mk-borrowed::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  left: 14px;
+  width: 34px;
+  height: 11px;
+  background: rgba(246, 214, 74, 0.6);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  transform: rotate(-2deg);
+}
+
+.b2-mk-borrowed-head {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.b2-mk-borrowed-text {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.b2-mk-bins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+  min-width: 0;
+}
+
+.b2-mk-bin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  min-height: 132px;
+}
+
+.b2-mk-bin-svg {
+  display: block;
+  width: 100%;
+  max-width: 165px;
+  height: auto;
+  overflow: visible;
+}
+
+.b2-mk-bin-label {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25em;
+  margin-top: -0.65rem;
+  padding: 0 0.15rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  color: #23201c;
+  text-align: center;
+}
+
+.b2-mk-bin-slips {
+  position: absolute;
+  top: 1.35rem;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  width: 80%;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.b2-mk-slip {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.06rem 0.25rem 0.1rem;
+  border: 1px solid rgba(35, 32, 28, 0.5);
+  border-radius: 2px;
+  background: #fffdf8;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.1);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-mk-tally {
+  margin: 0.55rem 0 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  color: #23201c;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-mk-right {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding-right: 2px;
+}
+
+.b2-mk-tallycard {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.48rem 0.5rem;
+  background: #fffaf0;
+  box-shadow: 2px 4px 0 rgba(35, 32, 28, 0.09);
+  transform: rotate(0.6deg);
+}
+
+.b2-mk-card-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-mk-tape {
+  position: absolute;
+  z-index: 2;
+  width: 40px;
+  height: 14px;
+  background: rgba(246, 214, 74, 0.62);
+  border-left: 1px dashed rgba(35, 32, 28, 0.25);
+  border-right: 1px dashed rgba(35, 32, 28, 0.25);
+  pointer-events: none;
+}
+
+.b2-mk-tape-a {
+  top: -8px;
+  left: 1px;
+  transform: rotate(-34deg);
+}
+
+.b2-mk-tape-b {
+  top: -8px;
+  right: 1px;
+  transform: rotate(34deg);
+}
+
+.b2-mk-cardtitle {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 0.45rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.18;
+  color: #23201c;
+  text-align: center;
+}
+
+.b2-mk-tallycols {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.32rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.b2-mk-tallycol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+}
+
+.b2-mk-marks {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  gap: 3px 2px;
+  align-content: start;
+  justify-items: center;
+  width: 100%;
+}
+
+.b2-mk-mark {
+  display: block;
+  width: 100%;
+  max-width: 2.8px;
+  height: 11px;
+  border-radius: 1px;
+  background: #2f5d8c;
+  transform: rotate(20deg);
+}
+
+.b2-mk-count {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-mk-cardcaption {
+  margin: 0.32rem 0 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+  text-align: center;
+}
+
+.b2-mk-footnote {
+  display: block;
+  margin-top: 0.22rem;
+  text-align: right;
+  min-width: 0;
+}
+
+.b2-mk-footnote .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #6e675e;
+  max-width: none;
+  white-space: normal;
+}
+
+/* 2.2 check: filing set */
+
+.b2-mk-checkwrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  width: 100%;
+  max-width: 540px;
+  margin-bottom: 0.4rem;
+  min-width: 0;
+}
+
+.b2-mk-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.b2-mk-fatecard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14rem;
+  min-width: 0;
+  min-height: 64px;
+  padding: 0.42rem 0.5rem;
+  border: 1.5px solid #23201c;
+  background: #fffdf8;
+  color: #23201c;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+  text-align: center;
+  cursor: pointer;
+}
+
+.b2-mk-shape-mask {
+  border-radius: 14px 12px 15px 13px / 12px 14px 12px 13px;
+}
+
+.b2-mk-shape-random {
+  border-radius: 2px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+}
+
+.b2-mk-shape-same {
+  border-radius: 0;
+}
+
+.b2-mk-fatecard.is-selected {
+  background: rgba(246, 214, 74, 0.52);
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.16);
+}
+
+.b2-mk-fatecard-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.b2-mk-fatecard-state {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.78rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.b2-mk-card-squig {
+  position: absolute;
+  right: 0.35rem;
+  top: 0.28rem;
+  width: 1.55rem;
+  height: 0.68rem;
+  z-index: 2;
+  transform: rotate(-5deg);
+}
+
+.b2-mk-checkwrap > .b2-stamped {
+  position: absolute;
+  top: -0.72rem;
+  right: 0.6rem;
+  z-index: 3;
+  padding: 0 0.28rem;
+  border-radius: 2px;
+  background: #fbf7ee;
+  transform: rotate(-4deg);
+}
+
+.b2-mk-checkbins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.55rem;
+  width: 100%;
+  max-width: 450px;
+  margin-top: 0.42rem;
+  min-width: 0;
+}
+
+.b2-mk-checkbin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.08rem;
+  min-width: 0;
+  min-height: 56px;
+  padding: 0.32rem 0.45rem;
+  border: 1.5px dashed #6e675e;
+  border-radius: 4px 5px 4px 6px;
+  background: #f6f0e3;
+  color: #23201c;
+  cursor: pointer;
+  text-align: center;
+}
+
+.b2-mk-checkbin.is-ready {
+  border-style: solid;
+  border-color: #23201c;
+  background: #fff8dc;
+}
+
+.b2-mk-checkbin-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.b2-mk-checkbin-content {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #23201c;
+  min-height: 1.1em;
+  overflow-wrap: anywhere;
+}
+
+.b2-mk-checkbin-content.is-empty {
+  color: #6e675e;
+  font-style: italic;
+}
+
+.b2-mk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+
+.b2-mk-actions .b2-linkbtn {
+  margin-top: 0;
+}
+
+/* 2.2 container queries */
+
+@container (max-width: 480px) {
+  .b2-mk-bracketrow {
+    display: none;
+  }
+
+  .b2-mk-chosen-small {
+    display: inline-flex;
+  }
+
+  .b2-mk-stripwrap {
+    padding: 38px 2px 38px;
+  }
+
+  .b2-mk-lbl {
+    width: 60px;
+    max-width: 60px;
+  }
+
+  .b2-mk-strip-outline {
+    display: none;
+  }
+
+  .b2-mk-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    row-gap: 42px;
+    column-gap: 4px;
+    padding: 8px 6px;
+    border: 1.5px solid rgba(35, 32, 28, 0.72);
+    border-radius: 5px 4px 6px 3px;
+    background: rgba(255, 253, 248, 0.72);
+  }
+
+  .b2-mk-plain {
+    background: transparent;
+    border-right-color: rgba(110, 103, 94, 0.2);
+  }
+
+  .b2-mk-lower {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .b2-mk-tallycard {
+    transform: none;
+  }
+
+  .b2-mk-footnote {
+    text-align: left;
+  }
+
+  .b2-mk-checkbin-label {
+    font-size: 0.9rem;
+  }
+}
+
+@container (max-width: 350px) {
+  .b2-mk-borrowed {
+    display: flex;
+    width: 100%;
+  }
+
+  .b2-mk-bin-label {
+    font-size: 0.76rem;
+  }
+
+  .b2-mk-slip {
+    font-size: 0.7rem;
+  }
+
+  .b2-mk-note .margin-note {
+    font-size: 0.86rem;
+  }
+
+  .b2-mk-never {
+    margin-left: 0;
+  }
+
+  .b2-mk-fatecard {
+    padding: 0.38rem 0.3rem;
+  }
+
+  .b2-mk-fatecard-label {
+    font-size: 0.98rem;
+  }
+
+  .b2-mk-fatecard-state {
+    font-size: 0.72rem;
+  }
+
+  .b2-mk-checkbin {
+    padding: 0.3rem 0.25rem;
+  }
+
+  .b2-mk-checkbin-label {
+    font-size: 0.84rem;
+  }
+
+  .b2-mk-checkbin-content {
+    font-size: 0.78rem;
+  }
+
+  .b2-mk-cardtitle {
+    font-size: 0.9rem;
+  }
+}
+
+@container (max-width: 280px) {
+  .b2-mk-stripwrap {
+    padding: 4px 0 8px;
+  }
+
+  .b2-mk-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    row-gap: 40px;
+    column-gap: 4px;
+    padding: 6px 4px;
+  }
+
+  .b2-mk-plain {
+    height: 54px;
+  }
+
+  .b2-mk-tag {
+    top: -33px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .b2-mk-tagtext {
+    font-size: 7.4px;
+  }
+
+  .b2-mk-slotnum {
+    font-size: 0.6rem;
+  }
+
+  .b2-mk-word {
+    font-size: 0.76rem;
+  }
+
+  .b2-mk-state {
+    font-size: 0.58rem;
+  }
+
+  .b2-mk-state-1,
+  .b2-mk-state-2 {
+    font-size: 0.54rem;
+  }
+
+  .b2-mk-lbl {
+    top: calc(100% + 2px);
+    width: 60px;
+    max-width: 60px;
+    font-size: 0.62rem;
+    line-height: 1.05;
+  }
+
+  .b2-mk-stripnotes {
+    gap: 0.15rem 0.45rem;
+  }
+
+  .b2-mk-borrowed {
+    flex-direction: column;
+    gap: 0.04rem;
+    margin-bottom: 0.4rem;
+  }
+
+  .b2-mk-bins {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+    align-items: stretch;
+  }
+
+  .b2-mk-bin {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.3rem;
+    min-height: 46px;
+    padding: 0.25rem 0.4rem;
+    border: 1.5px solid #23201c;
+    border-radius: 4px;
+    background: #f6f0e3;
+  }
+
+  .b2-mk-bin-svg {
+    display: none;
+  }
+
+  .b2-mk-bin-label {
+    justify-content: flex-start;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    font-size: 0.86rem;
+    text-align: left;
+  }
+
+  .b2-mk-bin-slips {
+    position: static;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 2px;
+    width: auto;
+    transform: none;
+  }
+
+  .b2-mk-slip {
+    font-size: 0.68rem;
+  }
+
+  .b2-mk-tally {
+    font-size: 0.88rem;
+  }
+
+  .b2-mk-tallycard {
+    padding: 0.65rem 0.45rem 0.42rem;
+  }
+
+  .b2-mk-cardtitle {
+    font-size: 0.88rem;
+  }
+
+  .b2-mk-tallycols {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.26rem;
+  }
+
+  .b2-mk-tallycol {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .b2-mk-marks {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .b2-mk-mark {
+    max-width: 2.4px;
+    height: 9px;
+  }
+
+  .b2-mk-count {
+    flex: none;
+    min-width: 62px;
+    font-size: 0.8rem;
+    text-align: left;
+  }
+
+  .b2-mk-cardcaption {
+    text-align: left;
+    padding-left: 0.15rem;
+  }
+
+  .b2-mk-footnote {
+    text-align: left;
+  }
+
+  .b2-mk-cards,
+  .b2-mk-checkbins {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+  }
+
+  .b2-mk-fatecard {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0.15rem 0.5rem;
+    min-height: 48px;
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+  }
+
+  .b2-mk-fatecard-label {
+    font-size: 1rem;
+  }
+
+  .b2-mk-card-squig {
+    right: 0.5rem;
+    top: 50%;
+    margin-top: -0.3rem;
+  }
+
+  .b2-mk-checkbin {
+    flex-direction: row;
+    justify-content: space-between;
+    gap: 0.45rem;
+    min-height: 48px;
+    padding: 0.32rem 0.5rem;
+    text-align: left;
+  }
+
+  .b2-mk-checkbin-label {
+    font-size: 0.9rem;
+  }
+
+  .b2-mk-checkbin-content {
+    font-size: 0.8rem;
+    text-align: right;
+  }
+
+  .b2-mk-actions {
+    gap: 0.4rem 0.55rem;
+  }
+
+  .b2-mk-checkwrap > .b2-stamped {
+    top: -0.65rem;
+    right: 0.35rem;
+  }
+}
+
+/* ==========================================================================
+   2.3 — Padding · Ignore the padding.
+   ========================================================================== */
+
+.b2-pad {
+  padding-top: 0.15rem;
+}
+
+.b2-pad-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  min-width: 0;
+}
+
+.b2-pad-left,
+.b2-pad-right {
+  min-width: 0;
+}
+
+.b2-pad-rowtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.45rem;
+  min-width: 0;
+}
+
+.b2-pad-rowtab {
+  flex: 0 1 auto;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0.32rem 0.6rem;
+  border: 1.5px solid #23201c;
+  border-radius: 6px 4px 7px 5px;
+  background: #fffdf8;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.12;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+  cursor: pointer;
+}
+
+.b2-pad-rowtab.is-active {
+  background: rgba(246, 214, 74, 0.56);
+  box-shadow: inset 0 0 0 1px rgba(35, 32, 28, 0.2), 2px 3px 0 rgba(35, 32, 28, 0.14);
+}
+
+.b2-pad-window {
+  position: relative;
+  padding: 14px 13px 16px;
+  border-radius: 5px;
+  background:
+    linear-gradient(180deg, rgba(219, 232, 236, 0.62), rgba(244, 240, 227, 0.46)),
+    #f6f0e3;
+  min-width: 0;
+}
+
+.b2-pad-window-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-pad-strip {
+  position: relative;
+  z-index: 1;
+  padding: 6px 3px 7px;
+  margin-bottom: 10px;
+  border: 1.5px solid rgba(35, 32, 28, 0.55);
+  border-radius: 3px;
+  background: rgba(255, 253, 248, 0.78);
+}
+
+.b2-pad-strip:last-child {
+  margin-bottom: 0;
+}
+
+.b2-pad-strip:not(.is-active) {
+  opacity: 0.56;
+}
+
+.b2-pad-strip.is-active {
+  border-color: #23201c;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.12);
+}
+
+.b2-pad-strip-tag {
+  display: block;
+  margin: 0 0 2px 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.b2-pad-slots {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.b2-pad-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 46px;
+  padding: 3px 1px 2px;
+  border: 1px solid rgba(110, 103, 94, 0.4);
+  border-radius: 3px;
+  background: #fffdf8;
+  overflow: hidden;
+}
+
+.b2-pad-slotnum {
+  position: absolute;
+  top: 2px;
+  left: 3px;
+  z-index: 1;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.56rem;
+  line-height: 1;
+  color: #6e675e;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-pad-token {
+  position: relative;
+  z-index: 1;
+  max-width: 100%;
+  margin-top: 9px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: #23201c;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.b2-pad-tag {
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  padding: 0 3px;
+  border: 1px solid rgba(35, 32, 28, 0.42);
+  border-radius: 999px;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.74rem;
+  line-height: 1.08;
+  color: #23201c;
+}
+
+.b2-pad-blind {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.b2-pad-tube {
+  position: absolute;
+  top: 1px;
+  left: 3px;
+  right: 3px;
+  height: 4px;
+  z-index: 3;
+  border: 1px solid rgba(110, 103, 94, 0.8);
+  border-radius: 2px;
+  background: repeating-linear-gradient(90deg, #eee5d4 0 3px, #cfc7b7 3px 4px);
+}
+
+.b2-pad-cloth {
+  position: absolute;
+  top: 4px;
+  left: 2px;
+  right: 2px;
+  height: calc(100% - 6px);
+  border-radius: 0 0 2px 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(35, 32, 28, 0.68) 0,
+    rgba(35, 32, 28, 0.68) 3px,
+    rgba(35, 32, 28, 0.5) 3px,
+    rgba(35, 32, 28, 0.5) 5px
+  );
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+.b2-pad-bar {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 2px;
+  background: #23201c;
+  opacity: 0;
+}
+
+.b2-pad-cord {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 1px;
+  height: 17px;
+  border-right: 1px dotted #6e675e;
+  opacity: 0;
+}
+
+.b2-pad-cord::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #6e675e;
+}
+
+.b2-pad-slot[data-down="true"] .b2-pad-cloth {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+.b2-pad-slot[data-down="true"] .b2-pad-bar,
+.b2-pad-slot[data-down="true"] .b2-pad-cord {
+  opacity: 1;
+}
+
+.b2-pad-bitstrip {
+  position: relative;
+  margin-top: 0.55rem;
+  padding: 8px 5px 6px;
+  border-radius: 3px;
+  background: rgba(246, 240, 227, 0.78);
+  min-width: 0;
+}
+
+.b2-pad-bitstrip::before,
+.b2-pad-bitstrip::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  z-index: 2;
+  width: 36px;
+  height: 13px;
+  background: rgba(246, 214, 74, 0.6);
+  border-left: 1px dashed rgba(35, 32, 28, 0.24);
+  border-right: 1px dashed rgba(35, 32, 28, 0.24);
+  pointer-events: none;
+}
+
+.b2-pad-bitstrip::before {
+  left: 1px;
+  transform: rotate(-28deg);
+}
+
+.b2-pad-bitstrip::after {
+  right: 1px;
+  transform: rotate(28deg);
+}
+
+.b2-pad-bit-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-pad-bitlabel {
+  position: relative;
+  z-index: 1;
+  display: block;
+  margin: 0 0 3px 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.84rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.b2-pad-bits {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.b2-pad-bit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 2px 1px;
+  border: 1px solid rgba(110, 103, 94, 0.55);
+  border-radius: 3px;
+  background: #fffdf8;
+  color: #23201c;
+  cursor: pointer;
+}
+
+.b2-pad-bit.is-on {
+  background: rgba(246, 214, 74, 0.28);
+}
+
+.b2-pad-bit-slot {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: #6e675e;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-pad-bit-token {
+  max-width: 100%;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  line-height: 1.05;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.b2-pad-bit-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.b2-pad-bitdot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.b2-pad-zeronote {
+  display: flex;
+  align-items: center;
+  gap: 0.22rem;
+  margin-top: 0.38rem;
+  min-width: 0;
+}
+
+.b2-pad-zeronote-arrow {
+  display: block;
+  width: 36px;
+  height: 20px;
+  flex: none;
+  overflow: visible;
+}
+
+.b2-pad-zeronote .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+  max-width: none;
+}
+
+.b2-pad-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.65rem;
+  min-height: 44px;
+  margin-top: 0.42rem;
+  padding: 2px 2px;
+  min-width: 0;
+}
+
+.b2-pad-toggle-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.06rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.b2-pad-toggle > div {
+  min-height: 44px;
+  align-items: center;
+}
+
+.b2-pad-whead {
+  margin: 0 0 0.35rem;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.b2-pad-weights-wrap {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 12px;
+  column-gap: 3px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.b2-pad-weights {
+  grid-column: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.b2-pad-wrow {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.b2-pad-wmeta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.b2-pad-wlabel {
+  flex: 0 0 auto;
+  min-width: 66px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.1;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.b2-pad-hidtag {
+  flex: none;
+  padding: 0 0.22rem;
+  border: 1px solid rgba(110, 103, 94, 0.5);
+  border-radius: 3px;
+  background: rgba(251, 247, 238, 0.7);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.74rem;
+  line-height: 1.2;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.b2-pad-wval {
+  margin-left: auto;
+  flex: none;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #23201c;
+}
+
+.b2-pad-wtrack {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border: 1px solid rgba(110, 103, 94, 0.24);
+  border-radius: 2px;
+  background: rgba(236, 227, 208, 0.82);
+}
+
+.b2-pad-wrow.is-hidden .b2-pad-wtrack {
+  background: repeating-linear-gradient(
+    135deg,
+    rgba(110, 103, 94, 0.26) 0,
+    rgba(110, 103, 94, 0.26) 2px,
+    rgba(236, 227, 208, 0.82) 2px,
+    rgba(236, 227, 208, 0.82) 6px
+  );
+}
+
+.b2-pad-wbar {
+  display: block;
+  height: 100%;
+  border-radius: 1.5px;
+  background: #2f5d8c;
+}
+
+.b2-pad-wbar.is-hidden {
+  min-width: 4px;
+  background: repeating-linear-gradient(135deg, #6e675e 0, #6e675e 2px, #cfc7b7 2px, #cfc7b7 5px);
+  opacity: 0.85;
+}
+
+.b2-pad-brace {
+  grid-column: 2;
+  grid-row: 1;
+  display: block;
+  width: 12px;
+  height: 100%;
+  overflow: visible;
+}
+
+.b2-pad-bracenote {
+  grid-column: 1 / -1;
+  display: block;
+  margin-top: 0.1rem;
+  text-align: right;
+  min-width: 0;
+}
+
+.b2-pad-bracenote .margin-note {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: #6e675e;
+  max-width: none;
+}
+
+.b2-pad-readouts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.12rem 0.28rem;
+  margin-top: 0.45rem;
+  min-width: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.4;
+  color: #23201c;
+  font-variant-numeric: tabular-nums;
+}
+
+.b2-pad-padmax {
+  position: relative;
+  display: inline-block;
+  padding: 0.02rem 0.25rem 0.06rem;
+}
+
+.b2-pad-ring {
+  position: absolute;
+  left: 0;
+  top: -4px;
+  width: 100%;
+  height: calc(100% + 8px);
+  pointer-events: none;
+  overflow: visible;
+}
+
+.b2-pad-dot {
+  color: #6e675e;
+}
+
+.b2-pad-rowsum {
+  font-weight: 600;
+}
+
+/* 2.3 check: six-bit perforated slip */
+
+.b2-pad-chips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.55rem;
+  max-width: 480px;
+  margin-top: 0.15rem;
+}
+
+.b2-pad-chip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  min-height: 52px;
+  padding: 0.38rem 0.5rem;
+  border: 1.5px solid #23201c;
+  border-radius: 5px 3px 6px 4px;
+  background: #fffdf8;
+  color: #23201c;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.b2-pad-chip.is-pressed {
+  background: rgba(246, 214, 74, 0.4);
+}
+
+.b2-pad-chipdots {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
+
+.b2-pad-chipdot {
+  display: block;
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.b2-pad-chiptext {
+  min-width: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.22;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.b2-pad-chip-squig {
+  position: absolute;
+  right: 0.4rem;
+  bottom: 0.15rem;
+  width: 1.55rem;
+  height: 0.66rem;
+  transform: rotate(-5deg);
+}
+
+.b2-pad-chip > .b2-stamped {
+  position: absolute;
+  top: -0.75rem;
+  right: 0.5rem;
+  z-index: 2;
+  padding: 0 0.25rem;
+  border-radius: 2px;
+  background: #fbf7ee;
+  font-size: 0.88rem;
+  transform: rotate(-4deg);
+}
+
+/* 2.3 container queries */
+
+@container (min-width: 481px) and (max-width: 600px) {
+  .b2-pad-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .b2-pad-right {
+    padding-top: 0.1rem;
+  }
+}
+
+@container (max-width: 480px) {
+  .b2-pad-top {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .b2-pad-window {
+    padding: 12px 10px 14px;
+  }
+
+  .b2-pad-right {
+    padding-top: 0.1rem;
+  }
+
+  .b2-pad-chips {
+    max-width: none;
+  }
+
+  .b2-pad-slot {
+    min-height: 46px;
+  }
+}
+
+@container (max-width: 350px) {
+  .b2-pad-rowtabs {
+    gap: 0.35rem;
+  }
+
+  .b2-pad-rowtab {
+    flex: 1 1 auto;
+    padding: 0.3rem 0.45rem;
+    font-size: 0.9rem;
+  }
+
+  .b2-pad-window {
+    padding: 10px 7px 12px;
+  }
+
+  .b2-pad-strip {
+    padding: 5px 2px 6px;
+    margin-bottom: 8px;
+  }
+
+  .b2-pad-slots {
+    gap: 2px;
+  }
+
+  .b2-pad-slot {
+    min-height: 44px;
+    padding: 2px 0 2px;
+  }
+
+  .b2-pad-slotnum {
+    font-size: 0.52rem;
+    left: 2px;
+  }
+
+  .b2-pad-token {
+    margin-top: 9px;
+    font-size: 0.6rem;
+  }
+
+  .b2-pad-tag {
+    padding: 0 2px;
+    font-size: 0.64rem;
+  }
+
+  .b2-pad-bits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .b2-pad-bit {
+    min-height: 48px;
+  }
+
+  .b2-pad-toggle {
+    width: 100%;
+  }
+
+  .b2-pad-toggle > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .b2-pad-readouts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.35rem;
+    align-items: stretch;
+  }
+
+  .b2-pad-dot {
+    display: none;
+  }
+
+  .b2-pad-padmax,
+  .b2-pad-rowsum {
+    display: block;
+    padding: 0.26rem 0.38rem;
+    border: 1px solid rgba(110, 103, 94, 0.32);
+    border-radius: 4px;
+    background: rgba(236, 227, 208, 0.55);
+    font-size: 0.84rem;
+    text-align: center;
+  }
+
+  .b2-pad-zeronote {
+    align-items: flex-start;
+  }
+
+  .b2-pad-zeronote .margin-note {
+    font-size: 0.86rem;
+  }
+
+  .b2-pad-wlabel {
+    min-width: 0;
+    font-size: 0.84rem;
+  }
+
+  .b2-pad-chiptext {
+    font-size: 0.78rem;
+  }
+}
+
+@container (max-width: 280px) {
+  .b2-pad-rowtabs {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .b2-pad-rowtab {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .b2-pad-window {
+    padding: 8px 6px 10px;
+  }
+
+  .b2-pad-strip {
+    padding: 5px 4px 6px;
+  }
+
+  .b2-pad-strip-tag {
+    font-size: 0.74rem;
+  }
+
+  .b2-pad-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .b2-pad-slot {
+    min-height: 46px;
+    padding: 3px 2px 2px;
+  }
+
+  .b2-pad-slotnum {
+    font-size: 0.56rem;
+  }
+
+  .b2-pad-token {
+    margin-top: 9px;
+    font-size: 0.68rem;
+  }
+
+  .b2-pad-tag {
+    padding: 0 3px;
+    font-size: 0.7rem;
+  }
+
+  .b2-pad-bitstrip {
+    padding: 7px 5px 6px;
+  }
+
+  .b2-pad-bits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+  }
+
+  .b2-pad-bit {
+    min-width: 44px;
+    min-height: 48px;
+  }
+
+  .b2-pad-toggle {
+    width: 100%;
+  }
+
+  .b2-pad-toggle > div {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .b2-pad-weights-wrap {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .b2-pad-weights {
+    grid-column: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.5rem;
+  }
+
+  .b2-pad-wrow {
+    padding: 0.26rem 0.32rem;
+    border: 1px solid rgba(110, 103, 94, 0.3);
+    border-radius: 4px;
+    background: rgba(255, 253, 248, 0.55);
+  }
+
+  .b2-pad-wmeta {
+    flex-wrap: wrap;
+    row-gap: 1px;
+  }
+
+  .b2-pad-wlabel {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    font-size: 0.86rem;
+    white-space: normal;
+  }
+
+  .b2-pad-wval {
+    flex: none;
+  }
+
+  .b2-pad-hidtag {
+    order: 3;
+    flex-basis: 100%;
+    width: max-content;
+    font-size: 0.7rem;
+  }
+
+  .b2-pad-wtrack {
+    height: 5px;
+  }
+
+  .b2-pad-brace {
+    display: none;
+  }
+
+  .b2-pad-bracenote {
+    grid-column: 1;
+    text-align: right;
+  }
+
+  .b2-pad-bracenote .margin-note {
+    font-size: 0.82rem;
+  }
+
+  .b2-pad-readouts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.3rem;
+  }
+
+  .b2-pad-padmax,
+  .b2-pad-rowsum {
+    text-align: left;
+  }
+
+  .b2-pad-zeronote {
+    margin-top: 0.32rem;
+  }
+
+  .b2-pad-zeronote-arrow {
+    width: 28px;
+    height: 16px;
+  }
+
+  .b2-pad-chips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+
+  .b2-pad-chip {
+    min-height: 48px;
+  }
+
+  .b2-pad-chiptext {
+    font-size: 0.82rem;
+  }
+
+  .b2-pad-chip > .b2-stamped {
+    top: -0.7rem;
+    right: 0.35rem;
+  }
+}
+
+/* ==========================================================================
+   Motion — normal only. Base styles above are complete static poses.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes b2-sum-stamp {
+    from {
+      opacity: 0;
+      transform: scale(1.06);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes b2-mk-flip {
+    from {
+      opacity: 0.6;
+      transform: rotate(-6deg);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(0deg);
+    }
+  }
+
+  .b2-sum-slot {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+
+  .b2-sum-strips,
+  .b2-sum-card {
+    animation: b2-sum-stamp 200ms ease-out both;
+    transform-origin: center top;
+  }
+
+  .b2-ln-bar {
+    transition: left 180ms ease-out;
+  }
+
+  .b2-ln-series {
+    transition: opacity 180ms ease-out;
+  }
+
+  .b2-ln-stop,
+  .b2-ln-bp {
+    transition: background-color 140ms ease-out, box-shadow 140ms ease-out;
+  }
+
+  .b2-mk-state {
+    animation: b2-mk-flip 160ms ease-out both;
+    transform-origin: center;
+  }
+
+  .b2-mk-target,
+  .b2-mk-fatecard,
+  .b2-mk-checkbin {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+
+  .b2-pad-cloth {
+    transition: transform 180ms ease-out, opacity 180ms ease-out;
+  }
+
+  .b2-pad-bar,
+  .b2-pad-cord {
+    transition: opacity 180ms ease-out;
+  }
+
+  .b2-pad-wbar {
+    transition: width 180ms ease-out;
+  }
+
+  .b2-pad-rowtab,
+  .b2-pad-bit,
+  .b2-pad-chip,
+  .b2-proof-btn {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+}

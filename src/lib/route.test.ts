@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookHash, gpt2Hash, lessonHash, parseRoute } from "./route";
+import { bookHash, buildCourseHash, gpt2Hash, lessonHash, parseRoute } from "./route";
 
 describe("parseRoute", () => {
   it("opens the library on an empty, root, or home hash", () => {
@@ -60,6 +60,35 @@ describe("gpt2Hash", () => {
     expect(gpt2Hash(6, 3)).toBe("#gpt2/6/3");
     expect(gpt2Hash(0, -2)).toBe("#gpt2/1/0");
     expect(gpt2Hash(99, 99)).toBe("#gpt2/6/3");
+  });
+});
+
+describe("Building LLM Courses 02–04", () => {
+  it("parses llama3, bert and mixtral routes with the same defaults as GPT-2", () => {
+    for (const kind of ["llama3", "bert", "mixtral"] as const) {
+      expect(parseRoute(`#${kind}`)).toEqual({ kind, lesson: 1, chapter: 0 });
+      expect(parseRoute(`#/${kind}`)).toEqual({ kind, lesson: 1, chapter: 0 });
+      expect(parseRoute(`#${kind}/4`)).toEqual({ kind, lesson: 4, chapter: 0 });
+      expect(parseRoute(`#${kind}/6/3`)).toEqual({ kind, lesson: 6, chapter: 3 });
+      expect(parseRoute(`#${kind.toUpperCase()}/2/1`)).toEqual({ kind, lesson: 2, chapter: 1 });
+    }
+  });
+
+  it("recovers politely from out-of-range lesson or chapter numbers", () => {
+    for (const kind of ["llama3", "bert", "mixtral"] as const) {
+      expect(parseRoute(`#${kind}/0`)).toEqual({ kind, lesson: 1, chapter: 0 });
+      expect(parseRoute(`#${kind}/9/2`)).toEqual({ kind, lesson: 1, chapter: 0 });
+      expect(parseRoute(`#${kind}/4/99`)).toEqual({ kind, lesson: 4, chapter: 0 });
+      expect(parseRoute(`#${kind}/2/-1`)).toEqual({ kind: "home" });
+    }
+  });
+
+  it("builds canonical hashes for every course and clamps both numbers", () => {
+    expect(buildCourseHash("gpt2", 1, 0)).toBe("#gpt2/1/0");
+    expect(buildCourseHash("llama3", 6, 3)).toBe("#llama3/6/3");
+    expect(buildCourseHash("bert", 0, -2)).toBe("#bert/1/0");
+    expect(buildCourseHash("mixtral", 99, 99)).toBe("#mixtral/6/3");
+    expect(gpt2Hash(2, 1)).toBe("#gpt2/2/1");
   });
 });
 

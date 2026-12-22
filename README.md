@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://abhinav-prabhakar.github.io/LLMsExplained/">
-  <img src="assets/home.webp" alt="Field Notes — a library homepage with an open cloth-bound book, a live attention demo, the shelf of seven books and a Building LLM workshop corner" width="900" />
+  <img src="assets/home.webp" alt="Field Notes — a library homepage with an open cloth-bound book, a live attention demo and the Field Notes shelf" width="900" />
 </a>
 
 # LLMsExplained
@@ -10,7 +10,11 @@
 
 [![Open the library](https://img.shields.io/badge/open_the_library-live-f6d64a?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/)
 [![Field Notes](https://img.shields.io/badge/Field_Notes-7_books_·_56_chapters-2f5d8c?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/)
+[![Building LLM](https://img.shields.io/badge/Building_LLM-4_courses_·_96_chapters-c8462f?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/#build)
 [![GPT-2 from scratch](https://img.shields.io/badge/GPT--2_from_scratch-24_chapters-c8462f?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/#gpt2/1/0)
+[![Llama 3 from scratch](https://img.shields.io/badge/Llama_3_from_scratch-24_chapters-3e4b86?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/#llama3/1/0)
+[![BERT from scratch](https://img.shields.io/badge/BERT_from_scratch-24_chapters-7a5236?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/#bert/1/0)
+[![Mixtral from scratch](https://img.shields.io/badge/Mixtral_from_scratch-24_chapters-5f682f?style=flat-square&labelColor=23201c)](https://abhinav-prabhakar.github.io/LLMsExplained/#mixtral/1/0)
 [![Python + NumPy](https://img.shields.io/badge/Python_+_NumPy-tested-F2E8D5?style=flat-square&labelColor=23201c)](#building-llm)
 [![React](https://img.shields.io/badge/React-19-2f5d8c?style=flat-square&labelColor=23201c)](https://react.dev)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-2f5d8c?style=flat-square&labelColor=23201c)](https://www.typescriptlang.org)
@@ -19,22 +23,22 @@
 [![License](https://img.shields.io/badge/license-MIT-bfe3c6?style=flat-square&labelColor=23201c)](LICENSE)
 [![Stars](https://img.shields.io/github/stars/Abhinav-Prabhakar/LLMsExplained?style=flat-square&labelColor=23201c&color=f6d64a)](https://github.com/Abhinav-Prabhakar/LLMsExplained/stargazers)
 
-**Seven thin books, read in order. Plus a workshop where you rebuild GPT-2 from scratch.**
+**Seven thin books, read in order. Plus four workshops that rebuild GPT-2, Llama 3, BERT, and Mixtral from scratch.**
 
 </div>
 
-A small lending library of hand-drawn, interactive field notebooks that take you from one sentence to a language model — and then to one you built yourself.
+A small lending library of hand-drawn, interactive field notebooks that take you from one sentence to a language model — and then to four you rebuilt yourself.
 
 **Field Notes** is the reading shelf: seven cloth-bound books, eight short chapters each (56 chapters), from *How Attention Works* through embeddings, the transformer block, training, sampling, alignment, and a capstone that presses a tiny GPT onto one sheet. Every page is a drawn scene, a live interaction, and arithmetic that actually comes from the toy model.
 
-**Building LLM** is the workshop below the shelf. Course 01, *Re-building GPT-2 from scratch*, is 24 chapters in 6 lessons — next token, vectors, attention, the block, training, and generation — where every chapter pairs a drawn explanation with a runnable Python + NumPy snippet. A real Tiny GPT-2 (120,576 parameters) trains in the browser's data: loss falls from 5.5456 to 0.0787 over 800 steps, gradient-checked to 8.1e-7 relative error.
+**Building LLM** is the workshop below the shelf: four cloth-bound courses, six lessons and 24 chapters each (96 chapters), every chapter pairing a drawn explanation with a runnable Python + NumPy snippet, an inline check, and its own interaction. Each course trains a real tiny model on its own corpus and ships the saved run; the numbers in the margins and the drawings never disagree.
 
 <a href="https://abhinav-prabhakar.github.io/LLMsExplained/">
   <img src="assets/shelf.webp" alt="The shelf — all seven Field Notes books with their cloth covers and illustrated vignettes" width="100%" />
 </a>
 
 <a href="https://abhinav-prabhakar.github.io/LLMsExplained/#gpt2/1/3">
-  <img src="assets/build.webp" alt="Building LLM — the Re-building GPT-2 from scratch course cover, six-lesson syllabus and three upcoming workshop covers" width="100%" />
+  <img src="assets/build.webp" alt="Building LLM — the four-volume boxed set on the workshop bench: Re-building GPT-2, Llama 3, BERT and Mixtral from scratch, with their cloth covers and lesson indexes" width="100%" />
 </a>
 
 <table>
@@ -97,17 +101,33 @@ A small lending library of hand-drawn, interactive field notebooks that take you
 
 <h2 id="building-llm">Building LLM</h2>
 
-- **Course 01 — Re-building GPT-2 from scratch.** Six lessons, four chapters each, at `#gpt2/1/0` … `#gpt2/6/3`:
-  1. **Next token** — the prediction machine, BPE, tensors, exploded blueprint.
-  2. **Vectors** — embedding lookup, position stamps, LayerNorm, the residual stream.
-  3. **Attention** — Q/K/V, causal mask, four heads, the NumPy attention function line by line.
-  4. **Block** — GELU + MLP, pre-LN residual bypass, stacking, the tied head, one dry run.
-  5. **Training** — cross-entropy, backpropagation, AdamW, and the real 800-step run.
-  6. **Generate** — temperature, top-k, top-p, the KV cache, scaling dials to GPT-2 small (124,439,808 params), recap.
-- **Python + NumPy only.** Every chapter snippet is standard-library Python plus NumPy and was run to check its printed output. The single custom highlighter lives in [`src/gpt2/kit/python.ts`](src/gpt2/kit/python.ts) with tests.
-- **One honest lab run.** [`scripts/tiny_gpt2_lab.py`](scripts/tiny_gpt2_lab.py) trains the course's canonical 120,576-parameter Tiny GPT-2 (vocab 256 bytes, block 64, embd 64, 4 heads, 2 layers, MLP 256) on the canonical prompt distribution (`the cat sat on the` → `mat`, `rug`, …). Gradient check: max relative error `8.132e-07`. 800 steps in ~24 s on CPU; loss `5.5456 → 0.078682`. The site ships the saved run in [`src/gpt2/lab/tinyRun.json`](src/gpt2/lab/tinyRun.json), verified by `tinyRun.test.ts`, and Lesson 5 replays its six checkpoints.
-- **A course shell built for two axes.** Lesson divider tabs along the top edge at ≥1080px, the active lesson's four chapter tabs on the right rail, a shared Contents drawer on compact screens, a 24-tick progress strip, and Back/Next that crosses lesson boundaries.
-- **Coming next on the bench:** Llama 3, BERT, and Mixtral covers wait below the live course as future workshop courses.
+- **Course 01 — Re-building GPT-2 from scratch.** Six lessons, four chapters each, at `#gpt2/1/0` … `#gpt2/6/3`: **Next token**, **Vectors**, **Attention**, **Block**, **Training**, **Generate**. A real Tiny GPT-2 (120,576 parameters) trains in the browser's data: loss falls from 5.5456 to 0.0787 over 800 steps, gradient-checked to 8.1e-7 relative error; the saved run fills Lesson 5 and scales to GPT-2 small (124,439,808 parameters).
+- **Course 02 — Re-building Llama 3 from scratch.** Six lessons at `#llama3/1/0` … `#llama3/6/3`: **New llama**, **Clean signals**, **Grouped look**, **SwiGLU feed**, **Training run**, **Serve at size**. Tiny Llama is 125,248 parameters with a 128,256-piece vocabulary, RMSNorm, RoPE and grouped attention; the real 700-step lab run drops loss from 5.5056 to 0.0707, and `"the harbor at dawn was"` becomes `"the harbor at dawn was quiet"`. The last lesson scales to Llama 3 8B (8,030,261,248 parameters) and 70B (70,553,706,496).
+- **Course 03 — Re-building BERT from scratch.** Six lessons at `#bert/1/0` … `#bert/6/3`: **Blank filler**, **Three stamps**, **Both ways**, **Encoder**, **Pretraining**, **Use the reader**. Tiny BERT is 129,798 parameters with WordPiece, post-LayerNorm, bidirectional attention and a tied MLM decoder; the real 1,500-step run drops loss from 5.5591 to 0.0890 and fills `"the cat sat on the [MASK]"` with `mat`. The final lesson scales to BERT-base (110,106,428 parameters) and BERT-large (336,226,108).
+- **Course 04 — Re-building Mixtral from scratch.** Six lessons at `#mixtral/1/0` … `#mixtral/6/3`: **Two experts**, **Shared road**, **The router**, **Load & stack**, **Training mix**, **Serve the mix**. Tiny Mixtral is 255,296 parameters in total with 107,840 awake per token — 8 SwiGLU experts, top-2 routing, shared GQA attention; the real 700-step run drops loss from 5.5697 to 0.0765, keeps every expert busy, and `"the train pulled into the"` becomes `"the train pulled into the station"`. The last lesson scales to Mixtral 8x7B (46,702,792,704 parameters installed, 12,879,925,248 active).
+- **Python + NumPy only.** Every chapter snippet is standard-library Python plus NumPy and was run to check its printed output. The one custom highlighter lives in [`src/gpt2/kit/python.ts`](src/gpt2/kit/python.ts) with tests, and the chapter kit is shared by all four courses.
+- **Four honest lab runs.** [`tiny_gpt2_lab.py`](scripts/tiny_gpt2_lab.py), [`tiny_llama_lab.py`](scripts/tiny_llama_lab.py), [`tiny_bert_lab.py`](scripts/tiny_bert_lab.py) and [`tiny_mixtral_lab.py`](scripts/tiny_mixtral_lab.py) train each course's canonical tiny model on CPU; the saved runs live in `src/<course>/lab/tinyRun.json` with unit tests, and each course's Lesson 5 replays its real checkpoints.
+- **One shell, four courses.** A shared course shell gives each subject six lesson divider tabs along the top edge at ≥1080px, the active lesson's four chapter tabs on the right rail, a compact Contents drawer at narrow widths, a 24-tick progress strip, and Back/Next that crosses lesson boundaries. Every course has its own cloth colour and art; the final chapter of each folds the whole build onto one printable field-guide page.
+
+<table>
+  <tr>
+    <td width="33%" align="center" valign="top">
+      <a href="assets/llama3.webp"><img src="assets/llama3.webp" alt="Llama 3 course — a chapter from Re-building Llama 3" width="100%" /></a>
+      <br />
+      <sub><b>Re-building Llama 3.</b> Grouped attention, SwiGLU and a Tiny Llama run.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="assets/bert.webp"><img src="assets/bert.webp" alt="BERT course — a chapter from Re-building BERT" width="100%" /></a>
+      <br />
+      <sub><b>Re-building BERT.</b> A two-way reader that fills the blank.</sub>
+    </td>
+    <td width="33%" align="center" valign="top">
+      <a href="assets/mixtral.webp"><img src="assets/mixtral.webp" alt="Mixtral course — a chapter from Re-building Mixtral from scratch" width="100%" /></a>
+      <br />
+      <sub><b>Re-building Mixtral.</b> Eight experts, two picked, one NumPy array at a time.</sub>
+    </td>
+  </tr>
+</table>
 
 <h2 id="field-notes">Field Notes, Books 01–07</h2>
 
@@ -123,10 +143,10 @@ A small lending library of hand-drawn, interactive field notebooks that take you
 
 <h2 id="inside">What's inside</h2>
 
-- **A library-desk homepage.** An open cloth-bound book whose right leaf is a live attention playground, looping hand-drawn vignettes on every cover, a chapter contents card, a manila checkout pocket — and a second "Building LLM" workshop shelf below with a live GPT-2 cover, six-lesson syllabus and three upcoming covers.
-- **A shelf that is fully bound.** All seven Field Notes covers are live links to `#<book>/0`, each with its own cloth colour and animated vignette; the top bar's *Building LLM* button scrolls to the workshop section.
+- **A library-desk homepage.** An open cloth-bound book whose right leaf is a live attention playground, looping hand-drawn vignettes on every cover, a chapter contents card, a manila checkout pocket — and a second "Building LLM" workshop shelf below with four live cloth-bound course volumes, each with its own cloth, vignette, stamp, blurb and ruled six-lesson index.
+- **A shelf that is fully bound.** All seven Field Notes covers and all four Building LLM courses are live links; the top bar's *Building LLM* button scrolls to the workshop section.
 - **Predict first.** Most chapters ask for a guess before they show the answer. Wrong answers get a nudge, not a cross.
-- **Real arithmetic.** Field Notes scores, softmax weights, mixes and multi-head patterns run on one hardcoded toy model in [`src/lib/model.ts`](src/lib/model.ts); Book 05's sampler maths is tested in [`src/books/sampling/sampler.test.ts`](src/books/sampling/sampler.test.ts); GPT-2's canonical numbers and saved lab run are tested in `src/content/gpt2.test.ts` and `src/gpt2/lab/tinyRun.test.ts`. The drawings and the maths never disagree.
+- **Real arithmetic.** Field Notes scores, softmax weights, mixes and multi-head patterns run on one hardcoded toy model in [`src/lib/model.ts`](src/lib/model.ts); Book 05's sampler maths is tested in [`src/books/sampling/sampler.test.ts`](src/books/sampling/sampler.test.ts); every course's canonical numbers and saved lab run are tested in `src/content/*.test.ts` and `src/*/lab/tinyRun.test.ts`. The drawings and the maths never disagree.
 - **Hand-drawn, not clip-art.** Every frame, underline, arrow, cover vignette and dial is sketched live with Rough.js or inline SVG.
 - **Calm by default.** Every loop rests as a still illustration under `prefers-reduced-motion`, all chapter interactions have a complete static pose, and a fixed toggle pauses the ambient motion on demand. Everything is keyboard/tap operable; colour is never the only signal.
 - **One file at the end.** The production build inlines everything into a single self-contained `docs/index.html` — no backend, no API keys, served from `main` / `docs`.
@@ -136,15 +156,17 @@ A small lending library of hand-drawn, interactive field notebooks that take you
 ```bash
 npm install
 npm run dev      # http://localhost:5173
-npm test         # attention math, routes, catalogue sync, GPT-2 lab data, sampler, book math
+npm test         # attention math, routes, catalogue sync, course data, lab runs, sampler, book math
 npm run build    # writes docs/index.html
 npm run preview  # serve the built notebook
 
-python3 scripts/tiny_gpt2_lab.py            # retrain the real Tiny GPT-2 (~25 s CPU)
-TINY_LAB_SMOKE=1 python3 scripts/tiny_gpt2_lab.py   # quick smoke run
+python3 scripts/tiny_gpt2_lab.py             # retrain Tiny GPT-2 (~25 s CPU)
+python3 scripts/tiny_llama_lab.py            # retrain Tiny Llama
+python3 scripts/tiny_bert_lab.py             # retrain Tiny BERT
+python3 scripts/tiny_mixtral_lab.py          # retrain Tiny Mixtral
 ```
 
-Routes are plain hashes in [`src/lib/route.ts`](src/lib/route.ts): `#attention/<0-7>` (and legacy `#0` … `#7`) for Book 01, `#embeddings|block|training|sampling|alignment|capstone/<0-7>` for Books 02–07, `#gpt2/<lesson 1-6>/<chapter 0-3>` for the workshop course, and the bare hash for the homepage.
+Routes are plain hashes in [`src/lib/route.ts`](src/lib/route.ts): `#attention/<0-7>` (and legacy `#0` … `#7`) for Book 01, `#embeddings|block|training|sampling|alignment|capstone/<0-7>` for Books 02–07, `#gpt2|llama3|bert|mixtral/<lesson 1-6>/<chapter 0-3>` for the four workshop courses, and the bare hash for the homepage.
 
 Built with [React](https://react.dev), [Vite](https://vite.dev), [Rough.js](https://roughjs.com), [Tailwind CSS](https://tailwindcss.com), and [Atkinson Hyperlegible](https://www.brailleinstitute.org/freefont/), Patrick Hand and Caveat.
 

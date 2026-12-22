@@ -3,17 +3,23 @@
 //   "" / "#home" / "#library"          → homepage
 //   "#attention" / "#attention/<0-7>"  → How Attention Works (Book 01)
 //   "#gpt2" / "#gpt2/<lesson>/<chap>"  → Re-building GPT-2 from scratch
+//   "#llama3" / "#bert" / "#mixtral"   → Building LLM Courses 02–04
 //   "#<book>" / "#<book>/<0-7>"        → Field Notes Books 02–07
 //   legacy "#0"…"#7"                   → How Attention Works chapter
 //
-// Lessons in the GPT-2 course are 1-based (1…6); chapters inside a lesson are
-// 0-based (0…3). Field Notes books all have 8 chapters (0…7). Unknown hashes
-// fall back to the homepage.
+// Lessons in the Building LLM courses are 1-based (1…6); chapters inside a
+// lesson are 0-based (0…3). Field Notes books all have 8 chapters (0…7).
+// Unknown hashes fall back to the homepage.
 
 export const LESSON_CHAPTERS = 8;
 export const GPT2_LESSONS = 6;
 export const GPT2_CHAPTERS = 4;
+export const BUILD_CHAPTERS = 4;
 export const BOOK_CHAPTERS = 8;
+
+export const BUILD_COURSE_IDS = ["gpt2", "llama3", "bert", "mixtral"] as const;
+export type BuildCourseId = (typeof BUILD_COURSE_IDS)[number];
+export type AdditionalBuildCourseId = Exclude<BuildCourseId, "gpt2">;
 
 export const BOOK_IDS = [
   "embeddings",
@@ -30,6 +36,7 @@ export type Route =
   | { kind: "home" }
   | { kind: "lesson"; chapter: number }
   | { kind: "gpt2"; lesson: number; chapter: number }
+  | { kind: AdditionalBuildCourseId; lesson: number; chapter: number }
   | { kind: "book"; book: BookId; chapter: number };
 
 function intInRange(raw: string, min: number, max: number, fallback: number): number {
@@ -53,13 +60,14 @@ export function parseRoute(hash: string): Route {
     return { kind: "lesson", chapter: n };
   }
 
-  const gpt2 = raw.match(/^gpt2(?:\/(\d+))?(?:\/(\d+))?$/);
-  if (gpt2) {
-    if (gpt2[1] === undefined) return { kind: "gpt2", lesson: 1, chapter: 0 };
-    const lesson = Number.parseInt(gpt2[1], 10);
-    if (lesson < 1 || lesson > GPT2_LESSONS) return { kind: "gpt2", lesson: 1, chapter: 0 };
-    const chapter = gpt2[2] === undefined ? 0 : intInRange(gpt2[2], 0, GPT2_CHAPTERS - 1, 0);
-    return { kind: "gpt2", lesson, chapter };
+  const build = raw.match(/^(gpt2|llama3|bert|mixtral)(?:\/(\d+))?(?:\/(\d+))?$/);
+  if (build) {
+    const kind = build[1] as BuildCourseId;
+    const lesson = build[2] === undefined ? 1 : Number.parseInt(build[2], 10);
+    const safeLesson = lesson >= 1 && lesson <= GPT2_LESSONS ? lesson : 1;
+    const chapter = build[3] === undefined ? 0 : intInRange(build[3], 0, BUILD_CHAPTERS - 1, 0);
+    const safeChapter = build[2] !== undefined && !(lesson >= 1 && lesson <= GPT2_LESSONS) ? 0 : chapter;
+    return { kind, lesson: safeLesson, chapter: safeChapter } as Route;
   }
 
   const book = raw.match(/^([a-z]+)(?:\/(\d+))?$/);
@@ -77,9 +85,14 @@ export function lessonHash(chapter: number): string {
 }
 
 export function gpt2Hash(lesson: number, chapter: number): string {
+  return buildCourseHash("gpt2", lesson, chapter);
+}
+
+/** Canonical hash for any Building LLM course, clamping both numbers. */
+export function buildCourseHash(course: BuildCourseId, lesson: number, chapter: number): string {
   const l = Math.max(1, Math.min(GPT2_LESSONS, Math.trunc(lesson)));
-  const c = Math.max(0, Math.min(GPT2_CHAPTERS - 1, Math.trunc(chapter)));
-  return `#gpt2/${l}/${c}`;
+  const c = Math.max(0, Math.min(BUILD_CHAPTERS - 1, Math.trunc(chapter)));
+  return `#${course}/${l}/${c}`;
 }
 
 export function bookHash(book: BookId, chapter: number): string {

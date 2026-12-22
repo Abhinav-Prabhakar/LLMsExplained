@@ -1,0 +1,4872 @@
+/* ==========================================================================
+   Mixtral · Lesson 6 — Serve the mixture
+   Every class, custom property and keyframe is scoped with .mx6- / mx6-.
+   Layout uses container queries on the four chapter roots for the design
+   widths 608 / 480 / 350 / 280 px.
+   All animation and transition rules live inside
+   @media (prefers-reduced-motion: no-preference); static poses are complete.
+   ========================================================================== */
+
+.mx6-kv,
+.mx6-bt,
+.mx6-sc,
+.mx6-op {
+  container-type: inline-size;
+  container-name: mx6;
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  color: #23201c;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+.mx6-kv *,
+.mx6-kv *::before,
+.mx6-kv *::after,
+.mx6-bt *,
+.mx6-bt *::before,
+.mx6-bt *::after,
+.mx6-sc *,
+.mx6-sc *::before,
+.mx6-sc *::after,
+.mx6-op *,
+.mx6-op *::before,
+.mx6-op *::after {
+  box-sizing: border-box;
+}
+
+.mx6-kv p,
+.mx6-bt p,
+.mx6-sc p,
+.mx6-op p,
+.mx6-kv h2,
+.mx6-kv h3,
+.mx6-bt h2,
+.mx6-bt h3,
+.mx6-sc h2,
+.mx6-sc h3,
+.mx6-op h2,
+.mx6-op h3,
+.mx6-kv ul,
+.mx6-bt ul,
+.mx6-sc ul,
+.mx6-op ul {
+  margin: 0;
+}
+
+.mx6-kv button,
+.mx6-bt button,
+.mx6-sc button,
+.mx6-op button {
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mx6-kv button:focus-visible,
+.mx6-bt button:focus-visible,
+.mx6-sc button:focus-visible,
+.mx6-op button:focus-visible,
+.mx6-kv input:focus-visible,
+.mx6-bt input:focus-visible,
+.mx6-sc input:focus-visible {
+  outline: 2.5px dashed #2f5d8c;
+  outline-offset: 3px;
+}
+
+/* ---------- Shared prose, links, controls, SVG helpers ---------- */
+
+.mx6-prose {
+  max-width: 62ch;
+  margin-top: 1.25rem;
+  min-width: 0;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.04rem;
+  line-height: 1.6;
+  color: #2c2822;
+}
+
+.mx6-prose:first-child {
+  margin-top: 0;
+}
+
+.mx6-bridge {
+  margin-top: 1.5rem;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: #23201c;
+}
+
+.mx6-sr {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.mx6-tick {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: 22px;
+  height: 22px;
+  vertical-align: -4px;
+}
+
+.mx6-pencil-ring {
+  position: absolute;
+  pointer-events: none;
+  display: block;
+}
+
+.mx6-tally-glyph {
+  display: inline-block;
+  flex: 0 0 auto;
+  color: #23201c;
+}
+
+.mx6-tally-glyph path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.mx6-linkbtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 4px 2px;
+  border: 0;
+  background: transparent;
+  color: #2f5d8c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.06rem;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.4px;
+  cursor: pointer;
+}
+
+.mx6-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1.7px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.16);
+}
+
+.mx6-step-btn:disabled {
+  opacity: 0.4;
+  box-shadow: none;
+}
+
+.mx6-kv input[type="range"],
+.mx6-bt input[type="range"],
+.mx6-sc input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.mx6-kv input[type="range"]::-webkit-slider-runnable-track,
+.mx6-bt input[type="range"]::-webkit-slider-runnable-track,
+.mx6-sc input[type="range"]::-webkit-slider-runnable-track {
+  height: 8px;
+  border: 1.4px solid #6e675e;
+  border-radius: 5px;
+  background: #fbf7ee;
+}
+
+.mx6-kv input[type="range"]::-webkit-slider-thumb,
+.mx6-bt input[type="range"]::-webkit-slider-thumb,
+.mx6-sc input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  margin-top: -11.5px;
+  border: 2.5px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.18);
+}
+
+.mx6-kv input[type="range"]::-moz-range-track,
+.mx6-bt input[type="range"]::-moz-range-track,
+.mx6-sc input[type="range"]::-moz-range-track {
+  height: 8px;
+  border: 1.4px solid #6e675e;
+  border-radius: 5px;
+  background: #fbf7ee;
+}
+
+.mx6-kv input[type="range"]::-moz-range-thumb,
+.mx6-bt input[type="range"]::-moz-range-thumb,
+.mx6-sc input[type="range"]::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border: 2.5px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.18);
+}
+
+.mx6-sc input[type="range"]:disabled {
+  cursor: not-allowed;
+  opacity: 0.48;
+}
+
+/* ==========================================================================
+   6.0 — KV cache · spool bench, measuring tape, readouts
+   ========================================================================== */
+
+.mx6-kv-scene {
+  margin-top: 1.15rem;
+  min-width: 0;
+}
+
+.mx6-kv-bench {
+  display: grid;
+  grid-template-columns: 196px 60px minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+  min-width: 0;
+}
+
+.mx6-kv-spool-bench {
+  position: relative;
+  min-width: 0;
+  padding-top: 30px;
+}
+
+.mx6-kv-bracket {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.05;
+  color: #6e675e;
+}
+
+.mx6-kv-bracket svg {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: 1px;
+}
+
+.mx6-kv-spools {
+  position: relative;
+  width: 100%;
+  height: 316px;
+}
+
+.mx6-kv-plank {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.mx6-kv-spool-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  height: 100%;
+  padding: 10px 9px;
+}
+
+.mx6-kv-spool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+}
+
+.mx6-kv-spool svg {
+  display: block;
+  width: 32px;
+  max-width: 92%;
+  height: auto;
+}
+
+.mx6-kv-spool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin-top: 8px;
+  align-items: flex-start;
+}
+
+.mx6-kv-spool-tag {
+  display: inline-block;
+  padding: 2px 6px;
+  background: #f4eee0;
+  color: #6e675e;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.12;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.12);
+}
+
+.mx6-kv-spool-tag-a {
+  transform: rotate(-1.4deg);
+}
+
+.mx6-kv-spool-tag-b {
+  color: #2f5d8c;
+  transform: rotate(1deg);
+}
+
+.mx6-kv-tape-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 60px;
+  padding-top: 24px;
+  min-width: 0;
+}
+
+.mx6-kv-bundle {
+  position: absolute;
+  top: 38px;
+  left: -34px;
+  width: 40px;
+  height: 28px;
+  z-index: 3;
+  overflow: visible;
+}
+
+.mx6-kv-tape {
+  position: relative;
+  width: 52px;
+  height: 320px;
+  background: rgba(246, 214, 74, 0.24);
+  overflow: visible;
+}
+
+.mx6-kv-tape-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.mx6-kv-tape-fill {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  height: var(--mx6-fill, 100%);
+  z-index: 0;
+  background: repeating-linear-gradient(
+      to right,
+      rgba(35, 32, 28, 0.08) 0,
+      rgba(35, 32, 28, 0.08) 1px,
+      transparent 1px,
+      transparent 9px
+    ),
+    rgba(246, 214, 74, 0.72);
+  border-radius: 1px;
+}
+
+.mx6-kv-kv-tick {
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-kv-kv-tick > span {
+  position: absolute;
+  left: 7px;
+  bottom: 4px;
+  white-space: nowrap;
+}
+
+.mx6-kv-kv-tick::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  width: 11px;
+  border-top: 1.2px solid #6e675e;
+}
+
+.mx6-kv-tick-0 {
+  bottom: 0;
+}
+
+.mx6-kv-tick-8k {
+  bottom: 25%;
+}
+
+.mx6-kv-tick-16k {
+  bottom: 50%;
+}
+
+.mx6-kv-tick-24k {
+  bottom: 75%;
+}
+
+.mx6-kv-tick-top {
+  bottom: 100%;
+}
+
+.mx6-kv-tick-top::before {
+  left: 4px;
+  width: 44px;
+}
+
+.mx6-kv-tick-mid,
+.mx6-kv-tick-short {
+  display: none;
+}
+
+.mx6-kv-tick-top .mx6-kv-tick-full {
+  left: 50%;
+  bottom: 4px;
+  transform: translateX(-50%);
+  background: #fbf7ee;
+  padding: 0 3px;
+  font-size: 0.68rem;
+}
+
+.mx6-kv-flag {
+  position: absolute;
+  z-index: 4;
+  left: -1px;
+  width: 54px;
+  bottom: clamp(0%, calc(var(--mx6-fill, 100%) - 18px), calc(100% - 34px));
+  padding: 3px 2px 4px;
+  background: #c8462f;
+  color: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.68rem;
+  line-height: 1.05;
+  text-align: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.15);
+}
+
+.mx6-kv-flag-num,
+.mx6-kv-flag-word {
+  display: block;
+}
+
+.mx6-kv-flag-word {
+  font-size: 0.62rem;
+}
+
+.mx6-kv-tape-foot {
+  width: 118px;
+  margin-top: 8px;
+  margin-left: 2px;
+  transform: translateX(-50%);
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.8rem;
+  line-height: 1.15;
+  text-align: center;
+  color: #6e675e;
+}
+
+.mx6-kv-readout-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mx6-kv-readouts {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mx6-kv-readout {
+  padding: 7px 0 6px;
+  border-bottom: 1px solid rgba(110, 103, 94, 0.34);
+  min-width: 0;
+}
+
+.mx6-kv-readout:first-child {
+  padding-top: 0;
+}
+
+.mx6-kv-readout-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mx6-kv-readout-key {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.mx6-kv-readout-val {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.55rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: #2f5d8c;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.mx6-kv-readout-sub {
+  display: block;
+  margin-top: 1px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.76rem;
+  line-height: 1.25;
+  color: #6e675e;
+  text-align: right;
+}
+
+.mx6-kv-units {
+  margin: 4px 0 10px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-kv-arith {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mx6-kv-arith-pencil {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.2;
+  color: #6e675e;
+  transform: rotate(-0.8deg);
+  transform-origin: left center;
+}
+
+.mx6-kv-arith-gib {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+}
+
+.mx6-kv-gib-circled {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx6-kv-gib-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mx6-kv-gib-circled > span {
+  position: relative;
+}
+
+.mx6-kv-gib-note {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-kv-expert-strip {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-top: 24px;
+  padding: 10px 14px 11px;
+  background: #f4eee0;
+  box-shadow: 2px 2px 0 rgba(35, 32, 28, 0.12);
+  transform: rotate(-0.25deg);
+}
+
+.mx6-kv-expert-strip::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 32px;
+  width: 58px;
+  height: 15px;
+  background: rgba(246, 214, 74, 0.62);
+  transform: rotate(-2deg);
+  pointer-events: none;
+}
+
+.mx6-kv-expert-line {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.2;
+  color: #23201c;
+}
+
+.mx6-kv-stamp {
+  display: inline-block;
+  padding: 1px 6px 2px;
+  border: 2px solid #c8462f;
+  border-radius: 2px;
+  color: #c8462f;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.78rem;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  transform: rotate(-4deg);
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.mx6-kv-expert-list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mx6-kv-expert-item {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.72rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-kv-expert-item svg {
+  display: block;
+  width: 26px;
+  height: 20px;
+}
+
+/* ---------- 6.0 check tags ---------- */
+
+.mx6-kv-check {
+  margin-top: 1.3rem;
+  min-width: 0;
+}
+
+.mx6-kv-check-prompt {
+  margin-bottom: 9px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.3;
+  color: #6e675e;
+}
+
+.mx6-kv-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-left: 8px;
+}
+
+.mx6-kv-tag {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 18px 8px 20px;
+  border: 0;
+  border-radius: 3px 9px 4px 8px / 8px 4px 9px 3px;
+  background: #f4eee0;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.15), inset 0 -2px 0 rgba(110, 103, 94, 0.22);
+}
+
+.mx6-kv-tag::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 9px;
+  height: 1.5px;
+  background: #6e675e;
+  transform: rotate(12deg);
+}
+
+.mx6-kv-tag.is-correct {
+  background: linear-gradient(
+      to top,
+      rgba(246, 214, 74, 0.8) 0,
+      rgba(246, 214, 74, 0.8) 62%,
+      #f4eee0 62%
+    ),
+    #f4eee0;
+  font-weight: 700;
+}
+
+.mx6-kv-tag.is-miss {
+  background: #fbf7ee;
+}
+
+.mx6-kv-tag-text {
+  display: inline-block;
+}
+
+.mx6-kv-tag-tick {
+  width: 22px;
+  height: 22px;
+}
+
+.mx6-kv-tag-ring {
+  inset: -5px -4px -5px -5px;
+  width: calc(100% + 9px);
+  height: calc(100% + 10px);
+}
+
+.mx6-kv-status {
+  min-height: 1.4rem;
+  margin-top: 8px;
+  max-width: 62ch;
+}
+
+.mx6-kv-success,
+.mx6-kv-nudge,
+.mx6-kv-reveal {
+  margin: 3px 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.mx6-kv-success {
+  color: #275a3a;
+  font-weight: 700;
+}
+
+.mx6-kv-nudge {
+  color: #4a443d;
+}
+
+.mx6-kv-reveal {
+  color: #23201c;
+}
+
+/* ---------- 6.0 controls ---------- */
+
+.mx6-kv-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px 20px;
+  align-items: start;
+  margin-top: 1.5rem;
+  padding-top: 14px;
+  border-top: 1.5px solid rgba(35, 32, 28, 0.65);
+  min-width: 0;
+}
+
+.mx6-kv-ctx,
+.mx6-kv-preset-block,
+.mx6-kv-precision {
+  min-width: 0;
+}
+
+.mx6-kv-presets,
+.mx6-kv-precis-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mx6-kv-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 4px 12px;
+  border: 1.5px solid #6e675e;
+  border-radius: 4px 8px 5px 7px / 7px 4px 8px 5px;
+  background: #fbf7ee;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.mx6-kv-chip[aria-pressed="true"] {
+  border-color: #23201c;
+  background: #f6d64a;
+  font-weight: 700;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.16);
+}
+
+.mx6-kv-precis-label {
+  display: block;
+  margin-bottom: 6px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-kv-note {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+  line-height: 1.35;
+  color: #6e675e;
+}
+
+.mx6-kv-under {
+  margin-top: 1.25rem;
+}
+
+.mx6-kv-code {
+  margin-top: 1.55rem;
+  min-width: 0;
+}
+
+.mx6-kv-code .code-copy,
+.mx6-bt-code .code-copy,
+.mx6-sc-code .code-copy,
+.mx6-op-code .code-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 10px;
+}
+
+/* 6.0 responsive */
+
+@container mx6 (max-width: 560px) {
+  .mx6-kv-bench {
+    grid-template-columns: 150px 50px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .mx6-kv-spool-bench {
+    padding-top: 28px;
+  }
+
+  .mx6-kv-spools {
+    height: 298px;
+  }
+
+  .mx6-kv-spool-grid {
+    gap: 2px;
+    padding: 9px 8px;
+  }
+
+  .mx6-kv-spool svg {
+    width: 27px;
+  }
+
+  .mx6-kv-tape-col {
+    width: 50px;
+    padding-top: 22px;
+  }
+
+  .mx6-kv-tape {
+    width: 44px;
+    height: 300px;
+  }
+
+  .mx6-kv-bundle {
+    left: -30px;
+    width: 36px;
+  }
+
+  .mx6-kv-flag {
+    width: 48px;
+    font-size: 0.64rem;
+  }
+
+  .mx6-kv-readout-val {
+    font-size: 1.28rem;
+  }
+
+  .mx6-kv-arith-pencil {
+    font-size: 0.94rem;
+  }
+
+  .mx6-kv-controls {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .mx6-kv-ctx {
+    grid-column: 1 / -1;
+  }
+}
+
+@container mx6 (max-width: 420px) {
+  .mx6-kv-bench {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 17px;
+  }
+
+  .mx6-kv-spool-bench {
+    padding-top: 28px;
+    width: 100%;
+  }
+
+  .mx6-kv-spools {
+    height: auto;
+  }
+
+  .mx6-kv-plank {
+    display: none;
+  }
+
+  .mx6-kv-spool-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: repeat(4, auto);
+    gap: 5px 4px;
+    padding: 10px 9px 9px;
+    border-radius: 2px;
+    background: rgba(244, 238, 224, 0.72);
+    box-shadow: inset 0 0 0 1px rgba(110, 103, 94, 0.22);
+  }
+
+  .mx6-kv-spool svg {
+    width: 26px;
+    max-width: 100%;
+  }
+
+  .mx6-kv-spool-tags {
+    justify-content: center;
+  }
+
+  .mx6-kv-tape-col {
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .mx6-kv-bundle {
+    display: none;
+  }
+
+  .mx6-kv-tape {
+    width: 100%;
+    height: 96px;
+  }
+
+  .mx6-kv-tape-fill {
+    left: 2px;
+    top: 2px;
+    bottom: 2px;
+    right: auto;
+    width: var(--mx6-fill, 100%);
+    height: auto;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(35, 32, 28, 0.08) 0,
+        rgba(35, 32, 28, 0.08) 1px,
+        transparent 1px,
+        transparent 9px
+      ),
+      rgba(246, 214, 74, 0.72);
+  }
+
+  .mx6-kv-kv-tick {
+    top: auto !important;
+    bottom: 6px;
+    height: auto;
+    transform: none;
+  }
+
+  .mx6-kv-kv-tick::before {
+    left: 0;
+    top: -42px;
+    width: 1px;
+    height: 12px;
+    border-top: 0;
+    border-left: 1.2px solid #6e675e;
+  }
+
+  .mx6-kv-kv-tick > span {
+    position: static;
+    display: inline-block;
+    background: #fbf7ee;
+    padding: 0 2px;
+    font-size: 0.68rem;
+  }
+
+  .mx6-kv-tick-0 {
+    left: 7px;
+  }
+
+  .mx6-kv-tick-8k {
+    left: 25%;
+  }
+
+  .mx6-kv-tick-16k {
+    left: 50%;
+  }
+
+  .mx6-kv-tick-24k {
+    left: 75%;
+  }
+
+  .mx6-kv-tick-top {
+    left: auto;
+    right: 7px;
+    bottom: 6px;
+  }
+
+  .mx6-kv-tick-top::before {
+    left: auto;
+    right: 0;
+    width: 1px;
+  }
+
+  .mx6-kv-tick-top .mx6-kv-tick-full {
+    display: none;
+  }
+
+  .mx6-kv-tick-mid {
+    display: inline;
+  }
+
+  .mx6-kv-flag {
+    left: clamp(2px, calc(var(--mx6-fill, 100%) - 28px), calc(100% - 58px));
+    bottom: auto;
+    top: 50%;
+    width: 56px;
+    transform: translateY(-50%);
+  }
+
+  .mx6-kv-tape-foot {
+    width: auto;
+    margin: 7px 0 0;
+    transform: none;
+    text-align: left;
+  }
+
+  .mx6-kv-readout-col {
+    width: 100%;
+  }
+
+  .mx6-kv-readouts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 18px;
+  }
+
+  .mx6-kv-readout {
+    padding: 0 0 7px;
+  }
+
+  .mx6-kv-readout-val {
+    font-size: 1.38rem;
+  }
+
+  .mx6-kv-units {
+    margin-top: 8px;
+  }
+
+  .mx6-kv-arith {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+  }
+
+  .mx6-kv-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  .mx6-kv-ctx {
+    grid-column: auto;
+  }
+
+  .mx6-kv-expert-strip {
+    margin-top: 22px;
+  }
+
+  .mx6-kv-expert-list {
+    flex-basis: 100%;
+  }
+}
+
+@container mx6 (max-width: 315px) {
+  .mx6-kv-spool-grid {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 4px;
+    padding: 9px 7px 8px;
+  }
+
+  .mx6-kv-spool svg {
+    width: 24px;
+  }
+
+  .mx6-kv-tick-8k,
+  .mx6-kv-tick-16k,
+  .mx6-kv-tick-24k {
+    display: none;
+  }
+
+  .mx6-kv-tick-top .mx6-kv-tick-mid {
+    display: none;
+  }
+
+  .mx6-kv-tick-top .mx6-kv-tick-short {
+    display: inline;
+  }
+
+  .mx6-kv-readouts {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mx6-kv-readout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 6px 0 5px;
+  }
+
+  .mx6-kv-readout-head {
+    display: contents;
+  }
+
+  .mx6-kv-readout-key {
+    grid-column: 1;
+    grid-row: 1;
+    font-size: 0.88rem;
+  }
+
+  .mx6-kv-readout-val {
+    grid-column: 2;
+    grid-row: 1;
+    font-size: 1.18rem;
+  }
+
+  .mx6-kv-readout-sub {
+    grid-column: 2;
+    grid-row: 2;
+    margin-top: 0;
+    font-size: 0.72rem;
+  }
+
+  .mx6-kv-arith {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .mx6-kv-presets,
+  .mx6-kv-precis-group {
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .mx6-kv-chip {
+    flex: 1 1 0;
+    min-width: 40px;
+    min-height: 44px;
+    padding: 4px 3px;
+    font-size: 0.94rem;
+  }
+
+  .mx6-kv-expert-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 11px 11px;
+  }
+
+  .mx6-kv-expert-list {
+    width: 100%;
+    gap: 5px 7px;
+  }
+
+  .mx6-kv-tags {
+    flex-direction: column;
+    align-items: stretch;
+    padding-left: 0;
+  }
+
+  .mx6-kv-tag {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .mx6-kv-tag::before {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   6.1 — Batching · eight checkout lanes and a stopwatch
+   ========================================================================== */
+
+.mx6-bt-scene {
+  margin-top: 1.15rem;
+  min-width: 0;
+}
+
+.mx6-bt-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 4px;
+}
+
+.mx6-bt-seed {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-bt-pace-block {
+  margin-left: auto;
+  text-align: right;
+  min-width: 0;
+}
+
+.mx6-bt-pace {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.12rem;
+  line-height: 1.15;
+  color: #2f5d8c;
+}
+
+.mx6-bt-pace-note {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-bt-lanes-wrap {
+  position: relative;
+  padding-top: 68px;
+  padding-bottom: 10px;
+  min-width: 0;
+}
+
+.mx6-bt-clock {
+  position: absolute;
+  top: 0;
+  left: var(--mx6-clock-x, 50%);
+  transform: translateX(-50%);
+  width: 60px;
+  z-index: 3;
+  text-align: center;
+  pointer-events: none;
+}
+
+.mx6-bt-clock svg {
+  display: block;
+  width: 60px;
+  height: 64px;
+  overflow: visible;
+}
+
+.mx6-bt-clock-face {
+  position: absolute;
+  top: 27px;
+  left: 0;
+  right: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx6-bt-clock-unit {
+  display: block;
+  margin-top: -10px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-bt-bracket {
+  position: absolute;
+  top: 48px;
+  left: var(--mx6-br-left, 0%);
+  width: var(--mx6-br-width, 0%);
+  height: 11px;
+  border-top: 1.7px solid #6e675e;
+  border-left: 1.7px solid #6e675e;
+  border-right: 1.7px solid #6e675e;
+  border-radius: 5px 5px 0 0;
+  pointer-events: none;
+}
+
+.mx6-bt-tie {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 5px;
+  background: #fbf7ee;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.86rem;
+  line-height: 1.1;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.mx6-bt-lanes {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 24px 8px;
+  align-items: end;
+  padding-bottom: 22px;
+  min-width: 0;
+}
+
+.mx6-bt-lane {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 0;
+  z-index: 1;
+}
+
+.mx6-bt-lane > *:not(.mx6-bt-lane-oval):not(.mx6-bt-quiet) {
+  position: relative;
+  z-index: 2;
+}
+
+.mx6-bt-lane-oval {
+  position: absolute;
+  inset: -7px -3px -2px;
+  width: calc(100% + 6px);
+  height: calc(100% + 9px);
+  z-index: 0;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mx6-bt-lane-sign {
+  width: 100%;
+  padding: 1px 2px 3px;
+  border-bottom: 1.5px solid #23201c;
+  text-align: center;
+  background: rgba(251, 247, 238, 0.55);
+  border-radius: 2px 2px 0 0;
+}
+
+.mx6-bt-sign-word {
+  display: block;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.58rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #6e675e;
+}
+
+.mx6-bt-sign-num {
+  display: block;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.45rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx6-bt-row-label {
+  display: none;
+}
+
+.mx6-bt-lane.is-busiest .mx6-bt-lane-sign {
+  background: rgba(246, 214, 74, 0.26);
+}
+
+.mx6-bt-stack {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 2px;
+  width: 100%;
+  height: 192px;
+  min-width: 0;
+}
+
+.mx6-bt-basket {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 24px;
+}
+
+.mx6-bt-basket svg {
+  display: block;
+  width: 30px;
+  height: 24px;
+}
+
+.mx6-bt-basket-token {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.55rem;
+  line-height: 1;
+  text-align: center;
+  color: #6e675e;
+  pointer-events: none;
+}
+
+.mx6-bt-empty {
+  display: block;
+  width: 26px;
+  height: 20px;
+  border: 1.2px dashed rgba(110, 103, 94, 0.55);
+  border-radius: 3px;
+}
+
+.mx6-bt-till {
+  display: block;
+  width: 44px;
+  max-width: 88%;
+  height: auto;
+  margin-top: 1px;
+}
+
+.mx6-bt-lanebar {
+  display: none;
+}
+
+.mx6-bt-lanecount {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1;
+}
+
+.mx6-bt-count {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.28rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx6-bt-lanecount-word {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.7rem;
+  color: #6e675e;
+}
+
+.mx6-bt-quiet {
+  position: absolute;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 150px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #6e675e;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 2;
+}
+
+.mx6-bt-under {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 16px;
+  margin-top: 6px;
+  min-width: 0;
+}
+
+.mx6-bt-readout {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.25;
+  color: #23201c;
+}
+
+.mx6-bt-readout-list .py-inline {
+  font-size: 0.77rem;
+  white-space: normal;
+}
+
+.mx6-bt-margin-note {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-bt-margin-note:nth-of-type(1) {
+  margin-left: auto;
+}
+
+/* ---------- 6.1 controls ---------- */
+
+.mx6-bt-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 14px;
+  align-items: end;
+  margin-top: 1.3rem;
+  padding-top: 13px;
+  border-top: 1.5px solid rgba(35, 32, 28, 0.65);
+  min-width: 0;
+}
+
+.mx6-bt-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 19px;
+}
+
+.mx6-bt-underprose {
+  margin-top: 1.05rem;
+}
+
+/* ---------- 6.1 leader board ---------- */
+
+.mx6-bt-board {
+  margin-top: 1.5rem;
+  min-width: 0;
+}
+
+.mx6-bt-board-head {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.24rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-bt-bars {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 8px;
+  align-items: end;
+  width: 100%;
+  max-width: 390px;
+  height: 118px;
+  margin-top: 8px;
+}
+
+.mx6-bt-barcol {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  height: 100%;
+  min-width: 0;
+}
+
+.mx6-bt-bartrack {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 20px;
+  max-width: 72%;
+  height: 78px;
+  flex: 0 0 78px;
+  border-bottom: 1.5px solid #23201c;
+}
+
+.mx6-bt-barfill {
+  display: block;
+  width: 100%;
+  height: var(--mx6-bh, 0%);
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: #2f5d8c;
+}
+
+.mx6-bt-barfill.is-empty {
+  min-height: 0;
+  height: 0;
+  background: transparent;
+}
+
+.mx6-bt-barnum {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx6-bt-barexp {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.7rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-bt-board-prompt {
+  margin-top: 11px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #6e675e;
+}
+
+.mx6-bt-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+
+.mx6-bt-card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 48px;
+  padding: 9px 18px 8px;
+  border: 0;
+  border-top: 2px dashed rgba(110, 103, 94, 0.48);
+  border-radius: 3px 5px 7px 4px;
+  background: #f4eee0;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.14);
+  transform: rotate(-0.6deg);
+}
+
+.mx6-bt-card:nth-child(2) {
+  transform: rotate(0.5deg);
+}
+
+.mx6-bt-card:nth-child(3) {
+  transform: rotate(-0.3deg);
+}
+
+.mx6-bt-card.is-correct {
+  background: linear-gradient(
+      to top,
+      rgba(246, 214, 74, 0.84) 0,
+      rgba(246, 214, 74, 0.84) 62%,
+      #f4eee0 62%
+    ),
+    #f4eee0;
+  font-weight: 700;
+  transform: rotate(-1.5deg) translateY(-1px);
+}
+
+.mx6-bt-card.is-miss {
+  background: #fbf7ee;
+}
+
+.mx6-bt-card-tick {
+  width: 22px;
+  height: 22px;
+}
+
+.mx6-bt-card-ring {
+  inset: -5px -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 10px);
+}
+
+.mx6-bt-status {
+  min-height: 1.5rem;
+  margin-top: 8px;
+  max-width: 64ch;
+}
+
+.mx6-bt-success,
+.mx6-bt-nudge,
+.mx6-bt-reveal {
+  margin: 3px 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.mx6-bt-success {
+  color: #275a3a;
+  font-weight: 700;
+}
+
+.mx6-bt-nudge {
+  color: #4a443d;
+}
+
+.mx6-bt-reveal {
+  color: #23201c;
+}
+
+.mx6-bt-reveal .py-inline {
+  font-size: 0.8rem;
+  white-space: normal;
+}
+
+.mx6-bt-code {
+  margin-top: 1.55rem;
+  min-width: 0;
+}
+
+/* 6.1 responsive */
+
+@container mx6 (max-width: 560px) {
+  .mx6-bt-lanes {
+    gap: 22px 6px;
+  }
+
+  .mx6-bt-stack {
+    height: 178px;
+  }
+
+  .mx6-bt-basket {
+    width: 30px;
+    height: 22px;
+  }
+
+  .mx6-bt-basket svg {
+    width: 27px;
+    height: 22px;
+  }
+
+  .mx6-bt-basket-token {
+    top: 9px;
+    font-size: 0.52rem;
+  }
+
+  .mx6-bt-till {
+    width: 38px;
+  }
+
+  .mx6-bt-sign-num {
+    font-size: 1.28rem;
+  }
+
+  .mx6-bt-count {
+    font-size: 1.16rem;
+  }
+
+  .mx6-bt-cards {
+    gap: 8px;
+  }
+
+  .mx6-bt-card {
+    padding: 8px 13px 7px;
+    font-size: 0.98rem;
+  }
+
+  .mx6-bt-bars {
+    max-width: none;
+  }
+}
+
+@container mx6 (max-width: 420px) {
+  .mx6-bt-head {
+    align-items: flex-start;
+  }
+
+  .mx6-bt-pace-block {
+    text-align: left;
+    margin-left: 0;
+  }
+
+  .mx6-bt-lanes-wrap {
+    padding-top: 8px;
+    padding-bottom: 4px;
+  }
+
+  .mx6-bt-clock {
+    position: static;
+    transform: none;
+    margin: 0 0 8px;
+  }
+
+  .mx6-bt-bracket {
+    display: none;
+  }
+
+  .mx6-bt-lanes {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 8px;
+    padding-bottom: 26px;
+  }
+
+  .mx6-bt-stack {
+    height: 178px;
+  }
+
+  .mx6-bt-under {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .mx6-bt-margin-note:nth-of-type(1) {
+    margin-left: 0;
+  }
+
+  .mx6-bt-controls {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .mx6-bt-steps {
+    padding-bottom: 0;
+    justify-content: flex-end;
+  }
+
+  .mx6-bt-board-head {
+    font-size: 1.16rem;
+  }
+
+  .mx6-bt-bars {
+    max-width: none;
+    height: 108px;
+  }
+}
+
+@container mx6 (max-width: 315px) {
+  .mx6-bt-lanes-wrap {
+    padding-top: 4px;
+  }
+
+  .mx6-bt-clock {
+    margin: 0 auto 10px;
+  }
+
+  .mx6-bt-lanes {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    padding-bottom: 0;
+  }
+
+  .mx6-bt-lane {
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 2px;
+    padding: 7px 0;
+    border-bottom: 1px dotted rgba(110, 103, 94, 0.45);
+  }
+
+  .mx6-bt-lane-oval,
+  .mx6-bt-lane-sign,
+  .mx6-bt-stack,
+  .mx6-bt-till {
+    display: none;
+  }
+
+  .mx6-bt-row-label {
+    display: block;
+    grid-column: 1;
+    font-family: "Patrick Hand", "Segoe Print", cursive;
+    font-size: 1rem;
+    line-height: 1.1;
+    color: #23201c;
+  }
+
+  .mx6-bt-lanebar {
+    display: block;
+    grid-column: 2;
+    width: 100%;
+    height: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(110, 103, 94, 0.45);
+    border-radius: 3px;
+    background: #f4eee0;
+  }
+
+  .mx6-bt-lanebar-fill {
+    display: block;
+    width: var(--mx6-bw, 0%);
+    height: 100%;
+    background: #2f5d8c;
+    border-radius: 1px;
+  }
+
+  .mx6-bt-lane.is-busiest .mx6-bt-lanebar-fill {
+    background: #2f5d8c;
+    box-shadow: inset 0 -2px 0 rgba(246, 214, 74, 0.9);
+  }
+
+  .mx6-bt-lanecount {
+    grid-column: 3;
+    justify-self: end;
+  }
+
+  .mx6-bt-count {
+    font-size: 1.08rem;
+  }
+
+  .mx6-bt-lanecount-word {
+    font-size: 0.68rem;
+  }
+
+  .mx6-bt-quiet {
+    position: static;
+    grid-column: 1 / -1;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    width: auto;
+    max-width: none;
+    margin-top: 1px;
+    white-space: normal;
+    text-align: left;
+    font-size: 0.84rem;
+  }
+
+  .mx6-bt-board-head {
+    font-size: 1.1rem;
+  }
+
+  .mx6-bt-cards {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+  }
+
+  .mx6-bt-card {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 8px 14px;
+  }
+
+  .mx6-bt-bars {
+    height: 100px;
+  }
+
+  .mx6-bt-bartrack {
+    height: 62px;
+    flex-basis: 62px;
+  }
+
+  .mx6-bt-under {
+    margin-top: 8px;
+  }
+}
+
+/* ==========================================================================
+   6.2 — Scale · tally sheet, k bookmark, readouts, slips
+   ========================================================================== */
+
+.mx6-sc-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 204px;
+  gap: 20px;
+  align-items: start;
+  margin-top: 1.15rem;
+  min-width: 0;
+}
+
+.mx6-sc-sheet-wrap {
+  position: relative;
+  min-width: 0;
+}
+
+.mx6-sc-sheet {
+  position: relative;
+  padding: 14px 14px 48px;
+  background-color: #f4eee0;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 29px,
+    rgba(110, 103, 94, 0.1) 29px,
+    rgba(110, 103, 94, 0.1) 30px
+  );
+  box-shadow: 2px 3px 0 rgba(35, 32, 28, 0.13);
+  border-top: 1.5px dashed rgba(110, 103, 94, 0.5);
+  min-width: 0;
+}
+
+.mx6-sc-colhead,
+.mx6-sc-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1.08fr);
+  column-gap: 8px;
+  align-items: center;
+  min-width: 0;
+}
+
+.mx6-sc-colhead {
+  align-items: end;
+  padding-bottom: 4px;
+  border-bottom: 1.6px solid #6e675e;
+}
+
+.mx6-sc-colhead-spacer {
+  display: block;
+}
+
+.mx6-sc-colhead-cell {
+  min-width: 0;
+  padding-left: 7px;
+  border-left: 3px double #6e675e;
+}
+
+.mx6-sc-colhead-label {
+  display: block;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  color: #23201c;
+}
+
+.mx6-sc-colhead-sub {
+  display: block;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.66rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-sc-rows {
+  min-width: 0;
+}
+
+.mx6-sc-row {
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(110, 103, 94, 0.28);
+}
+
+.mx6-sc-row-label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 6px;
+  align-items: start;
+  min-width: 0;
+}
+
+.mx6-sc-glyph {
+  grid-row: 1 / span 2;
+  width: 18px;
+  height: 17px;
+  margin-top: 1px;
+}
+
+.mx6-sc-row-name {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.12;
+  color: #23201c;
+  min-width: 0;
+}
+
+.mx6-sc-row-sub {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.64rem;
+  line-height: 1.15;
+  color: #6e675e;
+  min-width: 0;
+}
+
+.mx6-sc-val {
+  min-width: 0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #23201c;
+}
+
+.mx6-sc-val-active {
+  padding-left: 7px;
+  border-left: 3px double #6e675e;
+}
+
+.mx6-sc-val-prefix {
+  display: none;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.68rem;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: #6e675e;
+}
+
+.mx6-sc-int {
+  letter-spacing: -0.015em;
+}
+
+.mx6-sc-val-sub {
+  display: block;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.6rem;
+  line-height: 1.15;
+  color: #6e675e;
+  white-space: nowrap;
+}
+
+.mx6-sc-sumrow {
+  border-top: 2px solid #23201c;
+  border-bottom: 0;
+  padding-top: 9px;
+  padding-bottom: 4px;
+}
+
+.mx6-sc-sumrow .mx6-sc-row-name {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mx6-sc-sumrow .mx6-sc-val {
+  font-weight: 700;
+}
+
+.mx6-sc-band {
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1.5px solid #23201c;
+  min-width: 0;
+}
+
+.mx6-sc-band-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.mx6-sc-band-title {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-sc-band-sub {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-sc-band-body {
+  position: relative;
+  margin-top: 8px;
+  min-width: 0;
+}
+
+.mx6-sc-slots {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  min-width: 0;
+}
+
+.mx6-sc-slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 4px 1px 4px;
+  border: 1px dashed rgba(110, 103, 94, 0.55);
+  border-radius: 2px;
+  background: rgba(251, 247, 238, 0.4);
+  text-align: center;
+}
+
+.mx6-sc-slot.is-awake {
+  background: rgba(246, 214, 74, 0.18);
+}
+
+.mx6-sc-slot-idx {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1;
+  color: #23201c;
+}
+
+.mx6-sc-slot-e {
+  font-size: 0.56rem;
+  color: #6e675e;
+}
+
+.mx6-sc-slot-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  line-height: 1;
+}
+
+.mx6-sc-slot-glyph {
+  width: 15px;
+  height: 14px;
+}
+
+.mx6-sc-slot-status {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.5rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-sc-slot-tot {
+  color: #23201c;
+}
+
+.mx6-sc-slot-act {
+  color: #2f5d8c;
+}
+
+.mx6-sc-slot.is-asleep .mx6-sc-slot-act {
+  opacity: 0.38;
+}
+
+.mx6-sc-slot.is-asleep {
+  border-style: dashed;
+}
+
+.mx6-sc-slot-stamp {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.68rem;
+  line-height: 1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx6-sc-slot-sub {
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.43rem;
+  line-height: 1.05;
+  color: #6e675e;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+
+.mx6-sc-bookmark {
+  position: absolute;
+  top: -6px;
+  bottom: 8px;
+  left: var(--mx6-book-x, 25%);
+  transform: translateX(-50%);
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20px;
+  pointer-events: none;
+}
+
+.mx6-sc-bookmark-ribbon {
+  display: block;
+  width: 12px;
+  height: 100%;
+  min-height: 44px;
+  background: #c8462f;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.14);
+}
+
+.mx6-sc-bookmark-label {
+  position: absolute;
+  bottom: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 3px;
+  background: #f4eee0;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  color: #c8462f;
+  white-space: nowrap;
+}
+
+.mx6-sc-bandnote {
+  margin-top: 21px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.82rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-sc-stamp {
+  position: absolute;
+  right: 14px;
+  bottom: 11px;
+  z-index: 5;
+  padding: 4px 10px 5px;
+  border: 3px double #c8462f;
+  border-radius: 3px;
+  background: rgba(244, 238, 224, 0.82);
+  color: #c8462f;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.96rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transform: rotate(-6deg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mx6-sc-stamp.is-on {
+  opacity: 0.92;
+  visibility: visible;
+}
+
+/* ---------- 6.2 side readouts and controls ---------- */
+
+.mx6-sc-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.mx6-sc-readouts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mx6-sc-readout {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(110, 103, 94, 0.34);
+  min-width: 0;
+}
+
+.mx6-sc-readout-key {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-sc-readout-val {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.35rem;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx6-sc-ratio-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.mx6-sc-ratio-star {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+
+.mx6-sc-readout-ratio .mx6-sc-readout-val {
+  font-size: 1.72rem;
+  color: #23201c;
+}
+
+.mx6-sc-readout-expert {
+  margin-top: 7px;
+  font-size: 0.76rem;
+  line-height: 1.3;
+  color: #6e675e;
+}
+
+.mx6-sc-pencil-note {
+  margin-top: 7px;
+  margin-bottom: 14px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-sc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.mx6-sc-toggle {
+  min-width: 0;
+}
+
+.mx6-sc-topk {
+  min-width: 0;
+}
+
+.mx6-sc-topk-disabled {
+  min-width: 0;
+}
+
+.mx6-sc-topk-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 1px;
+}
+
+.mx6-sc-topk-disabled .mx6-sc-topk-head label,
+.mx6-sc-topk-disabled .mx6-sc-topk-head output {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.05rem;
+  line-height: 1.1;
+}
+
+.mx6-sc-topk-disabled .mx6-sc-topk-head output {
+  color: #2f5d8c;
+  font-variant-numeric: tabular-nums;
+}
+
+.mx6-sc-topk-range {
+  width: 100%;
+  opacity: 0.55;
+}
+
+.mx6-sc-topk-ends {
+  display: flex;
+  justify-content: space-between;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.76rem;
+  color: #6e675e;
+}
+
+.mx6-sc-topk-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+}
+
+.mx6-sc-disable-note {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-sc-under {
+  margin-top: 1.2rem;
+}
+
+/* ---------- 6.2 tally slips ---------- */
+
+.mx6-sc-slips {
+  margin-top: 1.35rem;
+  min-width: 0;
+}
+
+.mx6-sc-slips-head {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.22rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-sc-slips-prompt {
+  margin-top: 4px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.3;
+  color: #6e675e;
+}
+
+.mx6-sc-sliprow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+  align-items: stretch;
+}
+
+.mx6-sc-slip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 9px 16px 8px;
+  border: 0;
+  border-top: 2px dashed rgba(110, 103, 94, 0.48);
+  border-radius: 3px 4px 7px 5px;
+  background: #f4eee0;
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  line-height: 1.15;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.14);
+  transform: rotate(-1deg);
+}
+
+.mx6-sc-slip:nth-child(2) {
+  transform: rotate(0.8deg);
+}
+
+.mx6-sc-slip:nth-child(3) {
+  transform: rotate(-0.5deg);
+}
+
+.mx6-sc-slip.is-correct {
+  background: linear-gradient(
+      to top,
+      rgba(246, 214, 74, 0.84) 0,
+      rgba(246, 214, 74, 0.84) 62%,
+      #f4eee0 62%
+    ),
+    #f4eee0;
+  font-weight: 700;
+  transform: rotate(-1.7deg) translateY(-1px);
+}
+
+.mx6-sc-slip.is-miss {
+  background: #fbf7ee;
+}
+
+.mx6-sc-slip-tick {
+  width: 22px;
+  height: 22px;
+}
+
+.mx6-sc-slip-ring {
+  inset: -5px -4px;
+  width: calc(100% + 8px);
+  height: calc(100% + 10px);
+}
+
+.mx6-sc-status {
+  min-height: 1.4rem;
+  margin-top: 8px;
+  max-width: 64ch;
+}
+
+.mx6-sc-success,
+.mx6-sc-nudge,
+.mx6-sc-reveal {
+  margin: 3px 0;
+  font-size: 0.96rem;
+  line-height: 1.5;
+}
+
+.mx6-sc-success {
+  color: #275a3a;
+  font-weight: 700;
+}
+
+.mx6-sc-nudge {
+  color: #4a443d;
+}
+
+.mx6-sc-reveal {
+  color: #23201c;
+}
+
+.mx6-sc-code {
+  margin-top: 1.55rem;
+  min-width: 0;
+}
+
+/* 6.2 responsive */
+
+@container mx6 (max-width: 560px) {
+  .mx6-sc-grid {
+    grid-template-columns: minmax(0, 1fr) 146px;
+    gap: 16px;
+  }
+
+  .mx6-sc-sheet {
+    padding: 11px 10px 42px;
+  }
+
+  .mx6-sc-colhead,
+  .mx6-sc-row {
+    column-gap: 5px;
+  }
+
+  .mx6-sc-colhead-cell,
+  .mx6-sc-val-active {
+    padding-left: 5px;
+  }
+
+  .mx6-sc-colhead-sub {
+    font-size: 0.6rem;
+  }
+
+  .mx6-sc-row {
+    padding: 7px 0;
+  }
+
+  .mx6-sc-row-name {
+    font-size: 0.88rem;
+  }
+
+  .mx6-sc-glyph {
+    width: 15px;
+    height: 14px;
+  }
+
+  .mx6-sc-val {
+    font-size: 0.78rem;
+  }
+
+  .mx6-sc-row-sub,
+  .mx6-sc-val-sub {
+    font-size: 0.56rem;
+  }
+
+  .mx6-sc-slots {
+    gap: 2px;
+  }
+
+  .mx6-sc-slot {
+    padding: 3px 0;
+  }
+
+  .mx6-sc-slot-glyph {
+    width: 12px;
+    height: 11px;
+  }
+
+  .mx6-sc-slot-status {
+    font-size: 0.44rem;
+  }
+
+  .mx6-sc-slot-stamp {
+    font-size: 0.6rem;
+  }
+
+  .mx6-sc-slot-sub {
+    font-size: 0.38rem;
+  }
+
+  .mx6-sc-band-title {
+    font-size: 0.98rem;
+  }
+
+  .mx6-sc-readout-val {
+    font-size: 1.05rem;
+  }
+
+  .mx6-sc-readout-ratio .mx6-sc-readout-val {
+    font-size: 1.34rem;
+  }
+
+  .mx6-sc-ratio-star {
+    width: 16px;
+    height: 16px;
+  }
+
+  .mx6-sc-readout-key {
+    font-size: 0.84rem;
+  }
+
+  .mx6-sc-slip {
+    font-size: 0.96rem;
+    padding: 8px 13px 7px;
+  }
+
+  .mx6-sc-stamp {
+    font-size: 0.86rem;
+    right: 8px;
+  }
+}
+
+@container mx6 (max-width: 420px) {
+  .mx6-sc-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .mx6-sc-colhead,
+  .mx6-sc-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1.1fr);
+    column-gap: 7px;
+  }
+
+  .mx6-sc-colhead-cell,
+  .mx6-sc-val-active {
+    padding-left: 7px;
+  }
+
+  .mx6-sc-colhead-sub {
+    font-size: 0.66rem;
+  }
+
+  .mx6-sc-row-name {
+    font-size: 0.98rem;
+  }
+
+  .mx6-sc-sheet {
+    padding-bottom: 16px;
+  }
+
+  .mx6-sc-val {
+    font-size: 0.88rem;
+  }
+
+  .mx6-sc-row-sub,
+  .mx6-sc-val-sub {
+    font-size: 0.62rem;
+  }
+
+  .mx6-sc-slot-glyph {
+    width: 15px;
+    height: 14px;
+  }
+
+  .mx6-sc-slot-status {
+    font-size: 0.5rem;
+  }
+
+  .mx6-sc-slot-stamp {
+    font-size: 0.66rem;
+  }
+
+  .mx6-sc-slot-sub {
+    font-size: 0.44rem;
+  }
+
+  .mx6-sc-stamp {
+    position: static;
+    display: block;
+    width: max-content;
+    margin: 12px 0 0 auto;
+    right: auto;
+    bottom: auto;
+    font-size: 0.92rem;
+    transform: rotate(-4deg);
+  }
+
+  .mx6-sc-readouts {
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .mx6-sc-readout {
+    flex: 1 1 0;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 1px;
+    padding: 0 0 5px;
+  }
+
+  .mx6-sc-readout-val {
+    font-size: 1.25rem;
+  }
+
+  .mx6-sc-readout-ratio .mx6-sc-readout-val {
+    font-size: 1.55rem;
+  }
+
+  .mx6-sc-readout-expert {
+    margin-top: 5px;
+  }
+
+  .mx6-sc-pencil-note {
+    margin-bottom: 10px;
+  }
+
+  .mx6-sc-controls {
+    gap: 12px;
+  }
+
+  .mx6-sc-sliprow {
+    gap: 8px;
+  }
+}
+
+@container mx6 (max-width: 315px) {
+  .mx6-sc-colhead {
+    display: none;
+  }
+
+  .mx6-sc-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+    padding: 8px 0;
+  }
+
+  .mx6-sc-row-label {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .mx6-sc-val {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px;
+    font-size: 1.02rem;
+    white-space: normal;
+  }
+
+  .mx6-sc-val-active {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .mx6-sc-val-prefix {
+    display: inline;
+  }
+
+  .mx6-sc-val-sub {
+    display: inline;
+    font-size: 0.72rem;
+    white-space: normal;
+  }
+
+  .mx6-sc-row-sub {
+    font-size: 0.72rem;
+  }
+
+  .mx6-sc-sumrow {
+    border-top: 2px solid #23201c;
+  }
+
+  .mx6-sc-slots {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .mx6-sc-bookmark {
+    display: none;
+  }
+
+  .mx6-sc-slot {
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    min-height: 32px;
+    padding: 5px 3px;
+  }
+
+  .mx6-sc-slot-idx {
+    font-size: 0.78rem;
+  }
+
+  .mx6-sc-slot-idx::after {
+    content: " ·";
+  }
+
+  .mx6-sc-slot-half,
+  .mx6-sc-slot-sub {
+    display: none;
+  }
+
+  .mx6-sc-slot-stamp {
+    font-size: 0.72rem;
+  }
+
+  .mx6-sc-bandnote {
+    margin-top: 7px;
+    font-size: 0.88rem;
+  }
+
+  .mx6-sc-readouts {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .mx6-sc-readout {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+
+  .mx6-sc-readout-val {
+    font-size: 1.1rem;
+  }
+
+  .mx6-sc-readout-ratio .mx6-sc-readout-val {
+    font-size: 1.28rem;
+  }
+
+  .mx6-sc-sliprow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mx6-sc-slip {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    padding: 8px 13px;
+  }
+}
+
+/* ==========================================================================
+   6.3 — One page · fold-out signal-box wiring field guide
+   ========================================================================== */
+
+.mx6-op-wrap {
+  margin-top: 1.2rem;
+  min-width: 0;
+}
+
+.mx6-op-poster {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 168px;
+  column-gap: 22px;
+  row-gap: 12px;
+  padding: 26px 22px 18px;
+  background-color: #f4eee0;
+  background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 29px,
+      rgba(110, 103, 94, 0.075) 29px,
+      rgba(110, 103, 94, 0.075) 30px
+    ),
+    radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.7), transparent 42%);
+  box-shadow: 0 9px 22px rgba(35, 32, 28, 0.17), 2px 3px 0 rgba(35, 32, 28, 0.1);
+  min-width: 0;
+}
+
+.mx6-op-tape {
+  position: absolute;
+  z-index: 6;
+  width: 72px;
+  height: 22px;
+  pointer-events: none;
+  opacity: 0.86;
+}
+
+.mx6-op-tape-1 {
+  top: -8px;
+  left: -18px;
+  transform: rotate(-34deg);
+}
+
+.mx6-op-tape-2 {
+  top: -8px;
+  right: -18px;
+  transform: rotate(34deg);
+}
+
+.mx6-op-tape-3 {
+  bottom: -8px;
+  left: -18px;
+  transform: rotate(34deg);
+}
+
+.mx6-op-tape-4 {
+  bottom: -8px;
+  right: -18px;
+  transform: rotate(-34deg);
+}
+
+.mx6-op-crease {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  color: #6e675e;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.74rem;
+  line-height: 1;
+}
+
+.mx6-op-crease-v {
+  top: 18px;
+  bottom: 18px;
+  right: 200px;
+  border-left: 1.5px dashed rgba(110, 103, 94, 0.43);
+}
+
+.mx6-op-crease-v span {
+  position: absolute;
+  top: 10px;
+  left: 3px;
+  writing-mode: vertical-rl;
+}
+
+.mx6-op-crease-h {
+  display: none;
+}
+
+.mx6-op-head {
+  grid-column: 1 / -1;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 4px 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(110, 103, 94, 0.36);
+  min-width: 0;
+}
+
+.mx6-op-head-main {
+  min-width: 0;
+}
+
+.mx6-op-title {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 2.12rem;
+  font-weight: 700;
+  line-height: 0.95;
+  color: #23201c;
+}
+
+.mx6-op-sub {
+  margin-top: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-op-corner-stamp {
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 2px solid #c8462f;
+  border-radius: 2px;
+  color: #c8462f;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1.1;
+  white-space: nowrap;
+  transform: rotate(4deg);
+  opacity: 0.9;
+}
+
+.mx6-op-hint {
+  flex-basis: 100%;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-op-wiring {
+  grid-column: 1;
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-top: 3px;
+  padding-bottom: 8px;
+}
+
+.mx6-op-wiring::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  left: 19px;
+  top: 24px;
+  bottom: 36px;
+  width: 3px;
+  border-radius: 3px;
+  background: #2f5d8c;
+}
+
+.mx6-op-shared-road {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mx6-op-station {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+}
+
+.mx6-op-st-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  min-width: 0;
+}
+
+.mx6-op-st-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1px 2px 2px 0;
+  border-radius: 4px;
+}
+
+.mx6-op-station.is-active .mx6-op-st-body {
+  background: linear-gradient(to right, rgba(246, 214, 74, 0.22), transparent 78%);
+}
+
+.mx6-op-pin {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 2px solid #6e675e;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #f4e5c6, #d8b98c 62%, #b89360);
+  color: #23201c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.04rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(35, 32, 28, 0.18);
+}
+
+.mx6-op-pin.is-active,
+.mx6-op-pin[aria-pressed="true"] {
+  border-color: #2f5d8c;
+  background: radial-gradient(circle at 35% 30%, #fff2b4, #f6d64a 66%, #d8b98c);
+  box-shadow: 0 0 0 2.5px #2f5d8c, 0 0 0 6px rgba(246, 214, 74, 0.54);
+}
+
+.mx6-op-pin-num {
+  position: relative;
+  top: -0.5px;
+}
+
+.mx6-op-ticket {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 13px 6px;
+  background: #fbf7ee;
+  border-top: 1px dashed rgba(110, 103, 94, 0.5);
+  border-bottom: 1px dashed rgba(110, 103, 94, 0.5);
+  border-radius: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.12rem;
+  line-height: 1.15;
+  color: #23201c;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.1);
+}
+
+.mx6-op-split-pieces {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.mx6-op-piece {
+  display: inline-block;
+  padding: 1px 4px;
+  border-bottom: 1.4px solid #2f5d8c;
+  border-radius: 2px;
+  background: rgba(47, 93, 140, 0.09);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: #23201c;
+}
+
+.mx6-op-bos {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-op-caption {
+  margin-top: 2px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.84rem;
+  line-height: 1.35;
+  color: #2c2822;
+}
+
+.mx6-op-micro {
+  margin-top: 2px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.82rem;
+  line-height: 1.18;
+  color: #6e675e;
+}
+
+.mx6-op-inline-note {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  color: #6e675e;
+}
+
+.mx6-op-emb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  min-width: 0;
+}
+
+.mx6-op-emb-arrow {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+}
+
+.mx6-op-emb-arrow svg {
+  display: block;
+  width: 38px;
+  height: 18px;
+}
+
+.mx6-op-emb-table {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mx6-op-emb-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-emb-stack {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mx6-op-emb-stack i {
+  display: block;
+  width: 32px;
+  height: 6px;
+  border: 1px solid #23201c;
+  border-left: 5px solid #2f5d8c;
+  border-radius: 1px;
+  background: #fbf7ee;
+}
+
+.mx6-op-vectors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+
+.mx6-op-vector {
+  display: block;
+  width: 16px;
+  height: 24px;
+  border: 1px solid rgba(35, 32, 28, 0.55);
+  border-left: 4px solid #2f5d8c;
+  border-radius: 2px;
+  background: rgba(251, 247, 238, 0.8);
+}
+
+.mx6-op-gate-visual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+}
+
+.mx6-op-gate-name {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-gate-mark {
+  padding: 1px 5px;
+  border-bottom: 1.3px dashed #6e675e;
+  background: rgba(251, 247, 238, 0.55);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: #23201c;
+}
+
+.mx6-op-gain-tag {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.18rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2f5d8c;
+}
+
+.mx6-op-eps-tag {
+  padding: 1px 5px;
+  border: 1px solid rgba(110, 103, 94, 0.6);
+  border-radius: 2px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.68rem;
+  line-height: 1.25;
+  color: #6e675e;
+}
+
+.mx6-op-rope-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mx6-op-compass {
+  width: 60px;
+  height: 44px;
+  flex: 0 0 60px;
+  overflow: visible;
+}
+
+.mx6-op-formula {
+  display: inline-block;
+  max-width: 100%;
+  padding: 1px 4px;
+  border-radius: 2px;
+  background: rgba(47, 93, 140, 0.07);
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.71rem;
+  line-height: 1.35;
+  color: #23201c;
+  overflow-wrap: anywhere;
+}
+
+.mx6-op-gqa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.mx6-op-gqa-prongs {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  width: 118px;
+  flex: 0 0 118px;
+  align-items: end;
+  padding-top: 2px;
+}
+
+.mx6-op-prong {
+  display: block;
+  width: 2px;
+  height: 15px;
+  margin: 0 auto;
+  border-radius: 1px;
+  background: #2f5d8c;
+}
+
+.mx6-op-gqa-coils {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 3px;
+  flex: 1 1 120px;
+  min-width: 100px;
+}
+
+.mx6-op-coil {
+  display: block;
+  padding: 5px 1px;
+  border: 1.4px solid #6e675e;
+  border-radius: 50%;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.64rem;
+  line-height: 1;
+  text-align: center;
+  color: #23201c;
+  box-shadow: inset 0 0 0 1px rgba(246, 214, 74, 0.55);
+}
+
+.mx6-op-gqa-note {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 10px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.3;
+  color: #23201c;
+}
+
+.mx6-op-causal {
+  flex-basis: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+}
+
+.mx6-op-causal svg {
+  width: 54px;
+  height: 42px;
+  flex: 0 0 54px;
+  overflow: visible;
+}
+
+.mx6-op-hand {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 1.13rem;
+  font-weight: 600;
+  line-height: 1.14;
+  color: #2c2822;
+}
+
+.mx6-op-label {
+  margin: 4px 0;
+}
+
+.mx6-op-station.is-active .mx6-op-label {
+  text-decoration: underline;
+  text-decoration-color: #f6d64a;
+  text-decoration-thickness: 5px;
+  text-underline-offset: -1px;
+}
+
+.mx6-op-fork {
+  min-width: 0;
+}
+
+.mx6-op-fork-label {
+  display: block;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.9rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-terminals {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 5px;
+  min-width: 0;
+}
+
+.mx6-op-terminal {
+  position: relative;
+  min-width: 0;
+  padding: 3px 1px 2px;
+  border-bottom: 1.5px solid #6e675e;
+  border-radius: 2px;
+  background: rgba(251, 247, 238, 0.48);
+  text-align: center;
+}
+
+.mx6-op-terminal.is-chosen {
+  border-bottom-color: #2f5d8c;
+  background: rgba(246, 214, 74, 0.52);
+}
+
+.mx6-op-term-idx {
+  display: block;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.58rem;
+  line-height: 1;
+  color: #6e675e;
+}
+
+.mx6-op-term-val {
+  display: block;
+  margin-top: 1px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.67rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-term-cord {
+  display: block;
+  width: 2px;
+  height: 11px;
+  margin: 2px auto 0;
+  border-radius: 1px;
+  background: #2f5d8c;
+}
+
+.mx6-op-stub {
+  display: block;
+  margin-top: 2px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.58rem;
+  line-height: 1.02;
+  color: #6e675e;
+}
+
+.mx6-op-logits-line {
+  margin-top: 4px;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  color: #6e675e;
+}
+
+.mx6-op-splitter-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 8px;
+  margin-top: 5px;
+}
+
+.mx6-op-splitter {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px 2px;
+  border-bottom: 1.6px solid #2f5d8c;
+  border-radius: 2px;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-splitter-sep {
+  color: #6e675e;
+}
+
+.mx6-op-benches-lit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 5px 0 4px;
+}
+
+.mx6-op-bench {
+  flex: 1 1 118px;
+  min-width: 100px;
+  padding: 4px 6px 5px;
+  border-bottom: 2px solid #2f5d8c;
+  border-radius: 3px 3px 2px 2px;
+  background: rgba(246, 214, 74, 0.2);
+}
+
+.mx6-op-bench.is-faded {
+  border-bottom-color: #6e675e;
+  background: rgba(251, 247, 238, 0.36);
+  opacity: 0.64;
+}
+
+.mx6-op-bench-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  line-height: 1;
+}
+
+.mx6-op-bench-num {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  color: #23201c;
+}
+
+.mx6-op-gate-tag {
+  padding: 0 4px;
+  border-bottom: 1px solid rgba(47, 93, 140, 0.6);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+}
+
+.mx6-op-mill {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 4px;
+  margin-top: 3px;
+  font-size: 0.66rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-hop {
+  padding: 0 3px;
+  border: 1.2px solid #23201c;
+  border-radius: 2px;
+  background: #fbf7ee;
+}
+
+.mx6-op-silu {
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  color: #6e675e;
+}
+
+.mx6-op-trough {
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.mx6-op-millstone {
+  padding: 1px 4px;
+  border: 1.2px solid #23201c;
+  border-radius: 50%;
+  background: #fbf7ee;
+}
+
+.mx6-op-sleepers-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 7px;
+  margin-top: 3px;
+}
+
+.mx6-op-sleep-tag {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.82rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-op-sleepers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+}
+
+.mx6-op-sleeper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 19px;
+  border: 1px dashed rgba(110, 103, 94, 0.6);
+  border-radius: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1;
+  color: #6e675e;
+  opacity: 0.76;
+}
+
+.mx6-op-jug-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 9px;
+  margin-top: 4px;
+}
+
+.mx6-op-jug {
+  display: inline-block;
+  padding: 1px 7px 2px;
+  border: 1.3px solid #6e675e;
+  border-top-width: 2px;
+  border-radius: 8px 8px 14px 14px / 5px 5px 10px 10px;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.92rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-residual {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+}
+
+.mx6-op-plus-junction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border: 2px solid #2f5d8c;
+  border-radius: 50%;
+  background: #fbf7ee;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.14rem;
+  font-weight: 700;
+  line-height: 1;
+  color: #2f5d8c;
+}
+
+.mx6-op-res-label {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.98rem;
+  line-height: 1.1;
+  color: #23201c;
+}
+
+.mx6-op-ladder-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 9px;
+}
+
+.mx6-op-ladder {
+  width: 28px;
+  height: 64px;
+  flex: 0 0 28px;
+  overflow: visible;
+}
+
+.mx6-op-rungs {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.8rem;
+  line-height: 1.08;
+  color: #23201c;
+}
+
+.mx6-op-bracket-note {
+  padding-left: 5px;
+  border-left: 2px solid #6e675e;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-op-final-head {
+  padding-top: 8px;
+  border-top: 1px dashed rgba(110, 103, 94, 0.45);
+  min-width: 0;
+}
+
+.mx6-op-final-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  min-width: 0;
+}
+
+.mx6-op-final-chip {
+  padding: 1px 5px;
+  border-bottom: 1.5px solid #23201c;
+  background: rgba(251, 247, 238, 0.5);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-arrow {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: #2f5d8c;
+}
+
+.mx6-op-head-block {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.88rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-untied-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-op-untied-cross {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  overflow: visible;
+}
+
+.mx6-op-odds {
+  position: relative;
+  margin-top: 3px;
+  padding: 7px 9px 8px;
+  border-left: 3px solid #2f5d8c;
+  border-radius: 2px;
+  background: rgba(251, 247, 238, 0.58);
+  min-width: 0;
+}
+
+.mx6-op-odds-head {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-odds-prompt {
+  margin-top: 2px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-op-odds-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 6px;
+}
+
+.mx6-op-odds-row {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) 42px;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.mx6-op-odds-token {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  line-height: 1.15;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx6-op-star {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+}
+
+.mx6-op-odds-track {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(110, 103, 94, 0.15);
+}
+
+.mx6-op-odds-fill {
+  display: block;
+  width: var(--mx6-w, 0%);
+  height: 100%;
+  border-radius: 2px 1px 1px 2px;
+  background: #2f5d8c;
+}
+
+.mx6-op-odds-row.is-target .mx6-op-odds-fill {
+  background: #c8462f;
+}
+
+.mx6-op-odds-p {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.9rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: #23201c;
+}
+
+.mx6-op-train {
+  position: relative;
+  min-width: 0;
+}
+
+.mx6-op-loss-tag {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 7px 4px;
+  border-left: 3px solid #c8462f;
+  border-radius: 2px;
+  background: #fbf7ee;
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: #23201c;
+  box-shadow: 1px 1px 0 rgba(35, 32, 28, 0.1);
+  overflow-wrap: anywhere;
+}
+
+.mx6-op-blame-wire {
+  width: 0;
+  height: 17px;
+  margin-left: 13px;
+  border-left: 2px dashed #c8462f;
+}
+
+.mx6-op-branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px 10px;
+  width: calc(100% - 13px);
+  margin-left: 13px;
+  padding-top: 3px;
+  border-top: 2px dashed #c8462f;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.86rem;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-aux-note {
+  margin-top: 4px;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.84rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+/* ---------- 6.3 fold crease, margin column, reminder ---------- */
+
+.mx6-op-foldrow {
+  position: absolute;
+  z-index: 1;
+  left: 22px;
+  right: 22px;
+  top: 49%;
+  height: 0;
+  border-top: 1.5px dashed rgba(110, 103, 94, 0.42);
+  pointer-events: none;
+}
+
+.mx6-op-foldrow span {
+  position: absolute;
+  right: 4px;
+  top: -15px;
+  padding: 0 4px;
+  background: #f4eee0;
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.74rem;
+  line-height: 1.1;
+  color: #6e675e;
+}
+
+.mx6-op-margin {
+  grid-column: 2;
+  grid-row: 2;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding-left: 11px;
+}
+
+.mx6-op-reminder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 150px;
+  padding: 8px 7px 8px 9px;
+  border-left: 2px solid #2f5d8c;
+  border-radius: 0 4px 4px 0;
+  background-color: rgba(251, 247, 238, 0.78);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 20px,
+    rgba(110, 103, 94, 0.13) 20px,
+    rgba(110, 103, 94, 0.13) 21px
+  );
+  font-size: 0.86rem;
+  line-height: 1.35;
+  color: #23201c;
+  min-width: 0;
+}
+
+.mx6-op-reminder.is-inline {
+  min-height: 0;
+  margin: 6px 0 0 50px;
+  padding: 6px 8px 7px;
+  border-left: 2px solid #2f5d8c;
+  background-color: rgba(251, 247, 238, 0.8);
+  font-size: 0.88rem;
+  line-height: 1.38;
+}
+
+.mx6-op-reminder-badge {
+  align-self: flex-start;
+  padding: 1px 6px 2px;
+  border: 1px solid #6e675e;
+  border-radius: 9px;
+  background: #d8b98c;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.05;
+  color: #23201c;
+  white-space: nowrap;
+}
+
+.mx6-op-reminder-text {
+  display: block;
+  min-width: 0;
+}
+
+.mx6-op-reminder-text .py-inline {
+  font-size: 0.8em;
+  white-space: normal;
+}
+
+.mx6-op-margin-head {
+  margin-bottom: 3px;
+  padding-bottom: 3px;
+  border-bottom: 1px dashed rgba(110, 103, 94, 0.45);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.94rem;
+  line-height: 1.15;
+  color: #6e675e;
+}
+
+.mx6-op-margin-nums {
+  min-width: 0;
+}
+
+.mx6-op-serve-row {
+  gap: 6px;
+}
+
+.mx6-op-margin .mx6-op-pin {
+  flex-basis: 40px;
+  width: 40px;
+  height: 40px;
+  font-size: 1rem;
+}
+
+.mx6-op-mini-sketches {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 5px 8px;
+  margin-bottom: 5px;
+}
+
+.mx6-op-mini-spools {
+  display: grid;
+  grid-template-columns: repeat(4, 8px);
+  gap: 2px;
+}
+
+.mx6-op-mini-spools i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border: 1px solid #6e675e;
+  border-radius: 50%;
+  background: #d8b98c;
+}
+
+.mx6-op-mini-lanes {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.mx6-op-mini-lanes i {
+  display: block;
+  width: 5px;
+  height: 13px;
+  border: 1px solid #6e675e;
+  border-bottom-width: 2px;
+  border-radius: 1px;
+  background: rgba(47, 93, 140, 0.25);
+}
+
+.mx6-op-margin-lines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mx6-op-margin-lines li {
+  padding-bottom: 2px;
+  border-bottom: 1px dotted rgba(110, 103, 94, 0.36);
+  font-family: "Caveat", "Patrick Hand", cursive;
+  font-size: 0.82rem;
+  line-height: 1.16;
+  color: #2c2822;
+}
+
+.mx6-op-circled-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.mx6-op-label-f {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.mx6-op-circled {
+  position: relative;
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 10px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.95rem;
+  line-height: 1.1;
+  color: #2f5d8c;
+  white-space: nowrap;
+}
+
+.mx6-op-circled svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.mx6-op-circled > span {
+  position: relative;
+}
+
+.mx6-op-checklist {
+  position: relative;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(110, 103, 94, 0.45);
+  min-width: 0;
+}
+
+.mx6-op-built-stamp {
+  display: inline-block;
+  margin-bottom: 4px;
+  padding: 1px 5px;
+  border: 2px solid #c8462f;
+  border-radius: 2px;
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.76rem;
+  line-height: 1.1;
+  color: #c8462f;
+  transform: rotate(-5deg);
+  opacity: 0.86;
+}
+
+.mx6-op-sec-head {
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: #23201c;
+}
+
+.mx6-op-checklist ul {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 5px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mx6-op-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.79rem;
+  line-height: 1.3;
+  color: #2c2822;
+}
+
+.mx6-op-tick {
+  width: 17px;
+  height: 17px;
+  margin-top: 1px;
+}
+
+.mx6-op-next {
+  margin-top: 5px;
+  padding-top: 7px;
+  border-top: 1px dashed rgba(110, 103, 94, 0.45);
+  min-width: 0;
+}
+
+.mx6-op-next p {
+  margin-top: 4px;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.8rem;
+  line-height: 1.38;
+  color: #2c2822;
+}
+
+.mx6-op-foot {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 3px 12px;
+  padding-top: 7px;
+  border-top: 1.5px solid rgba(35, 32, 28, 0.68);
+  font-family: "Patrick Hand", "Segoe Print", cursive;
+  font-size: 0.78rem;
+  line-height: 1.25;
+  color: #6e675e;
+  min-width: 0;
+}
+
+.mx6-op-foot-caps {
+  flex-basis: 100%;
+  font-family: "Atkinson Hyperlegible", system-ui, sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.025em;
+  color: #6e675e;
+}
+
+.mx6-op-static-seed {
+  display: none;
+}
+
+.mx6-op-bridge {
+  margin-top: 1.35rem;
+}
+
+.mx6-op-code {
+  margin-top: 1.3rem;
+  min-width: 0;
+}
+
+/* 6.3 responsive */
+
+@container mx6 (max-width: 560px) {
+  .mx6-op-poster {
+    grid-template-columns: minmax(0, 1fr) 140px;
+    column-gap: 15px;
+    padding: 22px 16px 15px;
+  }
+
+  .mx6-op-crease-v {
+    right: 163px;
+  }
+
+  .mx6-op-foldrow {
+    left: 16px;
+    right: 16px;
+  }
+
+  .mx6-op-title {
+    font-size: 1.94rem;
+  }
+
+  .mx6-op-sub {
+    font-size: 0.98rem;
+  }
+
+  .mx6-op-wiring::before {
+    left: 18px;
+  }
+
+  .mx6-op-st-row {
+    gap: 8px;
+  }
+
+  .mx6-op-pin {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .mx6-op-hand {
+    font-size: 1.06rem;
+  }
+
+  .mx6-op-terminals {
+    gap: 3px;
+  }
+
+  .mx6-op-odds-row {
+    grid-template-columns: 76px minmax(0, 1fr) 36px;
+    gap: 4px;
+  }
+
+  .mx6-op-odds-token {
+    font-size: 0.67rem;
+  }
+
+  .mx6-op-reminder {
+    font-size: 0.83rem;
+    min-height: 144px;
+  }
+
+  .mx6-op-reminder.is-inline {
+    margin-left: 48px;
+    font-size: 0.85rem;
+  }
+
+  .mx6-op-margin {
+    padding-left: 8px;
+  }
+
+  .mx6-op-margin .mx6-op-pin {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .mx6-op-margin-lines li {
+    font-size: 0.78rem;
+  }
+
+  .mx6-op-checklist li,
+  .mx6-op-next p {
+    font-size: 0.76rem;
+  }
+}
+
+@container mx6 (max-width: 420px) {
+  .mx6-op-poster {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 14px 13px;
+  }
+
+  .mx6-op-crease,
+  .mx6-op-foldrow {
+    display: none;
+  }
+
+  .mx6-op-head {
+    padding-bottom: 7px;
+  }
+
+  .mx6-op-title {
+    font-size: 1.85rem;
+  }
+
+  .mx6-op-wiring {
+    padding-top: 1px;
+    padding-bottom: 2px;
+  }
+
+  .mx6-op-wiring::before {
+    left: 18px;
+    top: 22px;
+    bottom: 30px;
+  }
+
+  .mx6-op-st-row {
+    gap: 9px;
+  }
+
+  .mx6-op-pin {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+  }
+
+  .mx6-op-reminder.is-inline {
+    margin: 6px 0 0 49px;
+    min-height: 0;
+  }
+
+  .mx6-op-margin {
+    padding-left: 0;
+    padding-top: 8px;
+    border-top: 1px dashed rgba(110, 103, 94, 0.42);
+    gap: 10px;
+  }
+
+  .mx6-op-margin .mx6-op-pin {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .mx6-op-margin-head {
+    font-size: 1rem;
+  }
+
+  .mx6-op-margin-lines li {
+    font-size: 0.86rem;
+  }
+
+  .mx6-op-checklist li,
+  .mx6-op-next p {
+    font-size: 0.84rem;
+  }
+
+  .mx6-op-foot {
+    font-size: 0.82rem;
+  }
+
+  .mx6-op-foot-caps {
+    font-size: 0.74rem;
+  }
+
+  .mx6-op-odds-row {
+    grid-template-columns: 92px minmax(0, 1fr) 40px;
+  }
+
+  .mx6-op-odds-token {
+    font-size: 0.74rem;
+  }
+
+  .mx6-op-hand {
+    font-size: 1.1rem;
+  }
+}
+
+@container mx6 (max-width: 315px) {
+  .mx6-op-poster {
+    padding: 19px 10px 12px;
+    gap: 11px;
+  }
+
+  .mx6-op-tape {
+    width: 56px;
+    height: 18px;
+  }
+
+  .mx6-op-tape-1,
+  .mx6-op-tape-3 {
+    left: -14px;
+  }
+
+  .mx6-op-tape-2,
+  .mx6-op-tape-4 {
+    right: -14px;
+  }
+
+  .mx6-op-title {
+    font-size: 1.72rem;
+  }
+
+  .mx6-op-sub {
+    font-size: 0.94rem;
+  }
+
+  .mx6-op-corner-stamp {
+    font-size: 0.72rem;
+    padding: 1px 5px;
+  }
+
+  .mx6-op-hint {
+    font-size: 0.84rem;
+  }
+
+  .mx6-op-wiring {
+    gap: 10px;
+  }
+
+  .mx6-op-wiring::before {
+    left: 16px;
+    top: 20px;
+  }
+
+  .mx6-op-st-row {
+    gap: 8px;
+  }
+
+  .mx6-op-pin {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.92rem;
+  }
+
+  .mx6-op-station.is-active .mx6-op-pin {
+    box-shadow: 0 0 0 2.5px #2f5d8c, 0 0 0 5px rgba(246, 214, 74, 0.54);
+  }
+
+  .mx6-op-ticket {
+    padding: 4px 9px 5px;
+    font-size: 1.04rem;
+  }
+
+  .mx6-op-caption,
+  .mx6-op-gqa-note,
+  .mx6-op-reminder,
+  .mx6-op-reminder.is-inline,
+  .mx6-op-margin-lines li,
+  .mx6-op-checklist li,
+  .mx6-op-next p {
+    font-size: 0.74rem;
+  }
+
+  .mx6-op-micro,
+  .mx6-op-inline-note,
+  .mx6-op-aux-note,
+  .mx6-op-odds-prompt,
+  .mx6-op-untied-row,
+  .mx6-op-bracket-note,
+  .mx6-op-hand {
+    font-size: 0.84rem;
+  }
+
+  .mx6-op-hand {
+    font-size: 0.96rem;
+  }
+
+  .mx6-op-piece,
+  .mx6-op-formula,
+  .mx6-op-logits-line,
+  .mx6-op-loss-tag,
+  .mx6-op-odds-token,
+  .mx6-op-emb-arrow {
+    font-size: 0.72rem;
+  }
+
+  .mx6-op-stub,
+  .mx6-op-term-idx,
+  .mx6-op-term-val,
+  .mx6-op-eps-tag,
+  .mx6-op-odds-p {
+    font-size: 0.72rem;
+  }
+
+  .mx6-op-emb-row {
+    gap: 5px 7px;
+  }
+
+  .mx6-op-emb-arrow svg {
+    width: 32px;
+    height: 16px;
+  }
+
+  .mx6-op-gqa-prongs {
+    width: 100px;
+    flex-basis: 100px;
+  }
+
+  .mx6-op-gqa-coils {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    min-width: 100px;
+    flex-basis: 100px;
+  }
+
+  .mx6-op-coil {
+    font-size: 0.72rem;
+    padding: 4px 1px;
+  }
+
+  .mx6-op-causal svg {
+    width: 48px;
+    height: 38px;
+    flex-basis: 48px;
+  }
+
+  .mx6-op-terminals {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 5px;
+  }
+
+  .mx6-op-gate-tag,
+  .mx6-op-bench-num,
+  .mx6-op-jug,
+  .mx6-op-res-label,
+  .mx6-op-rungs,
+  .mx6-op-final-chip,
+  .mx6-op-head-block,
+  .mx6-op-odds-head,
+  .mx6-op-branches {
+    font-size: 0.82rem;
+  }
+
+  .mx6-op-sleep-tag,
+  .mx6-op-sleeper {
+    font-size: 0.76rem;
+  }
+
+  .mx6-op-mill,
+  .mx6-op-silu {
+    font-size: 0.74rem;
+  }
+
+  .mx6-op-bench {
+    flex: 1 1 calc(50% - 5px);
+    min-width: calc(50% - 5px);
+    padding: 4px 4px 5px;
+  }
+
+  .mx6-op-sleepers-row {
+    gap: 3px 5px;
+  }
+
+  .mx6-op-sleeper {
+    width: 20px;
+    height: 18px;
+  }
+
+  .mx6-op-reminder.is-inline {
+    margin: 6px 0 0 44px;
+    padding: 6px 7px;
+  }
+
+  .mx6-op-margin {
+    gap: 9px;
+  }
+
+  .mx6-op-margin .mx6-op-pin {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+    font-size: 0.9rem;
+  }
+
+  .mx6-op-margin .mx6-op-st-row {
+    gap: 7px;
+  }
+
+  .mx6-op-odds {
+    padding: 6px 7px 7px;
+  }
+
+  .mx6-op-odds-row {
+    grid-template-columns: minmax(0, 1fr) 42px;
+    grid-template-areas:
+      "token p"
+      "track track";
+    row-gap: 2px;
+    column-gap: 5px;
+  }
+
+  .mx6-op-odds-token {
+    grid-area: token;
+    white-space: normal;
+  }
+
+  .mx6-op-odds-track {
+    grid-area: track;
+    height: 9px;
+  }
+
+  .mx6-op-odds-p {
+    grid-area: p;
+  }
+
+  .mx6-op-loss-tag {
+    line-height: 1.45;
+  }
+
+  .mx6-op-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    font-size: 0.76rem;
+  }
+
+  .mx6-op-foot-caps {
+    font-size: 0.72rem;
+  }
+
+  .mx6-op-checklist li {
+    gap: 4px;
+  }
+
+  .mx6-op-tick {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* ==========================================================================
+   Motion — only when the visitor has not asked for reduced motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  .mx6-kv-flag,
+  .mx6-kv-tape-fill {
+    transition: left 260ms ease-out, bottom 260ms ease-out, width 260ms ease-out,
+      height 260ms ease-out;
+  }
+
+  .mx6-bt-clock {
+    transition: left 200ms ease-out;
+  }
+
+  .mx6-bt-basket {
+    animation: mx6-bt-basket-in 220ms ease-out both;
+  }
+
+  @keyframes mx6-bt-basket-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px) scale(0.94);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .mx6-sc-bookmark {
+    transition: left 260ms ease-out;
+  }
+
+  .mx6-sc-stamp {
+    transition: opacity 140ms ease-out, transform 140ms ease-out, visibility 140ms ease-out;
+  }
+
+  .mx6-sc-slot {
+    transition: background-color 220ms ease-out, border-color 220ms ease-out;
+  }
+
+  .mx6-sc-slot-glyph {
+    transition: opacity 220ms ease-out;
+  }
+
+  .mx6-op-pin {
+    transition: box-shadow 180ms ease-out, background-color 180ms ease-out,
+      border-color 180ms ease-out;
+  }
+
+  .mx6-op-st-body {
+    transition: background-color 180ms ease-out;
+  }
+
+  .mx6-op-reminder {
+    transition: background-color 180ms ease-out, border-color 180ms ease-out;
+  }
+}
+
+/* ==========================================================================
+   Print — poster remains whole, chrome and code hide
+   ========================================================================== */
+
+@media print {
+  .mx6-op-bridge,
+  .mx6-op-code,
+  .mx6-op-tape,
+  .mx6-op-crease,
+  .mx6-op-foldrow {
+    display: none !important;
+  }
+
+  .mx6-op-poster {
+    width: 100%;
+    max-width: 100%;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
