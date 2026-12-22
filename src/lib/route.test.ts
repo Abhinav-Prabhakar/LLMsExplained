@@ -63,9 +63,9 @@ describe("gpt2Hash", () => {
   });
 });
 
-describe("Building LLM Courses 02–04", () => {
-  it("parses llama3, bert and mixtral routes with the same defaults as GPT-2", () => {
-    for (const kind of ["llama3", "bert", "mixtral"] as const) {
+describe("Building LLM Courses 02–06", () => {
+  it("parses llama3, bert, mixtral, qwen and gemma routes with the same defaults as GPT-2", () => {
+    for (const kind of ["llama3", "bert", "mixtral", "qwen", "gemma"] as const) {
       expect(parseRoute(`#${kind}`)).toEqual({ kind, lesson: 1, chapter: 0 });
       expect(parseRoute(`#/${kind}`)).toEqual({ kind, lesson: 1, chapter: 0 });
       expect(parseRoute(`#${kind}/4`)).toEqual({ kind, lesson: 4, chapter: 0 });
@@ -75,7 +75,7 @@ describe("Building LLM Courses 02–04", () => {
   });
 
   it("recovers politely from out-of-range lesson or chapter numbers", () => {
-    for (const kind of ["llama3", "bert", "mixtral"] as const) {
+    for (const kind of ["llama3", "bert", "mixtral", "qwen", "gemma"] as const) {
       expect(parseRoute(`#${kind}/0`)).toEqual({ kind, lesson: 1, chapter: 0 });
       expect(parseRoute(`#${kind}/9/2`)).toEqual({ kind, lesson: 1, chapter: 0 });
       expect(parseRoute(`#${kind}/4/99`)).toEqual({ kind, lesson: 4, chapter: 0 });
@@ -88,6 +88,9 @@ describe("Building LLM Courses 02–04", () => {
     expect(buildCourseHash("llama3", 6, 3)).toBe("#llama3/6/3");
     expect(buildCourseHash("bert", 0, -2)).toBe("#bert/1/0");
     expect(buildCourseHash("mixtral", 99, 99)).toBe("#mixtral/6/3");
+    expect(buildCourseHash("qwen", 1, 0)).toBe("#qwen/1/0");
+    expect(buildCourseHash("gemma", 6, 3)).toBe("#gemma/6/3");
+    expect(buildCourseHash("qwen", 0, -2)).toBe("#qwen/1/0");
     expect(gpt2Hash(2, 1)).toBe("#gpt2/2/1");
   });
 });

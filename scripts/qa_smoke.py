@@ -29,7 +29,7 @@ from playwright.sync_api import sync_playwright
 
 
 ROOT = Path(__file__).resolve().parent.parent
-ALL_COURSES = {"gpt2": 24, "llama3": 24, "bert": 24, "mixtral": 24}
+ALL_COURSES = {"gpt2": 24, "llama3": 24, "bert": 24, "mixtral": 24, "qwen": 24, "gemma": 24}
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -114,6 +114,7 @@ def run(args):
                             tbd: /\\b(TBD|TODO)\\b/.test(text),
                             wrong: /\\bWrong\\b/.test(text),
                             title: document.title,
+                            bridge: (() => { const b = document.querySelector('[data-bridge]'); return b ? (b.textContent || '').trim().slice(0, 80) : null; })(),
                         };
                     }"""
                 )
@@ -129,6 +130,11 @@ def run(args):
                     record(route, "placeholder", "TBD/TODO in visible text")
                 if info["wrong"]:
                     record(route, "copy", "visible 'Wrong' in learner text")
+                want_bridge = lesson == 1 and chapter == 0
+                if want_bridge and not info["bridge"]:
+                    record(route, "series-bridge", "missing series bridge on lesson 1 chapter 0")
+                if not want_bridge and info["bridge"]:
+                    record(route, "series-bridge", f"unexpected series bridge {info['bridge']}")
 
                 for w in widths:
                     page.set_viewport_size({"width": w, "height": 900})
@@ -249,17 +255,82 @@ def run(args):
                     const links = [...document.querySelectorAll('#build a[href^="#"]')].map(a => a.getAttribute('href'));
                     const has = (h) => links.includes(h);
                     const build = document.querySelector('#build');
+                    const cont = document.querySelector('.continue-slip');
+                    const contLink = cont ? cont.querySelector('.continue-link') : null;
                     return {
                         buildLinks: links.length,
-                        allLive: ['#gpt2/1/0','#llama3/1/0','#bert/1/0','#mixtral/1/0'].map(has),
+                        volumes: document.querySelectorAll('#build .build-course').length,
+                        covers: document.querySelectorAll('#build .build-course .build-book').length,
+                        allLive: ['#gpt2/1/0','#llama3/1/0','#bert/1/0','#mixtral/1/0','#qwen/1/0','#gemma/1/0'].map(has),
                         text: build ? build.innerText : '',
+                        poster: !!document.querySelector('.series-poster'),
+                        posterCells: document.querySelectorAll('.series-poster .poster-cell').length,
+                        continueHref: contLink ? contLink.getAttribute('href') : null,
+                        contText: cont ? cont.innerText : '',
                     };
                 }"""
             )
             if not all(home["allLive"]):
                 record("#home", "homepage", {"buildLinks": home["buildLinks"], "allLive": home["allLive"]})
+            if home["volumes"] != 6 or home["covers"] != 6:
+                record("#home", "homepage", f"expected 6 shelf volumes/covers, got {home['volumes']}/{home['covers']}")
+            if not home["poster"] or home["posterCells"] != 6:
+                record("#home", "poster", f"expected comparison poster with 6 cells, got poster={home['poster']} cells={home['posterCells']}")
             if "up next" in home["text"] or "in the bindery" in home["text"]:
                 record("#home", "homepage", "still shows upcoming/bindery copy")
+            if not home["continueHref"] or not str(home["continueHref"]).startswith("#"):
+                record("#home", "progress", f"missing saved-progress continue slip (href={home['continueHref']})")
+
+            # Global search overlay: open from the header trigger, search qwen, Escape closes.
+            search_btn = page.locator('button[aria-label="Search the library"]:visible').first
+            if search_btn.count() == 0:
+                record("#home", "search", "missing header Search the library button")
+            else:
+                search_btn.click()
+                page.wait_for_timeout(180)
+                dialog = page.locator('[role="dialog"]:visible')
+                if dialog.count() == 0:
+                    record("#home", "search", "search dialog did not open")
+                else:
+                    inbox = page.locator('input[role="combobox"]')
+                    inbox.fill("qwen")
+                    page.wait_for_timeout(160)
+                    res = page.evaluate(
+                        """() => ({
+                            results: document.querySelectorAll('.search-results [role="option"]').length,
+                            qwenLinks: [...document.querySelectorAll('.search-results a[href]')].map(a => a.getAttribute('href')).filter(h => h && h.startsWith('#qwen/')),
+                            status: (document.querySelector('.search-status') || {}).textContent || '',
+                        })"""
+                    )
+                    if res["results"] == 0 or not res["qwenLinks"]:
+                        record("#home", "search", {"query": "qwen", "results": res})
+                    page.keyboard.press("Escape")
+                    page.wait_for_timeout(140)
+                    if page.locator('[role="dialog"]:visible').count() != 0:
+                        record("#home", "search", "Escape did not close the search dialog")
+
+            # Saved progress: open a qwen chapter, return to shelf, resume link updates; clear wipes it.
+            page.goto(base + "#qwen/2/1", wait_until="load")
+            page.wait_for_timeout(180)
+            page.goto(base, wait_until="load")
+            page.wait_for_timeout(180)
+            resume = page.evaluate(
+                """() => {
+                    const a = document.querySelector('.continue-slip .continue-link');
+                    return a ? a.getAttribute('href') : null;
+                }"""
+            )
+            if resume != "#qwen/2/1":
+                record("#home", "progress", f"resume link expected #qwen/2/1, got {resume}")
+            clear = page.locator('.continue-slip .continue-clear:visible')
+            if clear.count():
+                clear.click()
+                page.wait_for_timeout(140)
+                after = page.evaluate("() => ({slip: !!document.querySelector('.continue-slip'), stored: localStorage.getItem('fieldnotes.progress.v1')})")
+                if after["slip"]:
+                    record("#home", "progress", "Clear progress did not hide the continue slip")
+            else:
+                record("#home", "progress", "missing Clear progress control")
             for w in [320, 390, 768, 1280, 1440]:
                 page.set_viewport_size({"width": w, "height": 900})
                 page.wait_for_timeout(120)
@@ -291,7 +362,7 @@ def run(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", default="docs")
-    ap.add_argument("--courses", default="gpt2,llama3,bert,mixtral")
+    ap.add_argument("--courses", default="gpt2,llama3,bert,mixtral,qwen,gemma")
     ap.add_argument("--widths", default="320,390,640,768,1440")
     ap.add_argument("--clicks", type=int, default=2)
     ap.add_argument("--home", action="store_true", default=True)

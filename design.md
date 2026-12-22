@@ -167,10 +167,12 @@ Seven thin books teach "build an LLM from the ground up", read in order.
 All seven Field Notes books (Book 01 How Attention Works, plus Books 02–07
 at #embeddings, #block, #training, #sampling, #alignment, #capstone) are
 live, and a second "Building LLM" workshop series sits below the shelf
-with four live courses — Course 01 Re-building GPT-2, Course 02
-Re-building Llama 3, Course 03 Re-building BERT and Course 04
-Re-building Mixtral from scratch — on one shelf at #build. The
-homepage is the library desk, almost wordless.
+with six live courses — Course 01 Re-building GPT-2, Course 02
+Re-building Llama 3, Course 03 Re-building BERT, Course 04
+Re-building Mixtral, Course 05 Re-building Qwen 2.5 and Course 06
+Re-building Gemma 2 from scratch — on one shelf at #build, followed by
+a fold-out comparison poster of all six. The homepage is the library
+desk, almost wordless.
 
 Routing (src/lib/route.ts, unit tested in src/lib/route.test.ts):
   "" / "#" / "#/" / "#home" / "#library" → homepage
@@ -180,8 +182,8 @@ Routing (src/lib/route.ts, unit tested in src/lib/route.test.ts):
     | "#capstone" with optional "/<0-7>" → Field Notes Books 02–07
   "#<course>" (→ lesson 1, chapter 0) and
   "#<course>/<lesson 1-6>/<chapter 0-3>" for course in gpt2, llama3,
-    bert, mixtral → Building LLM course chapters; bad lesson → 1/0,
-    bad chapter → 0
+    bert, mixtral, qwen, gemma → Building LLM course chapters; bad
+    lesson → 1/0, bad chapter → 0
   unknown hash → homepage; bad chapter number (#attention/12) → 0
   lessonHash(n), bookHash(book, n), buildCourseHash(course, lesson,
   chapter) (and the gpt2Hash alias) build canonical hashes clamped to
@@ -189,7 +191,7 @@ Routing (src/lib/route.ts, unit tested in src/lib/route.test.ts):
   In-page homepage scrolling uses buttons + scrollIntoView so the hash
   never fights the router. document.title updates per route; route
   changes focus the page h1 (or #home-title), close the compact drawer
-  and scroll to top, but never on first load. All four course shells
+  and scroll to top, but never on first load. All six course shells
   and Field Notes book shells manage their own focus/scroll on route
   change.
 
@@ -244,17 +246,26 @@ Page anatomy (top to bottom):
      build.css) — a second series below the Field Notes shelf, styled as
      a workbench corner of the same library. Heading "Building LLM" with
      crossed ruler-and-pencil crest and "workshop notes, Python + NumPy"
-     tagline. Four live cloth-bound volumes stand on one bench shelf:
-     Re-building GPT-2, Llama 3, BERT and Mixtral from scratch, each a
-     link to its first chapter with its own cloth colour, cover plate
-     vignette, ribbon and "live" stamp. Under every cover: the title,
-     blurb, meta line, "Start <model>" CTA, and a ruled six-lesson index
-     ("Inside the build · start anywhere") with each lesson linking
-     straight to `#<course>/<n>/0`. Upcoming courses are still supported
-     as static covers with "in the bindery" stamp and no links, but all
-     four courses are live at #gpt2, #llama3, #bert and #mixtral. No
-     horizontal overflow at 320px.
-  8. Colophon footer (open-book mark, one line on type/source, GitHub
+     tagline. Six live cloth-bound volumes stand on one bench shelf
+     (3 × 2 at ≥1060px, stacked below): Re-building GPT-2, Llama 3,
+     BERT, Mixtral, Qwen 2.5 and Gemma 2 from scratch, each a link to
+     its first chapter with its own cloth colour (Qwen deep plum, Gemma
+     teal), cover plate vignette, ribbon and "live" stamp. Under every
+     cover: the title, blurb, meta line, "Start <model>" CTA, and a
+     ruled six-lesson index ("Inside the build · start anywhere") with
+     each lesson linking straight to `#<course>/<n>/0`. Upcoming
+     courses are still supported as static covers with "in the bindery"
+     stamp and no links, but all six courses are live at #gpt2, #llama3,
+     #bert, #mixtral, #qwen and #gemma. No horizontal overflow at 320px.
+  8. Fold-out comparison poster (src/home/SeriesPoster.tsx + home.css)
+     — "The series, opened flat": one folded ruled sheet holding six
+     columns, one per course, on a shared log parameter ruler (100K to
+     50B; Mixtral shows installed vs active), the real Tiny loss spark
+     read from each course's lab JSON, and a small hand-drawn glyph for
+     the attention/routing design. Each cell carries accessible
+     role="img" labels plus a text summary, and "Open the build" links
+     to the course. Folds stack below 900px.
+  9. Colophon footer (open-book mark, one line on type/source, GitHub
      link) and a fixed 40px pause toggle bottom-right.
 
 Vignette signatures (cover-plate stories, ~4.8–5.8s gentle loops):
@@ -272,6 +283,11 @@ Vignette signatures (cover-plate stories, ~4.8–5.8s gentle loops):
      feedback tab, pencil, reply bubble with mint check stamp.
   07 Capstone — "The Pocket Press": tape in, dial turns, red belt runs,
      crank turns, word strip slides out with a yellow bookmark flag.
+  Qwen 2.5 cover — "The Lantern Stall": dusk market awning, three paper
+     lanterns on a sagging string, moon and brass bias weights; the
+     middle lantern halo breathes.
+  Gemma 2 cover — "The Glass Furnace": furnace glow and two shaped
+     lenses (near window / far window); the firebox breathes.
 
 Motion & pause:
   Homepage CSS defines the complete static pose first. Every entrance
@@ -373,9 +389,9 @@ Keyboard & motion:
 BUILDING LLM SERIES (as built in src/build/ and src/{gpt2,llama3,bert,mixtral}/)
 =====================================================================
 A second, separate series of hands-on build courses in the same notebook
-language, four volumes × 6 lessons × 4 chapters = 96 chapters. Every
+language, six volumes × 6 lessons × 4 chapters = 144 chapters. Every
 chapter is a drawn scene, a tiny interaction, a verified Python + NumPy
-snippet, and an inline check. All four share one shell:
+snippet, and an inline check. All six share one shell:
 
 Course shell (src/build/Course.tsx + src/gpt2/course.css):
   Same notebook-on-a-desk geometry and content-width contract as Field
@@ -390,23 +406,30 @@ Course shell (src/build/Course.tsx + src/gpt2/course.css):
       lessons and the active lesson's four chapters. Escape, outside
       tap, or switching route closes it; Escape returns focus.
   Header: "The library" crumb (#home), running head "Building LLM ·
-  <course title>" ≥700px, lesson pill as needed. Course-specific drawer
-  ids and labels keep all four shells distinct.
+  <course title>" ≥700px, lesson pill as needed. A header
+  "Search the library" button opens the global search overlay. Every
+  visited chapter gets a mint tick in the lesson tabs, chapter rail,
+  Contents drawer and lesson index (src/components/ProgressMarks.tsx,
+  src/lib/progress.ts; localStorage key fieldnotes.progress.v1). Lesson
+  1 chapter 0 also renders the SeriesBridge slip ("what changed since
+  the previous course") above the chapter. Course-specific drawer ids
+  and labels keep all six shells distinct.
   Route changes focus the h1, scroll to top, update document.title to
   "<chapter tab> · <short title> — Field Notes". Reduced motion: all
   scenes rest in a complete static pose and skip timers/loops.
   Each course directory holds data.ts (course canon + lab config),
   registry.tsx, lab/tinyRun.json with a test, and
   chapters/lessonN/ChN_M*.tsx with a scoped lesson.css (prefixes .llN-
-  for Llama 3, .bN- for BERT, .mxN- for Mixtral, .lN- for GPT-2).
+  for Llama 3, .bN- for BERT, .mxN- for Mixtral, .lN- for GPT-2, .qwN-
+  for Qwen 2.5, .gmN- for Gemma 2).
   Chapter interaction/check formats are unique per chapter across all
-  four courses (railway switchyard + flap, bead-string BPE press + tally
+  six courses (railway switchyard + flap, bead-string BPE press + tally
   strip, shape-tag luggage run + stamp tray, exploded blueprint + slip
   ordering, and so on; see design/*/lesson-*.md and design/gpt2/REVIEW.md).
   Original GPT-2 shell files (src/gpt2/Gpt2Course.tsx + course.css) are
   now a thin wrapper over the generic shell.
   Shared kit lives in src/gpt2/kit/ (CodeBlock, python.ts highlighter +
-  tests, ui.tsx, kit.css) and is reused unchanged by all four courses.
+  tests, ui.tsx, kit.css) and is reused unchanged by all six courses.
 
 Course 01 — Re-building GPT-2 (src/content/gpt2.ts, src/gpt2/data.ts):
   Lesson 01 Next token — The prediction machine: next token, BPE,
@@ -500,11 +523,86 @@ Course 04 — Re-building Mixtral (src/content/mixtral.ts, src/mixtral/data.ts):
   (0/70/175/350/525/700), expert load sum 4,096 across all 8 experts,
   final sample contains "the train pulled into the station".
 
+Course 05 — Re-building Qwen 2.5 (src/content/qwen.ts, src/qwen/data.ts):
+  Lesson 01 First stall — The next-token guesser: next token, 152K vocab
+    and Qwen's tokenizer pieces, array shapes, Tiny Qwen blueprint.
+  Lesson 02 Lantern row — Embedding lookup, RMSNorm, RoPE θ 1,000,000,
+    grouped attention layout.
+  Lesson 03 Wick & mirror — SwiGLU hidden 176, the learned Q/K/V biases
+    (128 per layer, 256 total), parameter tallies, full block.
+  Lesson 04 Stall frame — Stack, RoPE positions, untied lm_head, dry run.
+  Lesson 05 Paying up — Cross-entropy loss, backprop through biases,
+    AdamW warmup + cosine, real Tiny Qwen run playback.
+  Lesson 06 Closing time — Sampling, GQA KV cache, scaling to 7B/72B,
+    one-page night-market convergence map.
+  Shared canon: Tiny 125,504 params (exactly 256 more than Tiny Llama:
+    vocab 256, d_model 64, 2 layers, 4 Q / 2 KV heads, head_dim 16,
+    SwiGLU hidden 176, RoPE θ 1,000,000, eps 1e-6, Q/K/V biases only,
+    untied lm_head; 502,016 B fp32); Qwen2.5-7B 7,615,616,512 params
+    (tied 7,070,619,136; 15.23 GB bf16); Qwen2.5-72B 72,706,203,648;
+    family 0.5B–72B listed. Canonical prompt "the lantern merchant
+    opened the" → [" stall"," gate"," ledger"," crate"," shutters",
+    " curtain"], probs [0.448392, 0.246083, 0.149257, 0.081914, 0.049683,
+    0.024672], loss 0.802088, ppl 2.23.
+  Real lab run (scripts/tiny_qwen_lab.py → src/qwen/lab/tinyRun.json):
+  700 steps, loss 5.513595 → 0.075409, 73 loss points, 6 checkpoints
+  (0/70/175/350/525/700), final sample contains "the lantern merchant
+  opened the stall."; top " stall" p 0.809585.
+
+Course 06 — Re-building Gemma 2 (src/content/gemma.ts, src/gemma/data.ts):
+  Lesson 01 First pane — Next token, Gemma's tokenizer/catalogue,
+    shapes, Tiny Gemma blueprint (separate vs tied lm_head).
+  Lesson 02 Ground glass — Embedding ×8 scale, RMSNorm (1 + w), RoPE
+    θ 10,000, sandwich pre/post norms.
+  Lesson 03 Through glass — Unbiased Q/K/V, sliding-window local
+    layer 0 (window 8) + global layer 1, attention softcap 50, softmax
+    in NumPy.
+  Lesson 04 Furnace cell — GeGLU with tanh-approximated GELU hidden
+    256, block with four norms, tied head, final softcap 30, dry run.
+  Lesson 05 Firing run — Cross-entropy loss, backprop, AdamW, real Tiny
+    Gemma run playback.
+  Lesson 06 Showroom — Sampling, KV cache steppers (2B 104 KiB/token,
+    capped 624 MiB), scaling to 2B/9B/27B, one-page glassworks cutaway.
+  Shared canon: Tiny 139,840 params (vocab 256, d_model 64, 2 layers
+    alternating local window 8 + global, 4 Q / 2 KV, head_dim 16, GeGLU
+    hidden 256, embedding ×8, RMSNorm eps 1e-6 with (1+w), five norms,
+    attention softcap 50, final softcap 30, tied head, no biases; 559,360 B
+    fp32); Gemma 2 2B 2,614,341,888 params (untied 3,204,165,888), 9B
+    9,241,705,984, 27B 27,227,128,320; 2B KV 104 KiB/token capped
+    624 MiB, 9B 336 KiB/token capped 2,016 MiB, 27B 368 KiB/token
+    capped 2,208 MiB. Canonical prompt "the glassblower shaped the" →
+    [" lens"," bowl"," vase"," pane"," bead"," flame"], probs [0.439104,
+    0.266330, 0.146165, 0.080217, 0.044024, 0.024161], loss 0.823020,
+    ppl 2.28.
+  Real lab run (scripts/tiny_gemma_lab.py → src/gemma/lab/tinyRun.json):
+  700 steps, loss 5.54448 → 0.074257, 73 loss points, 6 checkpoints
+  (0/70/175/350/525/700), final sample contains "the glassblower shaped
+  the lens."; top " lens" p 0.797743.
+
 Shared snippet rules: Python + NumPy + stdlib only; every chapter snippet
 was run and its printed output matches the blueprint; code blocks use the
 small custom highlighter in src/gpt2/kit/python.ts with tests. Every
 course ends with a fold-out "One page" field guide poster (the allowed
 series signature).
+
+Library features shared by the shell (src/components/ + src/lib/):
+  - Progress (src/lib/progress.ts, progress.test.ts): {visited, last,
+    updatedAt} in localStorage fieldnotes.progress.v1; App marks every
+    canonical route hash (not home) on route change. Home's
+    ContinueReading slip shows the last chapter's live title from the
+    search index, a visited-count meter and "Clear progress".
+  - Series bridge (src/content/seriesChanges.ts + test,
+    src/components/SeriesBridge.tsx): six entries, each with title,
+    lead, facts, carousel "kept from" line and route chain; rendered
+    only on lesson 1 chapter 0. GPT-2 opens as "Series start"; Gemma 2
+    is stitched from Qwen 2.5.
+  - Global search (src/lib/searchIndex.ts + test, src/lib/searchOverlay.ts,
+    src/components/SearchOverlay.tsx): 248 entries across all books and
+    courses (chapter entries, plus featured starting points); overlay
+    dialog with combobox/listbox semantics, optimistic focus trap,
+    scroll lock and polite status; opens from header buttons, ⌘/Ctrl+K,
+    or "/" outside inputs; Escape closes and restores focus; picking a
+    result navigates.
 
 =====================================================================
 FIELD NOTES BOOKS 02–07 (as built in src/books/)
@@ -559,14 +657,21 @@ Architecture
   /src/content/llama3.ts     Llama 3 course metadata (lessons/chapters)
   /src/content/bert.ts       BERT course metadata (lessons/chapters)
   /src/content/mixtral.ts    Mixtral course metadata (lessons/chapters)
-  /src/content/buildCourses.ts Building LLM shelf catalogue (4 live volumes)
+  /src/content/qwen.ts       Qwen 2.5 course metadata (lessons/chapters)
+  /src/content/gemma.ts      Gemma 2 course metadata (lessons/chapters)
+  /src/content/buildCourses.ts Building LLM shelf catalogue (6 live volumes)
+  /src/content/seriesChanges.ts "What changed since…" bridge copy + test
+  /src/lib/progress.ts       saved-progress store (localStorage) + test
+  /src/lib/searchIndex.ts    whole-library search index + test
+  /src/lib/searchOverlay.ts  open/close/query store for the search dialog
   /src/lib/attention.ts      pure functions: score, softmax, weightedSum,
                              sharpness scaling — with unit tests
   /src/lib/route.ts          tiny hash router + route tests for all series
   /src/home/                 homepage: Home, HeroBook, AttentionPlayground,
                              Shelf, BuildShelf, Vignettes, InsideBook,
                              ChapterGlyph, Method, Checkout, BookMark,
-                             home.css, build.css
+                             ContinueReading, SeriesPoster, home.css,
+                             build.css
   /src/build/Course.tsx      generic Building LLM course shell (lessons,
                              chapter rail, compact Contents drawer)
   /src/gpt2/                 GPT-2 course wrapper (Gpt2Course, course.css),
@@ -581,18 +686,28 @@ Architecture
   /src/mixtral/              Mixtral course: MixtralCourse, data.ts,
                              registry.tsx, lab/tinyRun.json + test,
                              chapters/lesson1…lesson6
+  /src/qwen/                 Qwen 2.5 course: QwenCourse, data.ts,
+                             registry.tsx, lab/tinyRun.json + test,
+                             chapters/lesson1…lesson6 (+ lesson.css)
+  /src/gemma/                Gemma 2 course: GemmaCourse, data.ts,
+                             registry.tsx, lab/tinyRun.json + test,
+                             chapters/lesson1…lesson6 (+ lesson.css)
   /src/books/                Field Notes Books 02–07 shell (FieldBook,
                              book.css, registry.tsx) + per-book dirs
                              embeddings/, block/, training/, sampling/,
                              alignment/, capstone/
   /src/components/           Doodle primitives (RoughBox, RoughArrow,
                              StickyNote, Highlighter, Slider, QuizCard,
-                             SketchIcons)
+                             SketchIcons) plus library chrome
+                             (SearchOverlay, SeriesBridge, ProgressMarks,
+                             library.css)
   /src/chapters/             Book 01 chapter components
   /scripts/tiny_gpt2_lab.py  reproducible real Tiny GPT-2 training run
   /scripts/tiny_llama_lab.py reproducible real Tiny Llama training run
   /scripts/tiny_bert_lab.py  reproducible real Tiny BERT training run
   /scripts/tiny_mixtral_lab.py reproducible real Tiny Mixtral training run
+  /scripts/tiny_qwen_lab.py  reproducible real Tiny Qwen 2.5 training run
+  /scripts/tiny_gemma_lab.py reproducible real Tiny Gemma 2 training run
   /scripts/qa_smoke.py       Playwright live-site QA harness
   /design/                   briefs, blueprints, builder contracts and
                              review notes for all series

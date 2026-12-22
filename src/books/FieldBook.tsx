@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { RoughFrame } from "../components/Doodle";
+import { ReadTick } from "../components/ProgressMarks";
+import { SearchButton } from "../components/SearchOverlay";
 import { FIELD_BOOKS, getFieldBook, getFieldChapter } from "../content/fieldnotes";
 import { BookMark } from "../home/BookMark";
 import { bookHash, BOOK_CHAPTERS, type BookId } from "../lib/route";
+import { hasVisited, useProgress } from "../lib/progress";
 import { getFieldView } from "./registry";
 
 /**
@@ -15,6 +18,8 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
   const book = getFieldBook(bookId);
   const chapter = getFieldChapter(bookId, chapterNum);
   const View = getFieldView(book.id, chapter.num);
+  const progress = useProgress();
+  const isRead = (num: number) => hasVisited(progress, bookHash(book.id, num));
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -80,19 +85,24 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
       <div className="notebook fieldbook-notebook">
         <nav aria-label={`Book ${book.book} chapters`} className="index-rail">
           <ol>
-            {book.chapters.map((c) => (
-              <li key={c.num}>
-                <button
-                  type="button"
-                  aria-current={c.num === chapter.num ? "step" : undefined}
-                  onClick={() => go(c.num)}
-                  className="index-tab"
-                >
-                  <span className="w-4 shrink-0 font-title text-xl leading-none opacity-65">{c.num}</span>
-                  <span>{c.tab}</span>
-                </button>
-              </li>
-            ))}
+            {book.chapters.map((c) => {
+              const read = isRead(c.num);
+              return (
+                <li key={c.num}>
+                  <button
+                    type="button"
+                    aria-current={c.num === chapter.num ? "step" : undefined}
+                    onClick={() => go(c.num)}
+                    className="index-tab"
+                  >
+                    <span className="w-4 shrink-0 font-title text-xl leading-none opacity-65">{c.num}</span>
+                    <span>{c.tab}</span>
+                    {read ? <ReadTick className="index-tab-tick" /> : null}
+                    {read ? <span className="visually-hidden"> (read)</span> : null}
+                  </button>
+                </li>
+              );
+            })}
           </ol>
         </nav>
 
@@ -132,24 +142,29 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
                   </p>
                   <p className="fieldbook-drawer-promise">{book.promise}</p>
                   <ol className="mt-1">
-                    {book.chapters.map((c) => (
-                      <li key={c.num} className="border-b border-dashed border-pencil/25 last:border-b-0">
-                        <button
-                          type="button"
-                          aria-current={c.num === chapter.num ? "step" : undefined}
-                          onClick={() => go(c.num)}
-                          className={`grid w-full grid-cols-[1.1rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-[4px] px-2 py-2 text-left transition-colors duration-150 ${
-                            c.num === chapter.num ? "bg-highlight/80" : "hover:bg-paper"
-                          }`}
-                        >
-                          <span className="font-title text-2xl leading-none text-pencil">{c.num}</span>
-                          <span className={`font-hand text-xl leading-tight ${c.num === chapter.num ? "font-bold" : ""}`}>
-                            {c.tab}
-                          </span>
-                          <span className="col-start-2 font-body text-sm leading-snug text-pencil">{c.title}</span>
-                        </button>
-                      </li>
-                    ))}
+                    {book.chapters.map((c) => {
+                      const read = isRead(c.num);
+                      return (
+                        <li key={c.num} className="border-b border-dashed border-pencil/25 last:border-b-0">
+                          <button
+                            type="button"
+                            aria-current={c.num === chapter.num ? "step" : undefined}
+                            onClick={() => go(c.num)}
+                            className={`grid w-full grid-cols-[1.1rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-[4px] px-2 py-2 text-left transition-colors duration-150 ${
+                              c.num === chapter.num ? "bg-highlight/80" : "hover:bg-paper"
+                            }`}
+                          >
+                            <span className="font-title text-2xl leading-none text-pencil">{c.num}</span>
+                            <span className={`drawer-tab-line font-hand text-xl leading-tight ${c.num === chapter.num ? "font-bold" : ""}`}>
+                              <span>{c.tab}</span>
+                              {read ? <ReadTick /> : null}
+                              {read ? <span className="visually-hidden"> (read)</span> : null}
+                            </span>
+                            <span className="col-start-2 font-body text-sm leading-snug text-pencil">{c.title}</span>
+                          </button>
+                        </li>
+                      );
+                    })}
                   </ol>
                 </div>
               </div>
@@ -161,10 +176,13 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
               <BookMark className="h-7 w-8" />
               <span>The shelf</span>
             </a>
-            <p className="fieldbook-runhead">
-              <span className="fieldbook-cloth-dot" aria-hidden="true" />
-              Book {book.book} · {book.title}
-            </p>
+            <div className="fieldbook-header-right">
+              <p className="fieldbook-runhead">
+                <span className="fieldbook-cloth-dot" aria-hidden="true" />
+                Book {book.book} · {book.title}
+              </p>
+              <SearchButton />
+            </div>
           </header>
 
           <main key={`${book.id}-${chapter.num}`} className="chapter page-enter">
@@ -193,7 +211,7 @@ export function FieldBook({ book: bookId, chapter: chapterNum }: { book: BookId;
 
             <div aria-hidden="true" className="fieldbook-progress">
               {book.chapters.map((c) => {
-                const done = c.num < chapter.num;
+                const done = isRead(c.num);
                 const active = c.num === chapter.num;
                 return (
                   <span

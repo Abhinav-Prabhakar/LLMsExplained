@@ -10,6 +10,7 @@ import "./gpt2/kit/kit.css";
 import "./gpt2/course.css";
 import "./books/book.css";
 import "./home/build.css";
+import "./components/library.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(

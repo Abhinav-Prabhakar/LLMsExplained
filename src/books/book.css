@@ -13,6 +13,20 @@
   gap: 10px;
 }
 
+.fieldbook-header .shelf-crumb {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.fieldbook-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+
 .fieldbook-runhead {
   display: none;
   align-items: center;

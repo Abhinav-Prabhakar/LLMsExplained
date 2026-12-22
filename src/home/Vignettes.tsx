@@ -31,6 +31,10 @@ export function Vignette({ kind }: { kind: VignetteKind | BuildVignetteKind }) {
       return <BertVig />;
     case "mixture":
       return <MixtureVig />;
+    case "qwen":
+      return <QwenVig />;
+    case "gemma":
+      return <GemmaVig />;
   }
 }
 
@@ -516,6 +520,45 @@ export function BuildMark({ kind }: { kind: BuildVignetteKind }) {
     );
   }
 
+  if (kind === "qwen") {
+    return (
+      <svg {...shared}>
+        <path d="M12 1.6v2.2M8.4 4h7.2" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+        <path
+          d="M8.6 5.9C6.4 7.6 5.4 9.7 5.4 12c0 3.3 2.5 5.4 6.6 5.4s6.6-2.1 6.6-5.4c0-2.3-1-4.4-3.2-6.1Z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+        />
+        <path
+          d="M12 6v10.6M9.3 7.2c-1 1.4-1.5 3-1.5 4.8s.5 3.4 1.5 4.6M14.7 7.2c1 1.4 1.5 3 1.5 4.8s-.5 3.4-1.5 4.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path d="M12 17.4v2.4M10.8 21.4h2.4" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+
+  if (kind === "gemma") {
+    return (
+      <svg {...shared}>
+        <circle cx="12" cy="12" r="8.4" fill="none" stroke="currentColor" strokeWidth="1.8" />
+        <path
+          d="M7.6 14.8c2.6 0 3.1-5.4 6.5-5.4 1.6 0 2.4 1.2 3 2.6"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+        <path d="m16.1 5.6.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6Z" fill="currentColor" />
+      </svg>
+    );
+  }
+
   const rows = [4.8, 9.6, 14.4, 19.2];
   const cols = [16.4, 20.8];
   return (
@@ -923,6 +966,202 @@ function MixtureVig() {
       </g>
       <text x="97" y="52" className="font-hand" fontSize="12.5" fill="#6E675E">
         gate
+      </text>
+    </svg>
+  );
+}
+
+/** Course 05 · Qwen 2.5: a lantern merchant's stall at dusk — three glowing
+ *  paper lanterns on a sagging string, plum awning, bamboo poles, a counter
+ *  with a brass bias weight, under a crescent moon. */
+function QwenVig() {
+  const lanterns = [
+    { x: 68, y: 54.2, w: 12.5, h: 19, fill: "#F6D64A" },
+    { x: 110, y: 57, w: 16, h: 25, fill: "#F8DC78" },
+    { x: 152, y: 54.2, w: 12.5, h: 19, fill: "#E9A94B" },
+  ];
+
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-qwen" aria-hidden="true" focusable="false">
+      {/* dusk sky panel */}
+      <rect x="8" y="10" width="204" height="150" rx="6" fill="#332847" stroke="#23201C" strokeWidth="2.2" />
+      <path d="M13.5 132h193v20a5.5 5.5 0 0 1-5.5 5.5H19a5.5 5.5 0 0 1-5.5-5.5Z" fill="#241B36" />
+
+      {/* crescent moon and first stars */}
+      <circle cx="189" cy="28" r="8.2" fill="#F6D64A" />
+      <circle cx="193.4" cy="25.2" r="6.7" fill="#332847" />
+      <g fill="#FBF7EE" opacity=".72">
+        <circle cx="26" cy="26" r="1.1" />
+        <circle cx="45" cy="20" r="0.85" />
+        <circle cx="88" cy="24" r="0.95" />
+        <circle cx="128" cy="19" r="0.8" />
+        <circle cx="160" cy="25" r="1" />
+        <circle cx="174" cy="38" r="0.7" />
+      </g>
+
+      {/* plum awning with scalloped valance */}
+      <path
+        d="M8 22h204v4.5A12.75 12.75 0 0 1 186.5 26.5A12.75 12.75 0 0 1 161 26.5A12.75 12.75 0 0 1 135.5 26.5A12.75 12.75 0 0 1 110 26.5A12.75 12.75 0 0 1 84.5 26.5A12.75 12.75 0 0 1 59 26.5A12.75 12.75 0 0 1 33.5 26.5A12.75 12.75 0 0 1 8 26.5Z"
+        fill="#6B2D4E"
+        stroke="#23201C"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M9 21.8h202" stroke="#E05A4F" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* bamboo poles */}
+      <rect x="31" y="30" width="6.4" height="128" rx="2" fill="#C9A071" stroke="#23201C" strokeWidth="1.9" />
+      <rect x="182.6" y="30" width="6.4" height="128" rx="2" fill="#C9A071" stroke="#23201C" strokeWidth="1.9" />
+      <path
+        d="M32 58h5M32 86h5M32 114h5M32 142h5M183 58h5M183 86h5M183 114h5M183 142h5"
+        stroke="#8C6A3A"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+
+      {/* lantern string */}
+      <path d="M37.2 45Q110 69 182.8 45" fill="none" stroke="#E8D7B5" strokeWidth="1.5" strokeLinecap="round" />
+
+      {/* lantern glow */}
+      <circle className="v-qw-glow" cx="110" cy="72" r="30" fill="#F6D64A" opacity=".5" />
+      <circle cx="68" cy="66" r="14" fill="#F6D64A" opacity=".09" />
+      <circle cx="152" cy="66" r="14" fill="#F6D64A" opacity=".09" />
+
+      {/* three paper lanterns */}
+      {lanterns.map((l) => {
+        const top = l.y + 4;
+        const cy = top + l.h * 0.52;
+        const bottom = top + l.h;
+        return (
+          <g key={l.x}>
+            <path d={`M${l.x} ${l.y}v3.4`} fill="none" stroke="#E8D7B5" strokeWidth="1.3" strokeLinecap="round" />
+            <rect x={l.x - 3.6} y={top - 2.2} width="7.2" height="3.2" rx="1" fill="#C99A4E" stroke="#23201C" strokeWidth="1.4" />
+            <ellipse cx={l.x} cy={cy} rx={l.w} ry={l.h / 2} fill={l.fill} stroke="#23201C" strokeWidth="1.9" />
+            <path
+              d={`M${l.x} ${cy - l.h * 0.44}V${cy + l.h * 0.44}M${l.x - l.w * 0.42} ${cy - l.h * 0.32}Q${l.x - l.w * 0.72} ${cy} ${l.x - l.w * 0.42} ${cy + l.h * 0.32}M${l.x + l.w * 0.42} ${cy - l.h * 0.32}Q${l.x + l.w * 0.72} ${cy} ${l.x + l.w * 0.42} ${cy + l.h * 0.32}`}
+              fill="none"
+              stroke="#23201C"
+              strokeWidth="1.1"
+              strokeLinecap="round"
+              opacity=".5"
+            />
+            <rect x={l.x - 3} y={bottom - 1.2} width="6" height="2.8" rx="1" fill="#C99A4E" stroke="#23201C" strokeWidth="1.4" />
+            <path d={`M${l.x} ${bottom + 1.4}v6.4`} fill="none" stroke="#E05A4F" strokeWidth="1.7" strokeLinecap="round" />
+            <circle cx={l.x} cy={bottom + 3.2} r="1.15" fill="#E05A4F" />
+          </g>
+        );
+      })}
+
+      {/* counter and stall front */}
+      <rect x="25" y="122" width="170" height="11" rx="2.4" fill="#E5CFA3" stroke="#23201C" strokeWidth="2" />
+      <path d="M39 127.2h26M150 126.5h24" stroke="#8C6A3A" strokeWidth="1.2" strokeLinecap="round" opacity=".65" />
+      <rect x="29" y="133" width="162" height="26" rx="1.5" fill="#4B3225" stroke="#23201C" strokeWidth="2" />
+      <path d="M38 139v14M170 139v14" stroke="#2C1C14" strokeWidth="1.4" strokeLinecap="round" opacity=".6" />
+
+      {/* brass bias weights on the counter */}
+      <g>
+        <rect x="148" y="114" width="14" height="8" rx="1.5" fill="#C99A4E" stroke="#23201C" strokeWidth="1.4" />
+        <path d="M151 114v-2.4h8v2.4" fill="none" stroke="#23201C" strokeWidth="1.3" strokeLinecap="round" />
+        <rect x="162" y="116.5" width="12" height="5.5" rx="1.4" fill="#E0B76A" stroke="#23201C" strokeWidth="1.4" />
+        <rect x="173.4" y="112" width="9.4" height="10" rx="1.5" fill="#C99A4E" stroke="#23201C" strokeWidth="1.4" />
+        <circle cx="178.1" cy="115" r="1.1" fill="#23201C" opacity=".55" />
+      </g>
+      <text x="147" y="109" className="font-hand" fontSize="10.5" fill="#F4E8CC">
+        bias
+      </text>
+
+      {/* pinned stall slip */}
+      <g transform="rotate(-1.4 110 146)">
+        <rect x="64" y="137.5" width="92" height="17" rx="1.5" fill="#FBF7EE" stroke="#23201C" strokeWidth="1.5" />
+        <circle cx="71" cy="146" r="1.5" fill="#C8462F" />
+        <text x="113" y="150.6" textAnchor="middle" className="font-hand" fontSize="12" fill="#23201C">
+          the lantern stall
+        </text>
+      </g>
+    </svg>
+  );
+}
+
+/** Course 06 · Gemma 2: a furnace blows a gather into two lenses — a near lens
+ *  with a sliding window band and a far lens that sees the whole row — beside
+ *  a brass softcap plate. */
+function GemmaVig() {
+  const nearHeights = [5, 7, 6, 9, 8, 10, 9, 11];
+  const farHeights = [6, 9, 7, 10, 8, 11, 7, 9, 10, 6, 8, 7];
+
+  return (
+    <svg viewBox="0 0 220 170" className="vig vig-gemma" aria-hidden="true" focusable="false">
+      {/* furnace */}
+      <path
+        d="M8 154V90c0-24 14-38 32-38s32 14 32 38v64Z"
+        fill="#E2CFAD"
+        stroke="#23201C"
+        strokeWidth="2.2"
+        strokeLinejoin="round"
+      />
+      <path d="M8 104h15M8 128h14M57 114h15M57 138h15" stroke="#8E7A5F" strokeWidth="1.5" strokeLinecap="round" opacity=".7" />
+      <path d="M23 154v-52c0-16 7-26 17-26s17 10 17 26v52Z" fill="#3A2B22" stroke="#23201C" strokeWidth="2" strokeLinejoin="round" />
+      <circle className="v-gm-glow" cx="40" cy="132" r="16" fill="#F6D64A" />
+      <path d="M28 154c0-9 4-15 12-18 8 3 12 9 12 18Z" fill="#E9A57C" />
+      <path d="M10 154h60" stroke="#23201C" strokeWidth="2.2" strokeLinecap="round" />
+
+      {/* blowpipe and glowing gather */}
+      <path d="M62 118 102 103" fill="none" stroke="#6E675E" strokeWidth="2.6" strokeLinecap="round" />
+      <circle cx="63" cy="117.7" r="3" fill="#E7C98C" stroke="#23201C" strokeWidth="1.5" />
+      <circle cx="105" cy="102" r="6.2" fill="#F6D64A" stroke="#23201C" strokeWidth="1.8" />
+
+      {/* near lens: the window band covers only the last seats */}
+      <circle cx="136" cy="86" r="24" fill="#E8F1F2" stroke="#23201C" strokeWidth="2.1" />
+      <path d="M120 79A18 18 0 0 1 132 69" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity=".85" />
+      <rect x="135" y="79" width="21" height="18" rx="4" fill="#F6D64A" opacity=".78" />
+      {nearHeights.map((h, i) => (
+        <path
+          key={`near-${i}`}
+          d={`M${121 + i * 4.6} ${95.5 - h / 2}v${h}`}
+          stroke="#23201C"
+          strokeWidth="2"
+          strokeLinecap="round"
+          opacity={i < 4 ? 0.24 : 0.92}
+        />
+      ))}
+      <text x="136" y="125" textAnchor="middle" className="font-hand" fontSize="12.5" fill="#5A534A">
+        near
+      </text>
+
+      {/* far lens: the whole row is visible */}
+      <circle cx="188" cy="86" r="24" fill="#E8F1F2" stroke="#23201C" strokeWidth="2.1" />
+      <path d="M172 79A18 18 0 0 1 184 69" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" opacity=".85" />
+      <rect x="169" y="80" width="38" height="16" rx="4" fill="#F6D64A" opacity=".62" />
+      {farHeights.map((h, i) => (
+        <path
+          key={`far-${i}`}
+          d={`M${172 + i * 3.1} ${94 - h / 2}v${h}`}
+          stroke="#23201C"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          opacity=".88"
+        />
+      ))}
+      <text x="188" y="125" textAnchor="middle" className="font-hand" fontSize="12.5" fill="#5A534A">
+        far
+      </text>
+      <path d="M160 84q1.5-3 4 0M164 84q1.5-3 4 0" fill="none" stroke="#23201C" strokeWidth="1.8" strokeLinecap="round" />
+
+      {/* brass softcap plate */}
+      <g transform="rotate(-2 150 150)">
+        <rect x="112" y="138" width="76" height="24" rx="3" fill="#E7C98C" stroke="#23201C" strokeWidth="1.8" />
+        <path
+          d="M118 155c12 0 14-10 26-10s14 8 24 8 10-4 14-5"
+          fill="none"
+          stroke="#23201C"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+        <circle cx="118" cy="155" r="2" fill="#23201C" />
+        <circle cx="182" cy="148" r="2" fill="#23201C" />
+      </g>
+      <text x="113" y="134" className="font-hand" fontSize="11.5" fill="#5A534A">
+        softcap
       </text>
     </svg>
   );

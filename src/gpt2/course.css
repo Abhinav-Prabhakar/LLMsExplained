@@ -110,6 +110,26 @@
   gap: 10px;
 }
 
+.gpt2-header .shelf-crumb {
+  flex: 0 1 auto;
+  min-width: 0;
+}
+
+.gpt2-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.lesson-tab-tick {
+  align-self: center;
+  width: 13px;
+  height: 13px;
+}
+
 .gpt2-runhead {
   display: none;
   text-align: right;
@@ -167,8 +187,9 @@
 
 .gpt2-drawer-lesson {
   display: inline-flex;
-  align-items: baseline;
+  align-items: center;
   gap: 6px;
+  min-width: 0;
   padding: 5px 8px 6px;
   border: 1.4px solid rgba(35, 32, 28, 0.35);
   border-radius: 7px 5px 8px 5px;
@@ -191,6 +212,16 @@
   background: #f6d64a;
   color: #23201c;
   font-weight: 700;
+}
+
+.gpt2-drawer-lesson .read-tick {
+  width: 13px;
+  height: 13px;
+}
+
+.gpt2-drawer-lesson .read-count {
+  flex: 0 0 auto;
+  font-size: 0.7rem;
 }
 
 .gpt2-drawer-lesson span:first-child {

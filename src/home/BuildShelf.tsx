@@ -3,10 +3,10 @@ import { BUILD_COURSES, BUILD_SERIES, type BuildCourse } from "../content/buildC
 import { BuildMark, Vignette } from "./Vignettes";
 
 /**
- * The "Building LLM" boxed set: four cloth-bound workshop volumes standing on
+ * The "Building LLM" boxed set: six cloth-bound workshop volumes standing on
  * one wooden bench shelf, each with its own cloth, cover mark and vignette,
  * followed by a ruled lesson index and start CTA. Takes no props so Home can
- * drop it in as `<BuildShelf />`.
+ * drop it in as `<BuildShelf />`, with the fold-out comparison poster below.
  */
 
 function clothVars(course: BuildCourse): CSSProperties {

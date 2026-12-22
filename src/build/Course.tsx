@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState, type ComponentType } from "react";
 import { BookMark } from "../home/BookMark";
 import { RoughFrame } from "../components/Doodle";
+import { ReadTick } from "../components/ProgressMarks";
+import { SearchButton } from "../components/SearchOverlay";
+import { SeriesBridge } from "../components/SeriesBridge";
+import { hasVisited, useProgress } from "../lib/progress";
 
 export interface BuildChapterMeta {
   /** 0-based within the lesson, matching the edge tabs and the route. */
@@ -41,7 +45,7 @@ export interface BuildCourseSource {
  * across the top edge, and four chapter tabs on the right edge of the active
  * lesson. On compact widths the chapter tab and lesson pill open one Contents
  * drawer holding both. Drawer ids and labels are scoped to the course so the
- * four courses can coexist in one app.
+ * six courses can coexist in one app.
  */
 export function BuildCourse({
   course,
@@ -55,11 +59,17 @@ export function BuildCourse({
   const { meta, lessons, hash, getView } = course;
   const lessonCount = lessons.length;
   const chapterCount = lessonCount > 0 ? lessons[0].chapters.length : 0;
+  const progress = useProgress();
 
   const lesson = lessons.find((l) => l.num === lessonNum) ?? lessons[0];
   const chapter = lesson.chapters.find((c) => c.num === chapterNum) ?? lesson.chapters[0];
   const View = getView(lesson.num, chapter.num);
   const drawerId = `${meta.id}-drawer`;
+  const isRead = (l: number, c: number) => hasVisited(progress, hash(l, c));
+  const lessonDone = (entry: BuildLessonMeta) =>
+    entry.chapters.length > 0 && entry.chapters.every((c) => isRead(entry.num, c.num));
+  const lessonReadCount = (entry: BuildLessonMeta) =>
+    entry.chapters.filter((c) => isRead(entry.num, c.num)).length;
 
   const [drawerOpen, setDrawerOpen] = useState(false);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -132,36 +142,46 @@ export function BuildCourse({
     <div className="notebook-stage gpt2-stage" data-course={meta.id}>
       <div className="gpt2-wrap">
         <nav aria-label="Lessons" className="lesson-tabs">
-          {lessons.map((l) => (
-            <a
-              key={l.num}
-              href={hash(l.num, 0)}
-              aria-current={l.num === lesson.num ? "page" : undefined}
-              className="lesson-tab"
-              title={`Lesson ${l.num}: ${l.title}`}
-            >
-              <span className="lesson-tab-num">{String(l.num).padStart(2, "0")}</span>
-              <span className="lesson-tab-name">{l.tab}</span>
-            </a>
-          ))}
+          {lessons.map((l) => {
+            const done = lessonDone(l);
+            return (
+              <a
+                key={l.num}
+                href={hash(l.num, 0)}
+                aria-current={l.num === lesson.num ? "page" : undefined}
+                className="lesson-tab"
+                title={`Lesson ${l.num}: ${l.title}${done ? " (all chapters opened)" : ""}`}
+              >
+                <span className="lesson-tab-num">{String(l.num).padStart(2, "0")}</span>
+                <span className="lesson-tab-name">{l.tab}</span>
+                {done ? <ReadTick className="lesson-tab-tick" /> : null}
+                {done ? <span className="visually-hidden"> (all chapters opened)</span> : null}
+              </a>
+            );
+          })}
         </nav>
 
         <div className="notebook gpt2-notebook" ref={navRef}>
           <nav aria-label={`Lesson ${lesson.num} chapters`} className="index-rail">
             <ol>
-              {lesson.chapters.map((c) => (
-                <li key={c.num}>
-                  <button
-                    type="button"
-                    aria-current={c.num === chapter.num ? "step" : undefined}
-                    onClick={() => go(lesson.num, c.num)}
-                    className="index-tab"
-                  >
-                    <span className="w-4 shrink-0 font-title text-xl leading-none opacity-65">{c.num}</span>
-                    <span>{c.tab}</span>
-                  </button>
-                </li>
-              ))}
+              {lesson.chapters.map((c) => {
+                const read = isRead(lesson.num, c.num);
+                return (
+                  <li key={c.num}>
+                    <button
+                      type="button"
+                      aria-current={c.num === chapter.num ? "step" : undefined}
+                      onClick={() => go(lesson.num, c.num)}
+                      className="index-tab"
+                    >
+                      <span className="w-4 shrink-0 font-title text-xl leading-none opacity-65">{c.num}</span>
+                      <span>{c.tab}</span>
+                      {read ? <ReadTick className="index-tab-tick" /> : null}
+                      {read ? <span className="visually-hidden"> (read)</span> : null}
+                    </button>
+                  </li>
+                );
+              })}
             </ol>
           </nav>
 
@@ -197,42 +217,54 @@ export function BuildCourse({
                   <div className="relative">
                     <p className="px-2 pb-1.5 font-hand text-lg leading-none text-pencil">Lessons</p>
                     <div className="gpt2-drawer-lessons">
-                      {lessons.map((l) => (
-                        <button
-                          key={l.num}
-                          type="button"
-                          aria-current={l.num === lesson.num ? "page" : undefined}
-                          onClick={() => go(l.num, 0)}
-                          className="gpt2-drawer-lesson"
-                        >
-                          <span className="font-title text-xl leading-none">{String(l.num).padStart(2, "0")}</span>
-                          <span>{l.tab}</span>
-                        </button>
-                      ))}
+                      {lessons.map((l) => {
+                        const done = lessonDone(l);
+                        const readCount = lessonReadCount(l);
+                        return (
+                          <button
+                            key={l.num}
+                            type="button"
+                            aria-current={l.num === lesson.num ? "page" : undefined}
+                            onClick={() => go(l.num, 0)}
+                            className="gpt2-drawer-lesson"
+                            title={`Lesson ${l.num}: ${l.title} — ${readCount} of ${l.chapters.length} chapters opened`}
+                          >
+                            <span className="font-title text-xl leading-none">{String(l.num).padStart(2, "0")}</span>
+                            <span>{l.tab}</span>
+                            {done ? <ReadTick /> : <span className="read-count">{readCount}/{l.chapters.length}</span>}
+                            {done ? <span className="visually-hidden"> (all chapters opened)</span> : null}
+                          </button>
+                        );
+                      })}
                     </div>
 
                     <p className="mt-3 px-2 pb-1.5 font-hand text-lg leading-none text-pencil">
                       Lesson {lesson.num} · {lesson.title}
                     </p>
                     <ol>
-                      {lesson.chapters.map((c) => (
-                        <li key={c.num} className="border-b border-dashed border-pencil/25 last:border-b-0">
-                          <button
-                            type="button"
-                            aria-current={c.num === chapter.num ? "step" : undefined}
-                            onClick={() => go(lesson.num, c.num)}
-                            className={`grid w-full grid-cols-[1.1rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-[4px] px-2 py-2 text-left transition-colors duration-150 ${
-                              c.num === chapter.num ? "bg-highlight/80" : "hover:bg-paper"
-                            }`}
-                          >
-                            <span className="font-title text-2xl leading-none text-pencil">{c.num}</span>
-                            <span className={`font-hand text-xl leading-tight ${c.num === chapter.num ? "font-bold" : ""}`}>
-                              {c.tab}
-                            </span>
-                            <span className="col-start-2 font-body text-sm leading-snug text-pencil">{c.title}</span>
-                          </button>
-                        </li>
-                      ))}
+                      {lesson.chapters.map((c) => {
+                        const read = isRead(lesson.num, c.num);
+                        return (
+                          <li key={c.num} className="border-b border-dashed border-pencil/25 last:border-b-0">
+                            <button
+                              type="button"
+                              aria-current={c.num === chapter.num ? "step" : undefined}
+                              onClick={() => go(lesson.num, c.num)}
+                              className={`grid w-full grid-cols-[1.1rem_minmax(0,1fr)] items-baseline gap-x-2 rounded-[4px] px-2 py-2 text-left transition-colors duration-150 ${
+                                c.num === chapter.num ? "bg-highlight/80" : "hover:bg-paper"
+                              }`}
+                            >
+                              <span className="font-title text-2xl leading-none text-pencil">{c.num}</span>
+                              <span className={`drawer-tab-line font-hand text-xl leading-tight ${c.num === chapter.num ? "font-bold" : ""}`}>
+                                <span>{c.tab}</span>
+                                {read ? <ReadTick /> : null}
+                                {read ? <span className="visually-hidden"> (read)</span> : null}
+                              </span>
+                              <span className="col-start-2 font-body text-sm leading-snug text-pencil">{c.title}</span>
+                            </button>
+                          </li>
+                        );
+                      })}
                     </ol>
                   </div>
                 </div>
@@ -244,26 +276,29 @@ export function BuildCourse({
                 <BookMark className="h-7 w-8" />
                 <span>The library</span>
               </a>
-              <p className="gpt2-runhead">
-                {meta.series} · {meta.title}
-              </p>
-              <button
-                ref={lessonPillRef}
-                type="button"
-                className="gpt2-lesson-pill"
-                aria-expanded={drawerOpen}
-                aria-controls={drawerOpen ? drawerId : undefined}
-                aria-label={`Change lesson — currently lesson ${lesson.num} of ${lessonCount}: ${lesson.title}`}
-                onClick={() => setDrawerOpen((v) => !v)}
-              >
-                <span>
-                  Lesson {lesson.num}/{lessonCount}
-                  <span className="gpt2-lesson-pill-tab hidden min-[380px]:inline"> · {lesson.tab}</span>
-                </span>
-                <svg aria-hidden="true" focusable="false" viewBox="0 0 12 8" className={`h-2 w-3 transition-transform duration-200 ${drawerOpen ? "rotate-180" : ""}`}>
-                  <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+              <div className="gpt2-header-right">
+                <p className="gpt2-runhead">
+                  {meta.series} · {meta.title}
+                </p>
+                <SearchButton />
+                <button
+                  ref={lessonPillRef}
+                  type="button"
+                  className="gpt2-lesson-pill"
+                  aria-expanded={drawerOpen}
+                  aria-controls={drawerOpen ? drawerId : undefined}
+                  aria-label={`Change lesson — currently lesson ${lesson.num} of ${lessonCount}: ${lesson.title}`}
+                  onClick={() => setDrawerOpen((v) => !v)}
+                >
+                  <span>
+                    Lesson {lesson.num}/{lessonCount}
+                    <span className="gpt2-lesson-pill-tab hidden min-[380px]:inline"> · {lesson.tab}</span>
+                  </span>
+                  <svg aria-hidden="true" focusable="false" viewBox="0 0 12 8" className={`h-2 w-3 transition-transform duration-200 ${drawerOpen ? "rotate-180" : ""}`}>
+                    <path d="M1 1.5 6 6.5l5-5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
+                </button>
+              </div>
             </header>
 
             <main key={`${lesson.num}-${chapter.num}`} className="chapter page-enter">
@@ -275,6 +310,7 @@ export function BuildCourse({
                 {chapter.title}
               </h1>
               <p className="mt-3 max-w-prose text-lg text-pencil">{chapter.intro}</p>
+              {lesson.num === 1 && chapter.num === 0 ? <SeriesBridge course={meta.id} /> : null}
               <div className="mt-8">
                 <View />
               </div>
@@ -289,12 +325,12 @@ export function BuildCourse({
                 {lessons.map((l) => (
                   <span key={l.num} className="gpt2-progress-lesson">
                     {l.chapters.map((c) => {
-                      const done = l.num < lesson.num || (l.num === lesson.num && c.num < chapter.num);
+                      const read = isRead(l.num, c.num);
                       const active = l.num === lesson.num && c.num === chapter.num;
                       return (
                         <span
                           key={c.num}
-                          className={`gpt2-tick${active ? " is-active" : done ? " is-done" : ""}`}
+                          className={`gpt2-tick${active ? " is-active" : read ? " is-done" : ""}`}
                         />
                       );
                     })}

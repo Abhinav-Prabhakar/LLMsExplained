@@ -1,4 +1,4 @@
-// The Building LLM series catalogue: four boxed-set volumes that replicate
+// The Building LLM series catalogue: six boxed-set volumes that replicate
 // popular models from scratch. Each entry pulls its title, blurb, counts, href
 // and lesson index from the course metadata so the workshop shelf can never
 // drift from the courses themselves.
@@ -7,12 +7,14 @@ import { GPT2_COURSE, GPT2_LESSONS } from "./gpt2";
 import { LLAMA3_COURSE, LLAMA3_LESSONS } from "./llama3";
 import { BERT_COURSE, BERT_LESSONS } from "./bert";
 import { MIXTRAL_COURSE, MIXTRAL_LESSONS } from "./mixtral";
+import { QWEN_COURSE, QWEN_LESSONS } from "./qwen";
+import { GEMMA_COURSE, GEMMA_LESSONS } from "./gemma";
 
-export type BuildVignetteKind = "gpt2" | "llama3" | "bert" | "mixture";
+export type BuildVignetteKind = "gpt2" | "llama3" | "bert" | "mixture" | "qwen" | "gemma";
 
 export type BuildCourseStatus = "live" | "upcoming";
 
-export type BuildCourseId = "gpt2" | "llama3" | "bert" | "mixtral";
+export type BuildCourseId = "gpt2" | "llama3" | "bert" | "mixtral" | "qwen" | "gemma";
 
 export interface BuildLesson {
   /** 1-based, matching the route. */
@@ -65,7 +67,7 @@ function lessonsOf(lessons: readonly BuildLesson[]): BuildLesson[] {
 export const BUILD_SERIES = {
   id: "build",
   title: "Building LLM",
-  tagline: "Four models re-built from scratch. Six lessons each, Python + NumPy.",
+  tagline: "Six models re-built from scratch. Six lessons each, Python + NumPy.",
 } as const;
 
 export const BUILD_COURSES: BuildCourse[] = [
@@ -132,5 +134,37 @@ export const BUILD_COURSES: BuildCourse[] = [
     meta: metaOf(MIXTRAL_COURSE),
     href: MIXTRAL_COURSE.href,
     lessons: lessonsOf(MIXTRAL_LESSONS),
+  },
+  {
+    id: QWEN_COURSE.id,
+    no: QWEN_COURSE.seriesNo,
+    title: QWEN_COURSE.title,
+    cover: { lead: "Re-building", model: "Qwen 2.5", tail: "from scratch" },
+    blurb: QWEN_COURSE.blurb,
+    status: "live",
+    stamp: "live",
+    cloth: "#6B2D4E",
+    clothDark: "#4A1D35",
+    ribbon: "#E05A4F",
+    vignette: "qwen",
+    meta: metaOf(QWEN_COURSE),
+    href: QWEN_COURSE.href,
+    lessons: lessonsOf(QWEN_LESSONS),
+  },
+  {
+    id: GEMMA_COURSE.id,
+    no: GEMMA_COURSE.seriesNo,
+    title: GEMMA_COURSE.title,
+    cover: { lead: "Re-building", model: "Gemma 2", tail: "from scratch" },
+    blurb: GEMMA_COURSE.blurb,
+    status: "live",
+    stamp: "live",
+    cloth: "#2A6E8A",
+    clothDark: "#1C4E63",
+    ribbon: "#F2C14E",
+    vignette: "gemma",
+    meta: metaOf(GEMMA_COURSE),
+    href: GEMMA_COURSE.href,
+    lessons: lessonsOf(GEMMA_LESSONS),
   },
 ];

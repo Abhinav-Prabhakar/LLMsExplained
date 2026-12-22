@@ -4,6 +4,7 @@
 //   "#attention" / "#attention/<0-7>"  → How Attention Works (Book 01)
 //   "#gpt2" / "#gpt2/<lesson>/<chap>"  → Re-building GPT-2 from scratch
 //   "#llama3" / "#bert" / "#mixtral"   → Building LLM Courses 02–04
+//   "#qwen" / "#gemma"                 → Building LLM Courses 05–06
 //   "#<book>" / "#<book>/<0-7>"        → Field Notes Books 02–07
 //   legacy "#0"…"#7"                   → How Attention Works chapter
 //
@@ -17,7 +18,7 @@ export const GPT2_CHAPTERS = 4;
 export const BUILD_CHAPTERS = 4;
 export const BOOK_CHAPTERS = 8;
 
-export const BUILD_COURSE_IDS = ["gpt2", "llama3", "bert", "mixtral"] as const;
+export const BUILD_COURSE_IDS = ["gpt2", "llama3", "bert", "mixtral", "qwen", "gemma"] as const;
 export type BuildCourseId = (typeof BUILD_COURSE_IDS)[number];
 export type AdditionalBuildCourseId = Exclude<BuildCourseId, "gpt2">;
 
@@ -60,7 +61,7 @@ export function parseRoute(hash: string): Route {
     return { kind: "lesson", chapter: n };
   }
 
-  const build = raw.match(/^(gpt2|llama3|bert|mixtral)(?:\/(\d+))?(?:\/(\d+))?$/);
+  const build = raw.match(/^(gpt2|llama3|bert|mixtral|qwen|gemma)(?:\/(\d+))?(?:\/(\d+))?$/);
   if (build) {
     const kind = build[1] as BuildCourseId;
     const lesson = build[2] === undefined ? 1 : Number.parseInt(build[2], 10);

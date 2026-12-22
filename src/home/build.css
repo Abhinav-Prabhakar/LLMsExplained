@@ -1,7 +1,7 @@
 /* =====================================================================
    BUILDING LLM — the boxed set on the workshop bench
-   Four cloth-bound volumes (GPT-2, Llama 3, BERT, Mixtral) standing on a
-   wooden bench shelf, each with its own cloth, ribbon, cover mark, vignette,
+   Six cloth-bound volumes (GPT-2, Llama 3, BERT, Mixtral, Qwen 2.5,
+   Gemma 2) standing on a wooden bench shelf, each with its own cloth, ribbon, cover mark, vignette,
    ruled lesson index and start CTA. Loaded after home.css; reuses its
    .home-section, .book-cover, .book-plate, .book-rule, .status-stamp and
    .shelf-cta primitives.
@@ -70,6 +70,18 @@
   --tilt: 0.85deg;
   --tilt-hover: 0.2deg;
   --sway-delay: 2.5s;
+}
+
+.build-course[data-course="qwen"] {
+  --tilt: -0.7deg;
+  --tilt-hover: -0.12deg;
+  --sway-delay: 1.9s;
+}
+
+.build-course[data-course="gemma"] {
+  --tilt: 0.6deg;
+  --tilt-hover: 0.12deg;
+  --sway-delay: 2.9s;
 }
 
 /* ---------- Cover on its bench shelf ---------- */
@@ -240,6 +252,24 @@
   background-image: radial-gradient(circle, rgba(251, 247, 238, 0.24) 1.35px, transparent 1.7px);
   background-position: 5px 4px;
   background-size: 15px 15px;
+}
+
+.build-cover[data-course="qwen"] .build-cover-motif {
+  background-image:
+    repeating-linear-gradient(60deg, rgba(251, 247, 238, 0.13) 0 1.2px, transparent 1.2px 14px),
+    repeating-linear-gradient(-60deg, rgba(251, 247, 238, 0.13) 0 1.2px, transparent 1.2px 14px);
+  background-size: 16px 28px;
+}
+
+.build-cover[data-course="gemma"] .build-cover-motif {
+  background-image: radial-gradient(
+    circle,
+    transparent 0 3px,
+    rgba(251, 247, 238, 0.16) 3px 3.9px,
+    transparent 3.9px 9.5px
+  );
+  background-position: 4px 3px;
+  background-size: 19px 19px;
 }
 
 /* Brass corner protectors */
@@ -814,8 +844,8 @@ a.build-book:focus-visible .build-cover {
 
 @media (min-width: 1060px) {
   .build-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 56px 24px;
   }
 
   .build-course:nth-child(odd) .build-plank,
@@ -827,13 +857,13 @@ a.build-book:focus-visible .build-cover {
     border-radius: 0;
   }
 
-  .build-course:first-child .build-plank {
+  .build-course:nth-child(3n + 1) .build-plank {
     margin-left: 0;
     border-left: 1.6px solid rgba(35, 32, 28, 0.58);
     border-radius: 3px 0 0 3px;
   }
 
-  .build-course:last-child .build-plank {
+  .build-course:nth-child(3n) .build-plank {
     margin-right: 0;
     border-right: 1.6px solid rgba(35, 32, 28, 0.58);
     border-radius: 0 3px 3px 0;
@@ -879,6 +909,14 @@ a.build-book:focus-visible .build-cover {
 
   .build-course:nth-child(4) {
     animation-delay: 210ms;
+  }
+
+  .build-course:nth-child(5) {
+    animation-delay: 280ms;
+  }
+
+  .build-course:nth-child(6) {
+    animation-delay: 350ms;
   }
 
   .build-ribbon-wrap {
@@ -1046,6 +1084,22 @@ a.build-book:focus-visible .build-cover {
 .vig .v-mx-wheel {
   transform-origin: 78px 56px;
   transform: rotate(0deg);
+}
+
+/* qwen: base pose */
+.vig .v-qw-glow {
+  opacity: 0.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
+}
+
+/* gemma: base pose */
+.vig .v-gm-glow {
+  opacity: 0.85;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(1);
 }
 
 /* Pausing freezes every build loop; hover lifts and focus outlines still work. */
@@ -1512,6 +1566,50 @@ a.build-book:focus-visible .build-cover {
     }
     94% {
       transform: translate(0, 0);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Course 06 · Gemma 2 vignette (4.8s loop): furnace glow breathes, the
+   near-lens band slides one seat, and the brass plate catches the light.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .vig .v-gm-glow {
+    animation: gm-furnace 4.8s ease-in-out infinite both;
+  }
+
+  @keyframes gm-furnace {
+    0%,
+    100% {
+      opacity: 0.78;
+      transform: scale(0.96);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Course 05 · Qwen 2.5 vignette (4.6s loop): the middle lantern's warm
+   halo breathes; base pose keeps the stall fully readable.
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  .vig .v-qw-glow {
+    animation: qw-lantern-glow 4.6s ease-in-out infinite both;
+  }
+
+  @keyframes qw-lantern-glow {
+    0%,
+    100% {
+      opacity: 0.44;
+      transform: scale(0.94);
+    }
+    50% {
+      opacity: 0.78;
+      transform: scale(1.07);
     }
   }
 }

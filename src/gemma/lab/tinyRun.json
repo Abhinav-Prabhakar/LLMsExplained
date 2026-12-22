@@ -1,0 +1,371 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "head_dim": 16,
+    "hidden_size": 256,
+    "sliding_window": 8,
+    "rope_theta": 10000,
+    "eps": 1e-06,
+    "params": 139840
+  },
+  "corpus": "the glassblower shaped the lens.\nthe furnace glowed red and the glass turned soft.\nthe glassblower shaped the lens.\nthe lens was clear as cold water.\nthe glassblower shaped the lens.\nthe glassblower shaped the bowl.\nthe glassblower shaped the lens.\na bead of glass rolled from the pipe.\nthe glassblower shaped the lens.\nthe glassblower shaped the vase.\nthe glassblower shaped the lens.\nthe pane cooled slowly on the bench.\nthe glassblower shaped the lens.\nthe glassblower shaped the bead.\nthe glassblower shaped the lens.\nthe glassblower shaped the flame.\nthe glassblower shaped the lens.\nthe bellows breathed and the fire rose high.\nthe glassblower shaped the lens.\nthe lens caught the morning light.\nthe glassblower shaped the lens.\nthe glass never hurries, the old master said.\nthe glassblower shaped the lens.\nthe furnace sang and the bench stood still.\nthe glassblower shaped the lens.\nthe glass was shaped into a lens.\nthe glassblower shaped the lens.\n",
+  "prompt": "the glassblower shaped the",
+  "loss_steps": [
+    [
+      0,
+      5.54448
+    ],
+    [
+      10,
+      4.84691
+    ],
+    [
+      20,
+      3.839319
+    ],
+    [
+      30,
+      2.74156
+    ],
+    [
+      40,
+      1.886509
+    ],
+    [
+      50,
+      1.207052
+    ],
+    [
+      60,
+      0.708467
+    ],
+    [
+      70,
+      0.428825
+    ],
+    [
+      80,
+      0.301885
+    ],
+    [
+      90,
+      0.237777
+    ],
+    [
+      100,
+      0.218125
+    ],
+    [
+      110,
+      0.214967
+    ],
+    [
+      120,
+      0.174653
+    ],
+    [
+      130,
+      0.157664
+    ],
+    [
+      140,
+      0.161626
+    ],
+    [
+      150,
+      0.138368
+    ],
+    [
+      160,
+      0.134497
+    ],
+    [
+      170,
+      0.125362
+    ],
+    [
+      175,
+      0.12656
+    ],
+    [
+      180,
+      0.128692
+    ],
+    [
+      190,
+      0.120929
+    ],
+    [
+      200,
+      0.118477
+    ],
+    [
+      210,
+      0.112479
+    ],
+    [
+      220,
+      0.12167
+    ],
+    [
+      230,
+      0.113861
+    ],
+    [
+      240,
+      0.116579
+    ],
+    [
+      250,
+      0.113068
+    ],
+    [
+      260,
+      0.1095
+    ],
+    [
+      270,
+      0.107755
+    ],
+    [
+      280,
+      0.110888
+    ],
+    [
+      290,
+      0.110969
+    ],
+    [
+      300,
+      0.11047
+    ],
+    [
+      310,
+      0.100515
+    ],
+    [
+      320,
+      0.102224
+    ],
+    [
+      330,
+      0.095953
+    ],
+    [
+      340,
+      0.097898
+    ],
+    [
+      350,
+      0.095892
+    ],
+    [
+      360,
+      0.093365
+    ],
+    [
+      370,
+      0.091686
+    ],
+    [
+      380,
+      0.08301
+    ],
+    [
+      390,
+      0.083961
+    ],
+    [
+      400,
+      0.079471
+    ],
+    [
+      410,
+      0.082213
+    ],
+    [
+      420,
+      0.085662
+    ],
+    [
+      430,
+      0.083542
+    ],
+    [
+      440,
+      0.080684
+    ],
+    [
+      450,
+      0.076949
+    ],
+    [
+      460,
+      0.074932
+    ],
+    [
+      470,
+      0.081512
+    ],
+    [
+      480,
+      0.082005
+    ],
+    [
+      490,
+      0.080321
+    ],
+    [
+      500,
+      0.079858
+    ],
+    [
+      510,
+      0.07593
+    ],
+    [
+      520,
+      0.077684
+    ],
+    [
+      525,
+      0.079055
+    ],
+    [
+      530,
+      0.080612
+    ],
+    [
+      540,
+      0.079275
+    ],
+    [
+      550,
+      0.075208
+    ],
+    [
+      560,
+      0.075583
+    ],
+    [
+      570,
+      0.075498
+    ],
+    [
+      580,
+      0.07435
+    ],
+    [
+      590,
+      0.074231
+    ],
+    [
+      600,
+      0.075946
+    ],
+    [
+      610,
+      0.073983
+    ],
+    [
+      620,
+      0.072264
+    ],
+    [
+      630,
+      0.072361
+    ],
+    [
+      640,
+      0.072309
+    ],
+    [
+      650,
+      0.073886
+    ],
+    [
+      660,
+      0.075288
+    ],
+    [
+      670,
+      0.073226
+    ],
+    [
+      680,
+      0.072613
+    ],
+    [
+      690,
+      0.074464
+    ],
+    [
+      700,
+      0.074257
+    ]
+  ],
+  "checkpoints": [
+    {
+      "step": 0,
+      "loss": 5.54448,
+      "sample": "the glassblower shaped the�h��Ų����·b�ܩ�++�+�u8������+�·��`�hhpph��6p�u�>�>>+1��BB8�T·�݈p����"
+    },
+    {
+      "step": 70,
+      "loss": 0.428825,
+      "sample": "the glassblower shaped the lens.\nthe glass was shaped the lens.\nthe glassblower shaped the lens.\nt"
+    },
+    {
+      "step": 175,
+      "loss": 0.12656,
+      "sample": "the glassblower shaped the lens.\nthe glass was shaped into a lens.\nthe glassblower shaped the bead"
+    },
+    {
+      "step": 350,
+      "loss": 0.095892,
+      "sample": "the glassblower shaped the lens.\nthe glass never hurries, the old master said.\nthe glassblower sha"
+    },
+    {
+      "step": 525,
+      "loss": 0.079055,
+      "sample": "the glassblower shaped the lens.\nthe lens was clear as cold water.\nthe glassblower shaped the lens"
+    },
+    {
+      "step": 700,
+      "loss": 0.074257,
+      "sample": "the glassblower shaped the lens.\nthe glass was shaped into a lens.\nthe glassblower shaped the lens"
+    }
+  ],
+  "final_loss": 0.074257,
+  "next_token": {
+    "candidates": [
+      " lens",
+      " bowl",
+      " vase",
+      " pane",
+      " bead",
+      " flame"
+    ],
+    "logits": [
+      -0.235581,
+      -3.363416,
+      -2.989678,
+      -9.078813,
+      -2.74284,
+      -2.97789
+    ],
+    "probs": [
+      0.797743,
+      0.034951,
+      0.05079,
+      0.000115,
+      0.065009,
+      0.051392
+    ]
+  }
+}

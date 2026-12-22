@@ -1,0 +1,372 @@
+{
+  "config": {
+    "vocab_size": 256,
+    "block_size": 64,
+    "d_model": 64,
+    "n_layers": 2,
+    "n_heads": 4,
+    "n_kv_heads": 2,
+    "hidden_size": 176,
+    "rope_theta": 1000000,
+    "eps": 1e-06,
+    "params": 125504,
+    "steps": 700,
+    "peak_lr": 0.003,
+    "qkv_bias": true
+  },
+  "corpus": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall at dusk.\nthe lantern merchant opened the stall.\nwarm lanterns lit the narrow market lane.\nthe lantern merchant opened the stall.\nthe steam rose from the noodle pots.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the gate.\nthe lantern merchant opened the stall.\nspices and ginger hung in the evening air.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the ledger.\nthe lantern merchant opened the stall.\na paper lantern swayed above the crowd.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the crate.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the shutters.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the curtain.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the stall and smiled.\nthe lantern merchant opened the stall.\nthe rain tapped softly on the awnings.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the stall with care.\nthe lantern merchant opened the stall.\na cat slept beside the tea kettle.\nthe lantern merchant opened the stall.\nthe lantern merchant opened the stall.\n",
+  "prompt": "the lantern merchant opened the",
+  "loss_steps": [
+    [
+      0,
+      5.513595
+    ],
+    [
+      10,
+      4.883368
+    ],
+    [
+      20,
+      3.77854
+    ],
+    [
+      30,
+      2.563144
+    ],
+    [
+      40,
+      1.690658
+    ],
+    [
+      50,
+      1.16692
+    ],
+    [
+      60,
+      0.81186
+    ],
+    [
+      70,
+      0.592749
+    ],
+    [
+      80,
+      0.434907
+    ],
+    [
+      90,
+      0.31565
+    ],
+    [
+      100,
+      0.245051
+    ],
+    [
+      110,
+      0.186975
+    ],
+    [
+      120,
+      0.176257
+    ],
+    [
+      130,
+      0.14447
+    ],
+    [
+      140,
+      0.132264
+    ],
+    [
+      150,
+      0.112678
+    ],
+    [
+      160,
+      0.124806
+    ],
+    [
+      170,
+      0.117832
+    ],
+    [
+      175,
+      0.112618
+    ],
+    [
+      180,
+      0.110286
+    ],
+    [
+      190,
+      0.105021
+    ],
+    [
+      200,
+      0.111878
+    ],
+    [
+      210,
+      0.097828
+    ],
+    [
+      220,
+      0.099448
+    ],
+    [
+      230,
+      0.105769
+    ],
+    [
+      240,
+      0.107771
+    ],
+    [
+      250,
+      0.099744
+    ],
+    [
+      260,
+      0.102251
+    ],
+    [
+      270,
+      0.105898
+    ],
+    [
+      280,
+      0.101145
+    ],
+    [
+      290,
+      0.107277
+    ],
+    [
+      300,
+      0.094035
+    ],
+    [
+      310,
+      0.091934
+    ],
+    [
+      320,
+      0.097339
+    ],
+    [
+      330,
+      0.086375
+    ],
+    [
+      340,
+      0.090698
+    ],
+    [
+      350,
+      0.093943
+    ],
+    [
+      360,
+      0.094239
+    ],
+    [
+      370,
+      0.085973
+    ],
+    [
+      380,
+      0.088733
+    ],
+    [
+      390,
+      0.083868
+    ],
+    [
+      400,
+      0.087318
+    ],
+    [
+      410,
+      0.085843
+    ],
+    [
+      420,
+      0.089024
+    ],
+    [
+      430,
+      0.089505
+    ],
+    [
+      440,
+      0.084429
+    ],
+    [
+      450,
+      0.080639
+    ],
+    [
+      460,
+      0.083625
+    ],
+    [
+      470,
+      0.086384
+    ],
+    [
+      480,
+      0.084279
+    ],
+    [
+      490,
+      0.08148
+    ],
+    [
+      500,
+      0.081095
+    ],
+    [
+      510,
+      0.084363
+    ],
+    [
+      520,
+      0.083844
+    ],
+    [
+      525,
+      0.082885
+    ],
+    [
+      530,
+      0.083161
+    ],
+    [
+      540,
+      0.08073
+    ],
+    [
+      550,
+      0.082014
+    ],
+    [
+      560,
+      0.079912
+    ],
+    [
+      570,
+      0.079792
+    ],
+    [
+      580,
+      0.080038
+    ],
+    [
+      590,
+      0.080941
+    ],
+    [
+      600,
+      0.078535
+    ],
+    [
+      610,
+      0.077225
+    ],
+    [
+      620,
+      0.075836
+    ],
+    [
+      630,
+      0.077304
+    ],
+    [
+      640,
+      0.079729
+    ],
+    [
+      650,
+      0.078953
+    ],
+    [
+      660,
+      0.076276
+    ],
+    [
+      670,
+      0.075282
+    ],
+    [
+      680,
+      0.077804
+    ],
+    [
+      690,
+      0.077828
+    ],
+    [
+      700,
+      0.075409
+    ]
+  ],
+  "checkpoints": [
+    {
+      "step": 0,
+      "loss": 5.513595,
+      "sample": "the lantern merchant opened the��a?�k·�[k �0���AN\n�0k��[�'K�]E�·�Q·G3B�cJ�}��a·���·N·�]z.��0��1a·�\nh�t�·�"
+    },
+    {
+      "step": 70,
+      "loss": 0.592749,
+      "sample": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall.\nthe lantern merchant opened t"
+    },
+    {
+      "step": 175,
+      "loss": 0.112618,
+      "sample": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall.\nthe lantern merchant opened t"
+    },
+    {
+      "step": 350,
+      "loss": 0.093943,
+      "sample": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall and smiled.\nthe lantern mercha"
+    },
+    {
+      "step": 525,
+      "loss": 0.082885,
+      "sample": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall at dusk.\nthe lantern merchant "
+    },
+    {
+      "step": 700,
+      "loss": 0.075409,
+      "sample": "the lantern merchant opened the stall.\nthe lantern merchant opened the stall at dusk.\nthe lantern merchant "
+    }
+  ],
+  "final_loss": 0.075409,
+  "next_token": {
+    "candidates": [
+      " stall",
+      " gate",
+      " ledger",
+      " crate",
+      " shutters",
+      " curtain"
+    ],
+    "logits": [
+      -0.220945,
+      -3.095492,
+      -3.382941,
+      -2.857634,
+      -4.05358,
+      -3.363618
+    ],
+    "probs": [
+      0.809585,
+      0.045694,
+      0.034279,
+      0.057965,
+      0.01753,
+      0.034948
+    ]
+  }
+}
