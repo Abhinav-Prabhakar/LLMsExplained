@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useMemo, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { CodeBlock } from "../../kit/CodeBlock";
 import { MarginNote, Py, ShapeTag } from "../../kit/ui";
 import { fmt2, meanStd, RAW_ROW, RAW_STATS, signed2, Z_ROW } from "./data";
@@ -69,7 +69,7 @@ export default function Ch2_2Norm() {
   const [announcement, setAnnouncement] = useState("Raw row: mean 1.54, std 0.70.");
   const [chip, setChip] = useState<Chip | null>(null);
   const barsRef = useRef<HTMLDivElement>(null);
-  const dimRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const dimRefs = useRef<Array<HTMLSpanElement | null>>([]);
 
   const out = useMemo(() => Z_ROW.map((z) => gamma * z + beta), [gamma, beta]);
   const stats = mode === "raw" ? RAW_STATS : meanStd(out);
@@ -80,8 +80,12 @@ export default function Ch2_2Norm() {
     mode === "raw"
       ? `d${dim} · raw ${fmt2(RAW_ROW[dim])}`
       : `d${dim} · raw ${fmt2(RAW_ROW[dim])} -> ${signed2(out[dim])}`;
+  const dimValueText =
+    mode === "raw"
+      ? `d${dim}: raw ${fmt2(RAW_ROW[dim])}`
+      : `d${dim}: raw ${fmt2(RAW_ROW[dim])}, out ${fmt2(out[dim])}`;
 
-  const selectDim = (idx: number, focus: boolean) => {
+  const selectDim = (idx: number) => {
     const d = Math.max(0, Math.min(63, idx));
     setDim(d);
     setTween(false);
@@ -90,27 +94,10 @@ export default function Ch2_2Norm() {
     } else {
       setAnnouncement(`dim ${d}: raw ${fmt2(RAW_ROW[d])}, out ${fmt2(out[d])}.`);
     }
-    if (focus) dimRefs.current[d]?.focus();
-  };
-
-  const onBarKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") {
-      e.preventDefault();
-      selectDim(Math.min(63, i + 1), true);
-    } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
-      e.preventDefault();
-      selectDim(Math.max(0, i - 1), true);
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      selectDim(0, true);
-    } else if (e.key === "End") {
-      e.preventDefault();
-      selectDim(63, true);
-    }
   };
 
   const onBarsPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    const cols = dimRefs.current.filter((el): el is HTMLButtonElement => el !== null);
+    const cols = dimRefs.current.filter((el): el is HTMLSpanElement => el !== null);
     if (cols.length === 0) return;
     let nearest = 0;
     let best = Infinity;
@@ -123,8 +110,7 @@ export default function Ch2_2Norm() {
       }
     });
     e.preventDefault();
-    selectDim(nearest, false);
-    dimRefs.current[nearest]?.focus({ preventScroll: true });
+    selectDim(nearest);
   };
 
   const toggleMode = (next: Mode) => {
@@ -249,58 +235,59 @@ export default function Ch2_2Norm() {
           <div
             ref={barsRef}
             className="l2-bars"
-            role="group"
-            aria-label="64 row values. Use Left and Right arrows to change the selected dimension, or tap a bar."
+            role="img"
+            aria-label="Bar plot of 64 row values. Tap a bar to select a dimension, or use the dimension slider and Previous and Next buttons."
             onPointerDown={onBarsPointerDown}
           >
             {values.map((v, i) => {
               const h = (Math.abs(v) / 4) * 50;
               const top = v >= 0 ? 50 - h : 50;
               return (
-                <button
+                <span
                   key={i}
-                  type="button"
                   ref={(el) => {
                     dimRefs.current[i] = el;
                   }}
-                  tabIndex={i === dim ? 0 : -1}
-                  aria-pressed={i === dim}
-                  aria-label={
-                    mode === "raw"
-                      ? `d${i}: raw ${fmt2(RAW_ROW[i])}`
-                      : `d${i}: raw ${fmt2(RAW_ROW[i])}, out ${fmt2(out[i])}`
-                  }
                   className={`l2-bar-col${i === dim ? " is-selected" : ""}`}
-                  onClick={(e) => {
-                    if (e.detail > 0 && e.clientX > 0) {
-                      const cols = dimRefs.current.filter(
-                        (el): el is HTMLButtonElement => el !== null
-                      );
-                      let nearest = i;
-                      let best = Infinity;
-                      cols.forEach((el, idx) => {
-                        const r = el.getBoundingClientRect();
-                        const dist = Math.abs(e.clientX - (r.left + r.width / 2));
-                        if (dist < best) {
-                          best = dist;
-                          nearest = idx;
-                        }
-                      });
-                      selectDim(nearest, false);
-                    } else {
-                      selectDim(i, false);
-                    }
-                  }}
-                  onKeyDown={(e) => onBarKey(e, i)}
                 >
                   <span className="l2-bar" style={{ top: `${top}%`, height: `${h}%` }} />
-                </button>
+                </span>
               );
             })}
           </div>
           <span className="l2-zero-note" aria-hidden="true">
             0 stays 0
           </span>
+        </div>
+
+        <div className="l2-dim-row">
+          <button
+            type="button"
+            className="l2-btn l2-dim-btn"
+            aria-label="Previous dimension"
+            onClick={() => selectDim(dim - 1)}
+          >
+            Prev
+          </button>
+          <input
+            type="range"
+            min={0}
+            max={63}
+            step={1}
+            value={dim}
+            aria-label="Dimension"
+            aria-valuetext={dimValueText}
+            className="l2-range l2-dim-range"
+            onChange={(e) => selectDim(Number(e.target.value))}
+          />
+          <button
+            type="button"
+            className="l2-btn l2-dim-btn"
+            aria-label="Next dimension"
+            onClick={() => selectDim(dim + 1)}
+          >
+            Next
+          </button>
         </div>
 
         <div className="l2-readout" aria-label="Selected dimension">

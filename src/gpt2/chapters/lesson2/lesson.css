@@ -2238,6 +2238,7 @@
     "ruler ruler"
     "brace brace"
     "plot plot"
+    "dim dim"
     "readout readout"
     "sliders sliders"
     "notes notes"
@@ -2507,26 +2508,19 @@
   align-items: stretch;
   justify-content: center;
   gap: var(--bar-gap);
+  cursor: pointer;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .l2-bar-col {
   position: relative;
+  display: block;
   flex: 0 0 var(--bar-w);
   width: var(--bar-w);
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-
-.l2-root .l2-bar-col:focus-visible {
-  outline: none;
-}
-
-.l2-root .l2-bar-col:focus-visible .l2-bar {
-  outline: 2.5px dashed #2f5d8c;
-  outline-offset: 2px;
+  pointer-events: none;
 }
 
 .l2-bar {
@@ -2564,11 +2558,33 @@
   white-space: nowrap;
 }
 
+.l2-dim-row {
+  grid-area: dim;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.l2-dim-btn {
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding: 0 12px;
+}
+
+.l2-dim-range {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .l2-readout {
   grid-area: readout;
   justify-self: start;
   max-width: 100%;
-  margin-top: 8px;
+  margin-top: 6px;
   padding: 5px 10px;
   border: 1px solid rgba(35, 32, 28, 0.28);
   border-radius: 4px 6px 4px 7px;
@@ -2872,8 +2888,9 @@
       "ruler"
       "brace"
       "plot"
-      "stamps"
+      "dim"
       "readout"
+      "stamps"
       "sliders"
       "notes"
       "stamplabel";
@@ -2994,8 +3011,18 @@
     font-size: 0.68rem;
   }
 
-  .l2-readout {
+  .l2-dim-row {
+    gap: 6px;
     margin-top: 6px;
+  }
+
+  .l2-dim-btn {
+    padding: 0 9px;
+    font-size: 1.04rem;
+  }
+
+  .l2-readout {
+    margin-top: 4px;
     padding: 4px 7px;
     font-size: 12px;
   }
